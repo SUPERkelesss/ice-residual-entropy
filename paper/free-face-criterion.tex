@@ -1,0 +1,1068 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ih}{\mathrm{Ih}}
+\newcommand{\Ic}{\mathrm{Ic}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Free-face criterion for ice I]{A local criterion for strict inequality of the residual entropies of ice Ih and Ic}
+\author{Working draft}
+\date{Review draft, 17 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+In the ideal ice-rule model, let $s_\Ih$ and $s_\Ic$ be the residual
+entropies per molecule of hexagonal and cubic ice. We prove a
+conditional result: if the arrow law on the free face of a cubic
+half-space is not invariant under transverse spatial inversion, then
+$s_\Ih>s_\Ic$, with an explicit lower bound in terms of a finite local
+witness. The hypothesis concerns a single local observable of one
+half-space. We do not prove the hypothesis. We report Monte Carlo
+evidence that the lowest-order witness, a four-port closure
+probability difference, is about $7.9\times10^{-4}$ and stable over
+the sizes simulated, and we explain why this evidence is not yet a
+proof.
+\end{abstract}
+
+\maketitle
+
+\section*{Notation and normalizations}
+All logarithms are natural. Entropies of plane fields are per transverse
+cell; bulk entropies and pressures are per original vertex. A layer has
+two vertices per cell.
+\begin{center}\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+$Q,C$ & transverse torus and its number of cells\\
+$d_1=(1,0),d_2=(1,1)$ & independent transverse offsets\\
+$A,B$ & external slots at $U,V$, respectively\\
+$K,M$ & arrow and color layer matrices (row $A$, column $B$)\\
+$H,S,Z_T$ & Walsh matrix, phased basis change, color parity on $T$\\
+$w(x),w_v$ & layer weight and local vertex weight\\
+$s_X,p_X$ & ice entropy and color pressure per vertex\\
+$\omega,\mu,\nu$ & cubic state, layer marginal, common face marginal\\
+$\lambda_1,\lambda'$ & reflected trial state and its locally repaired state\\
+$T_X,W_X,\xi_X$ & path involution, weight ratio, weighted face functional\\
+$\Delta,L_A,D_0$ & witness difference, ratio bound, packing period\\
+$q_G(S),p_G(i,j)$ & closure probabilities of an even set and of a pair\\
+$\varepsilon_D(R,h),b(n,h,R)$ & through-path and prism discrepancy bounds\\
+$\pi_A,\pi_B,\iota$ & free half-space laws and slot inversion\\
+$L_f,I_n$ & oscillation sum and allowed window translates
+\end{tabular}\end{center}
+The finite-energy constant $D$ is distinct from the packing period $D_0$.
+
+
+\section{Introduction}\label{sec:intro}
+Pauling's independent-constraint estimate gives $(3/2)^N$ ice
+configurations on $N$ molecules: there are $2^{2N}$ bond orientations,
+and the fraction satisfying a single vertex rule is $6/16$.
+Multiplying these local fractions neglects their dependence.
+Pauling's estimate and Nagle's subsequent expansion are historical
+starting points~\cite{pauling1935,nagle1966}; these attributions and the
+expansion are reviewed in the modern treatments~\cite{li2024,chen2026polytype}.
+The comparison $s_\Ih\ge s_\Ic$ is established, while equality remains
+unresolved. The layer representation of Li et al.~\cite{li2024} uses a
+cubic transfer and its product with its transpose for hexagonal ice.
+Chen and Ran~\cite{chen2026polytype} prove that alternating stacking
+maximizes the count among periodic uniform-registry polytypes, without
+asserting uniqueness of that maximizer. Xu, Lin and Zhang~\cite{xu2025tn}
+report tensor-network estimates compatible with equal entropies;
+finite numerical precision does not establish equality.
+
+Our result is conditional. It converts asymmetry of a free cubic
+half-space arrow law into a strict bulk pressure improvement through a
+finite witness at a reflected join. The premise is supported here only
+by finite-size numerical evidence. Neither that premise nor an
+unconditional strict inequality is proved by the computations.
+The theorem isolates the required thermodynamic premise from the
+local entropy calculation.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $\pi_A$ and $\pi_B$ be the arrow laws on the two free faces of the
+cubic half-spaces (Definition~\ref{def:face-laws}). If $\pi_A\neq\pi_B$,
+then $s_\Ih>s_\Ic$. More precisely, there exist a finite even face flip
+$\tau$ and a finite cylinder event $E$ such that
+$\Delta=\xi_B(E)-\xi_A(E)\neq0$, and for every such pair
+\[
+  s_\Ih-s_\Ic\ \ge\ \frac{\Delta^2}{8D_0^2L_A^2}\ >\ 0,
+\]
+where $L_A=\sup W_A<\infty$ and $D_0$ is a packing period depending
+only on the supports of $\tau$ and $E$
+(Sections~\ref{sec:paths} and~\ref{sec:repair}).
+\end{theorem}
+
+\begin{corollary}\label{cor:fourport}
+If for some four-element set $S$ of face slots the closure
+probabilities satisfy $q_{\pi_A}(S)\neq q_{\pi_A}(-S)$, then
+$s_\Ih>s_\Ic$.
+\end{corollary}
+
+\begin{remark}\label{rem:converse}
+A converse is argued in a longer draft; the present proof does not
+depend on it.
+\end{remark}
+
+\section{Model and notation}\label{sec:model}
+
+\begin{definition}[Layers, faces, stackings]\label{def:layer}
+On $Q=\mathbb Z/a\mathbb Z\times\mathbb Z/b\mathbb Z$, or on
+$\mathbb Z^2$, a positive layer has vertices $U(q),V(q)$ and edges
+$V(q)U(q+d)$ for $d\in\{0,d_1,d_2\}$. Each vertex has one external
+half-edge. The $U$ slots form $A$ and the $V$ slots form $B$.
+An arrow edge is selected when directed from the global $U$ sublattice
+to $V$; the ice rule is selected degree two. External selected bits
+$a,b$ determine the allowed internal selections, counted by $K_{ab}$.
+A cubic stack joins $V(q,z)$ to $U(q,z+1)$ and has count $\tr K^N$.
+A reflected layer exchanges $U,V$ and has transfer $K^{\mathsf T}$.
+Alternating positive and reflected layers gives Ih, whose count for
+even $N$ is $\tr((KK^{\mathsf T})^{N/2})$. This registry is fixed.
+
+The outward bit is one when the arrow points from the retained vertex
+towards the missing neighbor: it is $a$ on $A$ and $1-b$ on $B$.
+Global arrow reversal preserves every free or closed counting law.
+Rectangular cell prisms use the basis $d_1,d_2$: a cell $(u,v)$ has
+coordinate $q=(u+v,v)$.
+\end{definition}
+
+\begin{definition}[Color and labeled models]\label{def:color}
+Each edge has a binary color. A vertex label partitions its four
+half-edges into two monochromatic pairs. With $k$ incident ones the
+number of labels is $w_v=(3,0,1,0,3)_k$. The color model sums
+$\prod_vw_v$; the labeled model gives each compatible color-and-label
+configuration weight one. Legal colors have even parity at every vertex.
+In a layer the internal colors determine the external colors by parity.
+On a finite layer write $w(x)=\prod_{v\text{ in the layer}}w_v(x)$.
+On the infinite plane, $\E_\mu\log w$ denotes the mean log weight of
+one cell, namely $\E_\mu[\log w_{U(0)}+\log w_{V(0)}]$; it is not
+an expectation of an infinite product. A local weight ratio always means
+the finite product over its changed vertices. Define
+$p_X=\lim |V|^{-1}\log Z_X^{\rm col}$; existence is proved below.
+\end{definition}
+
+\begin{lemma}[Color representation]\label{lem:color}
+On any finite closed four-regular graph,
+$Z^{\rm col}=2^{|V|}Z^{\rm ice}$. Let
+$H_{ab}=2^{-1/2}(-1)^{ab}$ and
+$S=\operatorname{diag}(i^{|a|})H^{\otimes Q}$. Then
+$M=2^{2C}SKS^*$, the reflected color layer is $M^{\mathsf T}$, and
+$p_X=s_X+\log2$.
+\end{lemma}
+\begin{proof}
+Fix a pairing at every vertex. Following the pairs decomposes the closed
+graph into circuits. Each circuit has two compatible colors or two
+compatible directions. Each ice orientation admits exactly two in--out
+pairings independently at every vertex. Double counting proves the first
+identity.
+The ice tensor is one on four-bit strings of weight two. Its fourfold
+Walsh transform has values $(3/2,0,-1/2,0,3/2)$ at weights zero through
+four: at weight two, for example, the six signs sum to $1+1-4=-2$,
+divided by four. Multiply each color-one leg at $U$ by $i$ and at $V$
+by $-i$. These phases cancel on internal edges and turn the tensor into
+$w_v/2$. The remaining face factors are $S,S^*$, and there are $2C$
+vertices, proving the matrix identity. Exchanging faces transposes the
+real color contraction. The closed-graph identity gives a pressure shift
+$\log2$ per vertex, which cancels between the two stackings. It is not
+used to identify free arrow and free color boundary laws.
+\end{proof}
+
+\begin{lemma}[Pressure bounds for invariant laws]\label{lem:easy-vp}
+Free-box and periodic labeled counts have the same limiting rate $p_X$.
+Every color law $\lambda$ invariant under transverse translations and
+the vertical period satisfies
+$P(\lambda):=h(\lambda)+\E_\lambda\log w_v\le p_X$.
+The bound also holds for a finite-index-periodic law, with entropy and
+energy averaged over its phase cell.
+\end{lemma}
+\begin{proof}
+Take whole-cell rectangles, of even height for Ih. A one-cell-thick
+shell around a core is connected: contract the same-cell $U$--$V$ edges
+and use the two transverse and vertical cell directions; each connection
+lifts through same-cell edges. Fix a legal labeled core and set outer
+cut colors to zero. The shell vertices then have residual parity demands
+of even total, since the core cut has an even number of color-one ends.
+On a spanning tree, set the edge at each leaf to its required parity,
+remove that leaf, and continue. The last demand is automatically met.
+Every resulting even vertex admits a pairing label. Choosing extensions
+deterministically injects free cores into slightly larger periodic boxes.
+
+For rate existence, restriction of a large box to fixed small free boxes
+is injective into the product of their pattern spaces, with bounded
+choices per leftover vertex. Conversely pack independent free cores
+separated by the above shells, extend each to zero exterior colors and
+fill the remaining cells by zero colors and fixed labels. Thus the upper
+rate is bounded by each small free-box rate; the lower rate is bounded
+below by that rate times the core-to-shell volume ratio. Enlarge all
+core sides after taking the ambient-box limit. The volume ratio tends
+to one, so lower and upper rates agree. Cutting periodic bonds gives
+free patterns, and shell extension gives the reverse rate comparison.
+
+For a finite color variable $X_F$, the log-sum inequality gives
+$H(X_F)+\E\log w_F\le\log Z_F^{\rm free}$ when its cut colors are
+included. Adding cut data or deleting boundary energy terms costs only
+a constant times boundary area: the alphabet is finite and
+$0\le\log w_v\le\log3$ on the legal support. Divide by vertex count
+and exhaust space. This proves the pressure bound, including periodic
+laws after grouping phase cells. A finite phase mixture preserves the
+averaged entropy rate because its block entropy differs from the average
+by at most the entropy of the finite mixing label; energy is affine.
+\end{proof}
+
+\section{Free half-space face laws}\label{sec:face}
+
+\begin{definition}[Pairing representation, closure probabilities]\label{def:pairing}
+Decorate a uniform open-graph ice orientation by independent uniform
+compatible in--out pairings. Every orientation has $2^{|V|}$ decorations.
+Given pairings, path and circuit directions are independent and uniform.
+Paths are components of paired half-edges: distinct paths are edge-disjoint
+but may visit the same original vertex along different paired legs.
+For outward spins $\sigma_i\in\{-1,1\}$ and an even port set $S$, put
+\[
+ q_G(S)=(-1)^{|S|/2}\E_G\prod_{i\in S}\sigma_i
+       =\PP_G(S\text{ is a union of endpoint pairs}),\qquad
+ p_G(i,j)=q_G(\{i,j\}).
+\]
+A path with one observed end gives a mean-zero spin; its two outward
+endpoint spins have product $-1$, proving the identity.
+Define $q_\pi(S)$ by the corresponding limiting spin moment.
+\end{definition}
+
+\begin{lemma}[Finite energy]\label{lem:finite-energy}
+In the disagreement overlay of an independently sampled capped and free
+copy, with pairings within each label, every compatible filling of a
+finite vertex set $W$ conditional on its exterior has probability at
+least $96^{-|W|}$. This is uniform in hard unpinned caps, including caps
+with extra free ports.
+\end{lemma}
+\begin{proof}
+Let $F$ be the edges with different orientations in the two copies.
+Subtracting their ice rules shows that $F$ and its complement are each
+balanced in the first orientation. The $F$ degree is $0,2,$ or $4$.
+There is one in--out pairing within labels at degree two, and two at
+degree zero or four. Give the decoration the correction factor
+$2^{-q(F)}$, where $q(F)$ counts the latter vertices, to count each
+orientation pair once.
+Fix the cap pairings and sum path directions. Open components contribute
+a constant factor because the total number of free endpoints is fixed;
+the remaining weight is proportional to $2^{c-q(F)}$, with $c$ closed
+circuits after attachment. The cap attaches to one copy only and pins no
+directions. Reconnecting the at most $2|W|$ internal segments changes
+$c$ by at most $2|W|$, while $q$ changes by at most $|W|$.
+Thus positive filling weights differ by at most $8^{|W|}$. There are at
+most $2^{2|W|}3^{|W|}=12^{|W|}$ fillings (internal label bits and local
+pairings). The smallest weight divided by their sum is at least
+$96^{-|W|}$. Averaging over cap pairings preserves the bound.
+Only compatible fillings are counted; forbidden parity demands are
+never assigned positive weight.
+\end{proof}
+
+\begin{proposition}[Quantitative through-path bound]\label{prop:through}
+In a transversely periodic $a\times b$ slab of height $h$, let $m_1$
+count label-one paths between its two faces. Under the finite-energy
+bound $D^{-|W|}$, for $R\ge2$, $a,b\ge R+2$, $h\ge4$,
+\begin{equation}\label{eq:through}
+ \frac{\E m_1}{ab}\le\varepsilon_D(R,h)
+ =\frac4{R^2}+\frac{R^2D^{72R}}{2(h-3)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Above each layer $z=3,\ldots,h-1$, mark the last upward crossing of
+each through path read from its bottom endpoint. The remaining tail
+stays above the cut. Partition the cut into rectangles of sides at most
+$R$, numbering $t\le4ab/R^2$. If $g_z$ rectangles have at least two
+marks, then $m_1\le t+R^2g_z$.
+Expose the graph above the cut. In each rectangle with two edge-disjoint
+label-one tails to distinct upper ports choose the first pair in a
+fixed order. There are at least $g_z$ such rectangles. The choice uses
+only this upper exterior. Join the inner endpoints, which are $V$ sites
+in layer $z$, by a simple path $P$ within that rectangle's honeycomb
+layer. A rectilinear cell path of at most $2R-1$ cells suffices, each
+cell step lifting to two honeycomb edges. Let $W$ be its one-cell
+neighborhood in layers $z-1,z$. Then $|W|\le4\cdot9(2R-1)\le72R$.
+
+We give the connectivity step explicitly. The lower layer on this
+connected neighborhood remains connected through same-cell and cell-step
+edges. Every upper $U$ has an intact downward edge. A $V$ on $P$ loses
+at most two horizontal edges and keeps an edge to an upper $U$ within
+the halo; other upper $V$ sites retain their same-cell edge. Hence the
+graph on $W$ remains connected after removing the edges of $P$.
+Prescribe label one along $P$, pairing its successive legs and the two
+chosen upper ports. The residual parity demands have even total.
+Solve them on a spanning tree of the residual connected graph. At each
+path vertex the other two legs have equal labels by parity, so they
+can be paired as well.
+This particular filling has conditional probability at least $D^{-72R}$.
+It produces an upper-to-upper path with minimum layer exactly $z$ and
+all minimum-layer visits in the selected rectangle. Each resulting path
+can be charged to at most one cut--rectangle pair, and a configuration
+has at most $ab/2$ upper-to-upper paths. The exterior pair selection is
+unchanged during its filling, so conditional lower bounds may be summed.
+Thus $(h-3)D^{-72R}(\E m_1-t)/R^2\le ab/2$.
+Rearrange to obtain the bound; if $\E m_1<t$ it holds trivially.
+\end{proof}
+
+\begin{lemma}[Hard-cap coupling]\label{lem:cap-coupling}
+Attach a hard unpinned graph to ports $B$ of $G$. On disjoint ports $A$,
+the capped and free arrow laws admit a coupling whose Hamming discrepancy
+is bounded by the number of label-one $B$-to-$A$ overlay paths, hence
+by $|B|$. For a free $n\times n\times h$ cell prism, with a cap on its
+far and lateral ports, the near-face expected discrepancy is at most
+$n^2b(n,h,R)$, where $n\ge R+2$, $h\ge4$, and
+\begin{equation}\label{eq:prism}
+ b(n,h,R)=4(h+1)/n+\varepsilon_{96}(R,h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sample a capped first copy and an independent free second copy, with
+the decorated overlay of Lemma~\ref{lem:finite-energy}. Exchange the
+two orientations along every label-one path meeting $B$. This is an
+involution: labels, pairings and the affected path set remain unchanged.
+It transfers the attachment from the first copy to the second and
+preserves weights. Comparing the first copy before and after the switch
+gives the coupling. An $A$ bit changes only on a path to $B$.
+At most $4hn$ paths end at lateral ports. For the remaining through
+paths repeat Proposition~\ref{prop:through}, discarding the outermost
+row at each cut so that every retained rectangle has its one-cell halo
+inside the prism. At most $4n$ last crossings are lost. This adds $4/n$
+to the normalized through bound. Add the lateral term to obtain the
+claim. The cap may retain its own free ports throughout.
+\end{proof}
+
+\begin{definition}[Free face laws]\label{def:face-laws}
+For a transversely periodic positive slab with both end faces free,
+let $p_X^{a,b,h}$ be the outward-bit law on face $X$.
+Write $\pi_X$ for its local limit as $a,b,h\to\infty$ jointly,
+for $X=A,B$. The next proposition establishes existence and independence
+of exhaustion. This is uniqueness within free boundary exhaustions,
+not uniqueness of all ice Gibbs states.
+\end{definition}
+
+\begin{proposition}[Existence]\label{prop:face-exist}
+The laws $\pi_A,\pi_B$ exist and are transversely translation invariant.
+For local $f$ put $L_f=\sum_i\operatorname{osc}_i(f)$.
+At fixed $h$, comparison through a free $a\times b$ rectangle bounds
+transverse error by $4L_fh(a+b)/|I|$, where $I$ is the set of support
+translates contained in it. Appending any number of layers changes
+$\E f$ by at most $L_f\varepsilon_{96}(R,h)$, uniformly in that number
+and in transverse sizes at least $R+2$.
+\end{proposition}
+\begin{proof}
+A rectangle cut from a larger torus, and the same rectangle's periodic
+closure, are caps on at most $2h(a+b)$ lateral ports. Average $f$ over
+its $|I|$ admissible translates. If $J$ bits change, the average changes
+by at most $L_f|J|/|I|$: for each coordinate of $f$, a given bit belongs
+to at most one translate. Each coupling to the common free rectangle
+therefore costs at most $2L_fh(a+b)/|I|$. On a torus the average has
+the same expectation as $f$. This proves the fixed-height Cauchy
+criterion and the transverse bound.
+Appending layers is a cap on the far face only. Average the coupling
+over torus shifts to make it stationary. The expected discrepancy per
+slot is at most $\varepsilon_{96}(R,h)$, so its effect on $f$ is bounded
+by $L_f\varepsilon_{96}(R,h)$.
+For any tolerance first choose $R$ large, then $h$ large. At this fixed
+reference height take transverse sizes large. Every larger height is
+uniformly close to the reference law. Hence arbitrary joint exhaustions
+converge, without requiring $h/a\to0$. Consistency and stationarity
+of cylinder probabilities pass to the limits.
+\end{proof}
+
+\begin{lemma}[Inversion]\label{lem:inversion}
+For slot inversion $(\iota\sigma)(q)=\sigma(-q)$ in outward bits,
+$\pi_B=\iota_*\pi_A$.
+\end{lemma}
+\begin{proof}
+The map $U(q)\mapsto V(-q)$, $V(q)\mapsto U(-q)$ sends
+$V(q)U(q+d)$ to $V(-q-d)U(-q)$, another allowed edge. Also reverse
+the layer order in a slab. This graph isomorphism exchanges its free
+faces, inverts slots, and preserves outward directions relative to
+retained vertices. In selected-bit notation sublattice exchange
+complements bits; global arrow reversal removes that complement without
+changing counts. Thus the matrix identity is
+$K^{\mathsf T}=\mathcal R K\mathcal R$, with $\mathcal R$ the mask
+inversion permutation. Pass to the free slab limits.
+\end{proof}
+
+\begin{lemma}[Four-port witness]\label{lem:fourport}
+If $q_{\pi_A}(S)\ne q_{\pi_A}(-S)$ for a finite even $S$, then
+$\pi_A\ne\pi_B$. For these globally arrow-reversal-invariant laws the
+smallest possible spin-product witness has four distinct ports.
+\end{lemma}
+\begin{proof}
+A closure moment is a local spin-product expectation. Odd products
+vanish by global reversal. The inverted pair $\{-x,-y\}$ is the
+translate $\{x,y\}-(x+y)$, so translation invariance equates its
+expectation to the original pair's. Constants cannot witness a difference.
+Spin products span all functions of finitely many bits, proving the
+minimum-order assertion and the claimed sufficient test.
+The word ``closure'' also has a matching interpretation in the half-space.
+In the ordinary pairing law each local pairing choice has conditional
+probability at least $1/6$: three choices whose circuit weights differ
+by at most two. The through-path proof therefore applies with $D=6$.
+Stationarity bounds the chance that a path from a fixed near slot reaches
+depth $h$ before returning by $\varepsilon_6(R,h)$.
+Average its starting slot over an $n$-square. A path with transverse
+excursion at least $n$ before depth $h$ must use a lateral port; there
+are at most $4hn$ such ports, giving additional probability $4h/n$.
+Choose $R$, then $h$, then $n$. Boundary paths are tight and terminate
+at other boundary slots almost surely in a local pairing limit, in which
+the finite spin-product identity remains valid.
+\end{proof}
+
+\section{The cubic state and a balanced layer law}\label{sec:cubic}
+
+\begin{lemma}[Conditional entropy rates]\label{lem:cond-rate}
+For a stationary finite-alphabet field $(U,Y)$ on $\mathbb Z^k$,
+\begin{equation}\label{eq:cond-rate}
+ \lim_{J\uparrow\mathbb Z^k}\frac{H(U_J\mid Y_{\mathbb Z^k})}{|J|}
+ =h(U,Y)-h(Y).
+\end{equation}
+We use rectangular exhaustions, with $k=2$ for plane fields and $k=3$
+for coarse repair cells.
+\end{lemma}
+\begin{proof}
+The right side is the limit of $H(U_J\mid Y_J)/|J|$ by the finite
+chain rule. Adding conditions gives one inequality.
+For the reverse fix a rectangle $F$ and finite halo $D\supset F$.
+Tile large $J$ by translates of $F$ whose $D$ halos fit inside $J$,
+leaving a vanishing fraction. Conditional subadditivity and removing
+conditions give
+\[
+ \limsup_J |J|^{-1}H(U_J\mid Y_J)
+ \le |F|^{-1}H(U_F\mid Y_D).
+\]
+As $D$ exhausts space, the finite conditional probabilities converge in
+$L^1$. One can see this without an additional entropy theorem: for each
+value $u$ of $U_F$, put $Z=\E[\one_{U_F=u}\mid Y_{\mathbb Z^k}]$.
+Approximate $Z$ in $L^1$ by a function $Z_0$ of finitely many $Y$ coordinates.
+Once these lie in $D$, the tower property and contraction of conditional
+expectation give $\|\E[Z\mid Y_D]-Z\|_1\le2\|Z-Z_0\|_1$.
+Finite-coordinate simple functions are dense in this generated sigma
+field, so the error tends to zero. Continuity and boundedness
+of finite-alphabet entropy give convergence to conditioning on all $Y$.
+The stationary subadditive function $H(U_F\mid Y_{\mathbb Z^k})$ has
+normalized rectangular limit equal to its infimum by tiling. Enlarge
+$F$ to conclude. The finite chain rule follows from factoring joint
+probabilities; conditional entropy decreases under added conditioning
+by concavity of $-t\log t$. These facts also justify subadditivity.
+\end{proof}
+
+\begin{proposition}[Cubic torus limit]\label{prop:omega}
+There is an invariant subsequential local limit $\omega$ of uniform
+labeled measures on closed cubic tori with all sides tending to infinity.
+It satisfies the uniform labeled Gibbs specification and has entropy
+$p_\Ic$ per vertex; its color marginal has pressure $p_\Ic$.
+\end{proposition}
+\begin{proof}
+Finite-alphabet compactness gives a subsequence; invariance and local
+legality pass to the limit. In each fixed finite region the conditional
+law is uniform on compatible labeled fillings given its interaction
+boundary, once the torus is large. This finite-boundary kernel and its
+cylinder integral identities pass to the limit, proving the Gibbs
+specification.
+Tile each torus by a fixed small rectangle $F$. Entropy subadditivity
+bounds the normalized torus entropy by the normalized entropy of its
+$F$ marginal plus a vanishing boundary remainder. Pass to the local
+limit and enlarge $F$ to get $p_\Ic\le h(\omega)$; the free-count bound
+gives the reverse inequality. We used finite-torus entropy, not the
+zero entropy rate of a periodic extension.
+Given all colors, vertex labels are independent uniform choices among
+$w_v$ compatible labels. This finite-dimensional conditional identity
+passes from the tori to the limit. Their conditional entropy in a box
+is $\sum_v\log w_v$. Lemma~\ref{lem:cond-rate}, or the chain rule with
+a deleted boundary halo, gives
+$h(\text{colors and labels})=h(\text{colors})+\E\log w_v$.
+Thus the color marginal has pressure $p_\Ic$.
+\end{proof}
+
+\begin{proposition}[Balanced maximizing layer law]\label{prop:mu}
+The one-layer color marginal $\mu$ of $\omega$ is balanced:
+$\nu=A_*\mu=B_*\mu$. In transverse-cell units,
+\begin{equation}\label{eq:balanced}
+ h(\mu)-h(\nu)+\E_\mu\log w=2p_\Ic.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Balance follows from vertical stationarity and gluing. The input of
+all but the first layer is determined by the preceding layer. The
+entropy chain rule, with finite transverse halos for these local factors,
+therefore bounds the entropy per layer of $\omega$ by $h(\mu)-h(\nu)$.
+Boundary halos and the first layer vanish in bulk normalization. Adding
+energy gives $2p_\Ic\le h(\mu)-h(\nu)+\E_\mu\log w$.
+For the opposite direction disintegrate any balanced layer law over its
+whole input plane. Start with $\nu$, sample the layer conditionally on
+its input, and iterate at its output. Disintegration can be chosen covariantly
+under the countable translation group, up to a common null set, because
+its translated kernels are versions of the same conditional law.
+Balance makes these consistent
+kernels a stationary two-sided cubic stack. Its entropy per layer is
+$h(\mu)-h(\nu)$: conditioning chain-rule terms on the entire past and
+input gives the lower bound by the Markov construction; conditioning
+on only the finite-window input gives the upper bound. Both rates agree
+by Lemma~\ref{lem:cond-rate}. Its mean log weight per layer is
+$\E_\mu\log w$. The easy pressure bound gives the opposite inequality.
+This proves the weighted balanced layer bound needed here.
+\end{proof}
+
+\begin{proposition}[The reflected stack $\lambda_1$]\label{prop:lambda}
+Alternating $\mu$ with its reflection through whole-plane Markov gluing
+gives a hexagonal law $\lambda_1$, invariant under transverse and
+two-layer translations, with $P(\lambda_1)=p_\Ic$. At each $A$--$A$
+join its adjacent positive-coordinate layers have marginal $\mu$ and
+are conditionally independent given their common face.
+\end{proposition}
+\begin{proof}
+Reflection interchanges $A,B$ and both marginals are $\nu$, so the
+consistent kernel construction applies. Given a common plane, past
+and future are independent in this plane-valued Markov chain. At an
+$A$--$A$ join the reflected backward kernel and positive forward kernel
+both become $\mu(\cdot\mid A)$ in positive-layer coordinates.
+Reflection is a finite-range invertible reindexing, preserving plane
+entropy rate and mean log weight. The transverse entropy rate of $k$
+adjacent layers is $h(\nu)+k[h(\mu)-h(\nu)]$, by the same upper and
+lower conditional chain-rule bounds; the initial input is already a
+factor of the first layer. Divide by $2k$, add energy and let $k\to\infty$.
+Equation~\ref{eq:balanced} gives $P(\lambda_1)=p_\Ic$. Rectangular
+tiling identifies this iterated rate with the bulk entropy rate.
+No Gibbs property of $\lambda_1$ is assumed.
+\end{proof}
+
+\section{Path flips and two linear functionals}\label{sec:paths}
+
+\begin{lemma}[Path involutions]\label{lem:path-flip}
+For a finite even slot flip $\tau$ on $X=A$ or $B$, a fixed finite edge
+set realizes an involution $T_X$ of legal layer colors, changing $X$ by
+$\tau$ and fixing the other face. If it touches $v$ vertices, then
+\[
+ W_X(x)=\prod_{u\text{ touched}}\frac{w_u(T_Xx)}{w_u(x)},\qquad
+ W_X(T_Xx)=1/W_X(x),\qquad
+ 3^{-v}\le W_X\le3^v.
+\]
+\end{lemma}
+\begin{proof}
+Pair the selected ports arbitrarily and join their vertices by finite
+paths in the connected layer, including the external endpoint legs.
+Take the mod-two sum of these paths; intersections cause no problem.
+Every vertex has an even number of flipped legs, so even color parity
+is preserved. Flipping twice is the identity. All legal vertex weights
+are one or three, giving the bounds and the reciprocal identity.
+This is a physical weight ratio; no Radon--Nikodym formula for $\mu$
+is presumed.
+\end{proof}
+
+\begin{definition}\label{def:xi}
+For a face cylinder event $E$ put $\xi_X(E)=\E_\mu[\one\{X\in E\}\,W_X]$.
+The even flip $\tau$ and its realizing paths are fixed when this notation
+is used; different flips give different functionals. On finite layers
+$W_X=w(T_Xx)/w(x)$, in agreement with its local product definition.
+\end{definition}
+
+\begin{lemma}[Cubic join identity]\label{lem:cubic-join}
+For every cylinder event $E$ and even flip $\tau$,
+$\xi_A(\tau E)=\xi_B(E)$.
+\end{lemma}
+\begin{proof}
+At a cubic join let $x$ be its $A$-side layer, $y$ its $B$-side layer,
+and $a$ the shared plane. The finite involution $T=(T_A,T_B)$ has
+Gibbs weight ratio $J=W_A(x)W_B(y)$. On every fixed exterior, change
+variables in the finite weighted sum to get $\E[f\circ T]=\E[fJ]$;
+integrating gives the same identity in the cubic state.
+Choose $f=\one_E(a)/W_A(x)$. Its transform is
+$\one_{\tau E}(a)W_A(x)$, since $W_A(T_Ax)=1/W_A(x)$, and its product
+with $J$ is $\one_E(a)W_B(y)$. Both marginals are $\mu$, proving the claim.
+\end{proof}
+
+\begin{lemma}[Seam insertions]\label{lem:insertion}
+Every local seam operator has the selected subsequential insertion limit
+$\omega_{\rm col}(O)=\lim\tr(OM^N)/\tr M^N$. For event projector
+$D_E$ and bit-flip permutation $X_\tau$,
+\[
+ \omega_{\rm col}(D_EX_\tau)=\xi_A(E),\qquad
+ \omega_{\rm col}(X_\tau D_E)=\xi_B(E).
+\]
+Odd flips have zero insertion.
+\end{lemma}
+\begin{proof}
+On a finite torus the probability of a layer filling $x$ with faces
+$(a,b)$ is $w(x)(M^{N-1})_{b,a}/Z_N$, $Z_N=\tr M^N$.
+The path involution maps the fillings of $(a,b)$ bijectively to the
+fillings of $(\tau a,b)$. Thus
+\[
+  \sum_{x:A=a,B=b} w(x)W_A(x)=M_{\tau a,b}.
+\]
+Summing with $\one_E(a)(M^{N-1})_{b,a}/Z_N$ gives
+$\tr(D_EX_\tau M^N)/Z_N$. For $B$, the corresponding sum is
+\[
+  Z_N^{-1}\sum_{b\in E,a}M_{a,\tau b}(M^{N-1})_{b,a}
+  =\tr(X_\tau D_EM^N)/Z_N.
+\]
+These bounded local expectations converge along the cubic-state
+subsequence. Odd flips change total color parity, which $M$ preserves,
+so their trace is zero. Every finite matrix is a linear combination
+of units $D_aX_\tau$, proving existence for all local $O$.
+\end{proof}
+
+\section{Fault repair}\label{sec:repair}
+
+\begin{lemma}[Gibbs test at a reflected join]\label{lem:gibbs-test}
+At an $A$--$A$ join of $\lambda_1$ write $a$ for its plane and $x,y$
+for its adjacent positive-coordinate layers. Define
+\[
+ g(x,y)=\one_{\tau E}(a)W_A(x)-\one_E(a)W_A(y),\qquad L_A=\sup W_A.
+\]
+Then $|g|\le L_A$ and $\E_{\lambda_1}g=\Delta:=\xi_B(E)-\xi_A(E)$.
+For a finite Gibbs filling kernel $\Gamma$ containing both realizing
+paths, $\E_\Gamma g=0$ for every fixed compatible exterior.
+\end{lemma}
+\begin{proof}
+Both terms lie in $[0,L_A]$, so their difference has absolute value
+at most $L_A$, even if $E$ overlaps $\tau E$. Their marginals are $\mu$,
+and the cubic join identity gives the mean $\Delta$.
+For $\Gamma$ use the involution $(T_A,T_A)$ and the test
+$f=\one_E(a)/W_A(x)$. It fixes the exterior; its transformed and
+reweighted tests are the two terms of $g$. The finite Gibbs change
+of variables equates their means. Event coordinates outside the
+resampled variables remain in the conditioning window.
+\end{proof}
+
+\begin{lemma}[Pinsker step]\label{lem:pinsker}
+Let $W$ be the modified variables of the two-layer repair and let
+$\Omega$ contain $W$, the support of $g$ and the interaction boundary.
+For the old conditional law $P^\Omega$ of $W$ given $\Omega\setminus W$,
+\begin{equation}\label{eq:pinsker}
+ \delta:=\E\KL(P^\Omega\Vert\Gamma)\ge\Delta^2/(2L_A^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\TV(P,Q)=\frac12\sum|P-Q|$ for finite distributions $P,Q$.
+Then $|\E_Pg-\E_Qg|\le2L_A\TV(P,Q)$.
+To prove Pinsker with the required constant, aggregate the set $P\ge Q$
+and its complement. The log-sum inequality bounds KL below by the
+binary divergence $d(p\Vert q)$, with $p-q=\TV(P,Q)$.
+Its second derivative in $p$ is $1/[p(1-p)]\ge4$, while its value
+and first derivative vanish at $p=q$. Integrate twice to obtain
+$d(p\Vert q)\ge2(p-q)^2$, with endpoint cases by limits.
+Since $\E_\Gamma g=0$, the conditional KL is at least
+$(\E_{P^\Omega}g)^2/(2L_A^2)$. Average and use convexity of the square
+and the tower property. The log-sum inequality follows from convexity
+of $t\log t$. All Gibbs weights are positive on the common legal
+filling support, so these divergences are finite.
+\end{proof}
+
+\begin{lemma}[Finite-box repair inequality]\label{lem:box-kl}
+Place copies $W_i$ at every second layer join and horizontal spacing
+$D_0$ large enough to avoid direct interactions. Denote unmodified
+variables by $Y$. For finite coarse-cell sets $J$, let $P_J^y$ be the
+old joint filling law given $Y=y$, and let
+$Q_J^y=\bigotimes_{i\in J}\Gamma_i^y$. If $E_J$ is the sum of affected
+log weights, then
+\begin{align}
+ H(Q_J^y)-H(P_J^y)+\E_{Q_J^y}E_J-\E_{P_J^y}E_J
+ &=\KL(P_J^y\Vert Q_J^y)\nonumber\\
+ &\ge\sum_{i\in J}\KL(P_i^y\Vert\Gamma_i^y).
+ \label{eq:box-kl}
+\end{align}
+The expectation of the right side is at least $|J|\delta$.
+\end{lemma}
+\begin{proof}
+The support of $g$ uses only one layer on each side of the chosen join.
+All flipped edges are in these two layers; outer faces stay fixed.
+Distinct selected joins use disjoint layer pairs, possibly sharing
+fixed outer-face variables but no resampled variable or affected
+vertex weight. Separate horizontal $\Omega$ windows by $D_0$.
+Thus conditional weights factor and $\log Q_J^y=E_J-\log Z_J(y)$.
+Substitution in KL gives the equality. The joint KL minus the sum of
+marginal KLs equals $\sum_iH(P_i^y)-H(P_J^y)\ge0$.
+Finally $\Gamma_i^y$ is measurable in the finite interaction boundary
+inside $\Omega_i\setminus W_i$. Averaging the more strongly conditioned
+$P_i^y$ gives $P_i^\Omega$. Convexity in KL's first argument gives
+\[
+ \E_Y\KL(P_i^Y\Vert\Gamma_i^Y)
+ \ge\E\KL(P_i^\Omega\Vert\Gamma_i)=\delta.
+\]
+This explicitly records the direction of the conditioning inequality.
+\end{proof}
+
+\begin{theorem}[Fault repair]\label{thm:repair}
+For every finite event and even flip,
+\begin{equation}\label{eq:repair}
+ s_\Ih-s_\Ic\ge\frac{\delta}{4D_0^2}
+                 \ge\frac{\Delta^2}{8D_0^2L_A^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Keep the law of $Y$ and independently resample each block by its Gibbs
+kernel. This defines a legal coarse-periodic hexagonal law $\lambda'$.
+Apply Lemma~\ref{lem:cond-rate} to old and new finite-alphabet coarse
+fields; their $h(Y)$ terms cancel. Average~\eqref{eq:box-kl}, divide
+by $|J|$ and exhaust coarse rectangles. Boundary energy terms are
+bounded by a constant times boundary area and vanish. The pressure
+increase per coarse cell is at least $\delta$.
+Each cell has two layers and $D_0^2$ transverse cells, hence $4D_0^2$
+vertices. Therefore $P(\lambda')\ge p_\Ic+\delta/(4D_0^2)$.
+A finite average over horizontal phases preserves pressure. The easy
+variational bound gives $P(\lambda')\le p_\Ih$. Apply~\eqref{eq:pinsker}
+and cancel the common $\log2$ shift. This yields denominator eight.
+Adjacent two-layer pairs are legitimate precisely because of the support
+of $g$, not because an arbitrary thick repair could be placed there.
+\end{proof}
+
+\section{From vanishing witnesses to equal face laws}\label{sec:faces-equal}
+
+\begin{proposition}[Transpose symmetry]\label{prop:transpose}
+If all $\Delta(E,\tau)$ vanish, then
+$\omega_{\rm col}(O)=\omega_{\rm col}(O^{\mathsf T})$ for every local
+seam operator. The arrow insertion functional is also transpose symmetric.
+\end{proposition}
+\begin{proof}
+The insertion identity proves equality on
+$(D_EX_\tau)^{\mathsf T}=X_\tau D_E$ for even flips. Odd-flip matrix
+units and their transposes have zero insertion. These units span all
+finite matrices. If $Z_T$ is color parity on a support $T$, total
+parity commutes with $M$ while outside parity commutes with operators
+on $T$. Cyclicity of the finite trace therefore gives invariance under
+$O\mapsto Z_TOZ_T$, also in the limit.
+The arrow insertion of $O$ is the color insertion of $S_TO S_T^*$.
+Since $\overline S_T=Z_TS_T$,
+\[
+ (S_TO S_T^*)^{\mathsf T}=Z_TS_TO^{\mathsf T}S_T^*Z_T.
+\]
+Color transpose symmetry and local parity invariance imply arrow
+transpose symmetry. These are insertion functionals; positivity is
+used only when an insertion has the counting interpretation below.
+\end{proof}
+
+\begin{lemma}[Cut]\label{lem:cut}
+For a finite window $T$, let $U_T$ be the tensor product of all-ones
+$2\times2$ matrices there, with identity elsewhere. Then
+$\omega_{\rm arr}(U_T)\ge1$, and the cut-side expectations of $g$ are
+\[
+ \frac{\omega_{\rm arr}(D_gU_T)}{\omega_{\rm arr}(U_T)},\qquad
+ \frac{\omega_{\rm arr}(U_TD_g)}{\omega_{\rm arr}(U_T)}.
+\]
+Under transpose symmetry they agree, also in outward-bit conventions.
+\end{lemma}
+\begin{proof}
+The identity seam matrix equates the selected bits on each bond.
+Replacing it by all ones removes that equality and leaves free stubs.
+Multiplication by $D_g$ observes $g$ on the indicated side. Each uncut
+configuration injects into a cut one, so the finite denominator is at
+least one. All insertions have finite limits by local basis expansion
+and Lemma~\ref{lem:insertion}, with nonzero limiting denominator.
+The numerator matrices are transposes, so their expectations agree.
+The upper piece has an $A$ face and the lower piece a $B$ face.
+At $B$, outward bits complement selected bits; each cut-side marginal
+is invariant under global arrow reversal, so this complement does not
+alter the equality of outward-bit laws.
+\end{proof}
+
+\begin{proposition}[Window averaging]\label{prop:window}
+Under transpose symmetry, for $R\ge2$, $h\ge4$, $n\ge R+2$ large enough
+for the support of a local $f$,
+\begin{equation}\label{eq:window}
+ |\pi_A(f)-\pi_B(f)|\le4L_fn^2b(n,h,R)/|I_n|,
+\end{equation}
+where $I_n$ comprises its support translates in the $n$-square.
+Consequently $\pi_A=\pi_B$.
+\end{proposition}
+\begin{proof}
+Set $g_n=|I_n|^{-1}\sum_{t\in I_n}f\circ\theta_t$. If configurations
+differ on slots $J$, the coordinate oscillation sum gives
+\begin{equation}\label{eq:average-hamming}
+ |g_n(\sigma)-g_n(\sigma')|\le L_f|J|/|I_n|.
+\end{equation}
+Fix $n,h$ and cut a seam square in a sufficiently large cubic torus.
+Take its adjoining height-$h$ prism on either side. The rest is an
+unpinned cap on far and lateral ports, possibly with extra free ports.
+The cap coupling and~\eqref{eq:average-hamming} bound each comparison
+to a free prism by $L_fn^2b/|I_n|$, uniformly in the remainder.
+Take the selected closed-torus limit with $n,h$ fixed; its two cut
+expectations agree by Lemma~\ref{lem:cut}.
+
+Compare each free prism to a transversely infinite height-$h$ free slab.
+The lateral cap has at most $4hn$ ports, so costs $4L_fhn/|I_n|$.
+Increasing slab height to the half-space costs at most
+$L_f\varepsilon_{96}(R,h)$. Slab and half-space translation invariance
+identifies their expectations of $g_n$ with those of $f$.
+Since $|I_n|\le n^2$, this second pair of errors is at most
+$L_fn^2b/|I_n|$ per side. The four comparisons prove~\eqref{eq:window}.
+First choose $R$ large, then $h$ to make the second term of
+$\varepsilon_{96}$ small, and finally $n\gg h$ so that
+$n^2/|I_n|\to1$. The closed-torus limit was taken first at fixed $n,h$.
+The bound tends to zero. It controls a window average, not an individual
+central slot. Equality on cylinder functions proves equality of laws.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+If $\pi_A\ne\pi_B$ but every $\Delta(E,\tau)$ vanished,
+Propositions~\ref{prop:transpose} and~\ref{prop:window} would imply
+$\pi_A=\pi_B$, a contradiction. Hence a finite event and even flip
+have $\Delta\ne0$. Their paths are finite, so $L_A<\infty$ and a finite
+packing period $D_0$ exists. Theorem~\ref{thm:repair} proves the asserted
+strict lower bound. Lemmas~\ref{lem:inversion} and~\ref{lem:fourport}
+give Corollary~\ref{cor:fourport}. The four-port difference is not the
+color witness $\Delta$; this argument establishes existence, not a
+numerical conversion between them.
+
+\section{Numerical evidence}\label{sec:numerics}
+All numerical values below are inherited from the accompanying finite
+computations. We distinguish integer identities, deterministic floating
+point calculations, and Monte Carlo statistics. None is a thermodynamic
+error bound. Coordinates are those of Section~\ref{sec:model}; the physical
+free-prism set
+$\{(0,0),(1,0),(-1,0),(1,-1)\}$ in $(u,v)$ becomes
+\[
+ S_0=\{(0,0),(1,0),(-1,0),(0,-1)\}
+\]
+in $q$ coordinates. Throughout, the signed statistic is
+$D(S)=q(S)-q(-S)$ on the $A$ face.
+
+\subsection{Finite cylinders and exact finite counts}
+The matrices underlying the finite-cylinder calculations have integer
+entries, but their Perron vectors and the following moments were
+computed in floating point, without rational interval certificates.
+Only the half-flux sector was analyzed. The maximum is over the prescribed
+four-port shapes of triangular-lattice diameter at most two; it is not
+a supremum over arbitrary support.
+\begin{center}\begin{tabular}{lrr}
+Section & $D(S_0)$ & largest $|D(S)|$\\\hline
+$2\times2$ & undefined & $0$\\
+$2\times4$ & undefined & $1.36\,10^{-20}$\\
+$2\times6$ & undefined & $5.31441\,10^{-4}$\\
+$3\times4$ & $5.73373\,10^{-4}$ & $5.73373\,10^{-4}$\\
+$4\times3$ & $-5.76068\,10^{-5}$ & $5.73373\,10^{-4}$\\
+$4\times4$ & $1.93535\,10^{-4}$ & $3.03153\,10^{-4}$\\
+$3\times6$ & $1.14044\,10^{-3}$ & $1.14044\,10^{-3}$
+\end{tabular}\end{center}
+For width two, $S_0$ has repeated ports, so it is not a four-element
+set and its entry is deliberately undefined. Values are anisotropic
+and nonmonotone; a width-three cylinder is not a three-dimensional
+limit. Integer checks, in contrast, give exactly
+$\tr K^2=87546$ and $\tr(KK^{\mathsf T})=91710$ on the $2\times3$
+section. Seven exact free-prism counts with $n\le7,h\le3$ give positive
+$D$ between approximately $0.848\,10^{-3}$ and $1.198\,10^{-3}$, but
+their certified boundary errors are of order one. These finite exact
+signs do not certify the half-space sign.
+
+\subsection{Monte Carlo free-face statistic}
+The sampler alternates uniformly chosen in--out pairings with independent
+reversal of every resulting loop or open path. Given pairings, the
+indicator that the four specified ports form two internal pairs is an
+unbiased conditional estimator of the four-spin product. The table uses
+horizontal periodicity and free top and bottom, averaging over all
+translations of $S_0$. Errors are one estimated standard error.
+\begin{center}\begin{tabular}{rrl}
+$L$ & $h$ & $D(S_0)\ \pm\ \sigma$\\\hline
+8 & 8 & $(7.63967\pm0.20599)\,10^{-4}$\\
+16 & 16 & $(7.92384\pm0.21761)\,10^{-4}$\\
+32 & 16 & $(7.82117\pm0.08160)\,10^{-4}$\\
+16 & 32 & $(7.99835\pm0.17720)\,10^{-4}$\\
+32 & 64 & $(7.786\pm0.120)\,10^{-4}$\\
+32 & 128 & $(7.967\pm0.100)\,10^{-4}$
+\end{tabular}\end{center}
+The first four rows use eight independent chains and the maximum of
+three blocking-scale errors and the chain-mean error. The added thick
+slabs use six chains and the larger of blocking and chain errors.
+The original validation included exact $2\times2\times1$ free-graph
+single- and two-port moments, four free-prism four-port comparisons,
+and periodic symmetry and initial-state checks, all within their
+specified three-standard-error gates.
+
+A separate $4\times4$ periodic comparison checks slow thickness convergence
+against the floating Perron reference, not an exact half-space value.
+Here $S_3=\{(0,0),(0,-2),(1,-1),(1,0)\}$.
+\begin{center}\begin{tabular}{rll}
+$h$ & $10^4D(S_0)$ & $10^4D(S_3)$\\\hline
+24 & $3.497\pm0.120$ & $-2.576\pm0.190$\\
+40 & $2.585\pm0.200$ & $-2.755\pm0.210$\\
+96 & $2.026\pm0.210$ & $-2.906\pm0.240$\\
+192 & $1.754\pm0.220$ & $-2.775\pm0.091$\\
+Perron reference & $1.93535$ & $-3.03153$
+\end{tabular}\end{center}
+The errors in this comparison use six chain means, hence only five
+between-chain degrees of freedom. The shallow slabs are not compatible
+with the thick limit for every statistic, so they were retained rather
+than silently counted as successful thickness validation.
+
+\subsection{Why this is not a certificate}
+The sampled signal near $7.9\,10^{-4}$ is stable on the reported large
+slabs, but a standard error controls sampling at a fixed finite size,
+not the bias relative to $\pi_A$. The separate finite-prism feasibility
+study returned \emph{NO-GO under its prescribed numerical decision rule}.
+At $5\times5\times5$, the row-deficit error for $-S_0$ was
+$1.08944\pm0.00208$, while its target was $4\,10^{-4}$: a reduction
+by about $2724$ would be needed at that sampled size.
+From only $n=h=8,16$, a power-law extrapolation predicts target size
+about $3.73\,10^4$, whereas an exponential extrapolation predicts about
+$106$. Both exceed the stipulated exact-counting feasibility threshold
+by a large margin. Those two-point fits have zero residual degrees of
+freedom. Adding the $n=5$ anchor rejects both pure models at the measured
+precision; neither prediction is a reliable asymptotic law. The study
+therefore invoked its early-stop rule, skipping larger free prisms and
+the dedicated $64\times64\times64$ transverse-tail run. It did not prove
+that all possible finite certificates fail.
+
+The bound in~\eqref{eq:through} is itself far too weak at computable
+heights to certify the observed signal. Moreover, the $\Delta$ in
+Theorem~\ref{thm:main} is a weighted color insertion witness, not $D(S_0)$.
+No numerical lower bound on $s_\Ih-s_\Ic$ is obtained by substituting the
+Monte Carlo four-port difference into that theorem.
+Appendix~\ref{app:checks} records exact checks of finite algebra;
+these do not validate the infinite-volume arguments by computation.
+
+\section{Guide for the reviewer}\label{sec:guide}
+The following seven points merit particular attention.
+\begin{enumerate}
+\item Section~\ref{sec:face}, Proposition~\ref{prop:through}: the selected
+upper tails must be measurable outside the resampled set; charging a
+resulting upper-to-upper path to its unique minimum layer and tile must
+not count it twice.
+\item Section~\ref{sec:face}, Lemma~\ref{lem:finite-energy}: the overlay
+weight and filling bound must remain uniform for arbitrary unpinned
+hard caps, including those with free terminals.
+\item Sections~\ref{sec:model} and~\ref{sec:cubic}: shell completion,
+finite-torus entropy tiling and the label entropy shift must use the
+same per-vertex normalization and handle hard constraints.
+\item Section~\ref{sec:cubic}: whole-plane conditioning and two-sided
+Markov gluing must justify the pressure of $\lambda_1$; finite-window
+Markov properties cannot be assumed in their place.
+\item Section~\ref{sec:repair}: repairs occupy noninteracting two-layer
+pairs; the finite-box KL identity and convexity direction precede the
+entropy-rate limit. The factor $4D_0^2$ counts original vertices.
+\item Section~\ref{sec:faces-equal}: the complex phased basis change
+requires local parity conjugation before transpose symmetry transfers
+to the arrow basis; cut ratios need a nonzero denominator.
+\item Proposition~\ref{prop:window}: the Hamming control is averaged over
+windows. The order is fixed-window torus limit, then $R$, then $h$,
+then $n$, and it cannot be replaced by a bound at a selected port.
+\end{enumerate}
+The manuscript is a human-review draft. The finite checks below are
+supporting tests, not formal verification of these steps.
+
+\appendix
+\section{Differences from the longer draft}\label{app:diff}
+The following records mathematical and expository changes relative to
+the source drafts. Equation and lemma labels here identify their final
+locations; the old descriptions identify the corresponding source passages.
+\begin{enumerate}
+\item \emph{Volume normalization.} Equation~\eqref{eq:repair} uses
+$8D_0^2L_A^2$ in the denominator of the volume gap. The expression with
+$4D_0^2L_A^2$ in the long draft concerns a differently normalized
+interface quantity and must not be reused as the volume denominator.
+There are $4D_0^2$ vertices per repair cell and Pinsker supplies another
+two.
+\item \emph{Involution substitution.} Lemmas~\ref{lem:path-flip} and
+\ref{lem:cubic-join} explicitly use $W(Tx)=1/W(x)$. Treating $W(Tx)$
+as $W(x)$ would leave a spurious weight factor in the join identity.
+\item \emph{Repair support.} Lemma~\ref{lem:box-kl} uses the two-layer
+support of this specific test. The long draft's argument for a general
+large block required large separation; it cannot by itself justify
+adjacent layer pairs.
+\item \emph{Cut identification.} Proposition~\ref{prop:window} replaces
+the long draft's portwise citation by window averages and four explicit
+comparisons, with the order $R$, then $h$, then $n$.
+\item \emph{Color normalization.} Lemma~\ref{lem:color} counts
+$Z^{\rm col}=2^{|V|}Z^{\rm ice}$ and Proposition~\ref{prop:omega} accounts
+for conditional label entropy. Thus the pressure shift is exactly
+$\log2$ per vertex, not per cell.
+\item \emph{Standalone graph proof.} Proposition~\ref{prop:through}
+spells out residual connectivity and the spanning-tree parity solution;
+it does not invoke the exchange theorem to which the long draft referred.
+This expands the same graph argument, without importing that theorem.
+\item \emph{Precision of statements.} Free-face uniqueness is restricted
+to the free exhaustion class; odd spin moments require global reversal;
+finite-cylinder Perron outputs are labeled floating point, even when
+the underlying matrices are exact. The skeleton's proposed numerical
+claim of a single required size $10^4$ is replaced by both extrapolations
+and their diagnosed failures in Section~\ref{sec:numerics}.
+\end{enumerate}
+No additional research theorem beyond the audited route is intended.
+The expanded finite graph and entropy arguments are presented in full
+so that a reviewer can check that they follow from those sources.
+
+\section{Exact finite checks}\label{app:checks}
+The retained exact checks enumerate internal binary colors independently
+of the transfer insertion formulas. For every even face toggle they
+construct paths, compare explicitly reweighted fillings to matrix traces,
+and check the reflected two-layer law using its actual face denominator.
+They also sum the Gibbs test for each fixed pair of outer face colors.
+The following results were recorded previously and are reproduced here;
+these exhaustive checks were not rerun for manuscript preparation.
+\begin{center}\begin{tabular}{lrr}
+Check & $2\times2$ & $2\times3$\\\hline
+Internal fillings & 4096 & 262144\\
+Even toggles, including empty & 8 & 32\\
+Singleton boundary events & 16 & 64\\
+Integer comparisons & 34304 & 8413184\\
+Torus heights for insertions & $2,3,4$ & $2,3,4$\\
+Maximum insertion error & 0 & 0\\
+Maximum reflected-test error & 0 & 0\\
+Maximum fixed-exterior test error & 0 & 0
+\end{tabular}\end{center}
+The independent color tensor equals $2^{2C}SKS^*$ entrywise.
+For example at height two,
+$Z_{\rm col}=194641920=256^2\cdot2970$ on $2\times2$, and
+$Z_{\rm col}=1468778151936=4096^2\cdot87546$ on $2\times3$.
+The latter section has a nonzero finite cyclic witness with maximum
+absolute value $2879/700368$, so agreement is not explained solely by
+all witnesses vanishing. A finite-height layer marginal is not necessarily
+the infinite cubic maximizing law; that rational witness does not
+establish a bulk gap. The fixed-exterior test also follows from the path
+bijection, so it is not an independent proof of that bijection.
+
+For preparation of this draft only, the existing integer matrices were
+additionally checked for $K^{\mathsf T}=\mathcal R K\mathcal R$:
+all 256 and 4096 entries, respectively, agree exactly.
+This public snapshot includes the manuscript and its finite-check summaries. The underlying enumeration scripts were kept in the research checkout.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\enlargethispage{\baselineskip}
+\begingroup\small
+\begin{thebibliography}{1}
+
+\bibitem{chen2026polytype}
+Zhengyue Chen and Sheng Ran, \emph{Hexagonal stacking maximizes proton
+  configurational entropy among ice-i polytypes}, 2026, v2 2026-10.
+
+\bibitem{li2024}
+De-Zhang Li, Yu-Jie Cen, Xin Wang, and Xiao-Bao Yang, \emph{Residual entropy of
+  ice: A study based on transfer matrices}, Physical Review B \textbf{110}
+  (2024).
+
+\bibitem{nagle1966}
+J.~F. Nagle, \emph{Lattice statistics of hydrogen bonded crystals. i. the
+  residual entropy of ice}, Journal of Mathematical Physics \textbf{7} (1966),
+  1484--1491.
+
+\bibitem{pauling1935}
+Linus Pauling, \emph{The structure and entropy of ice and of other crystals
+  with some randomness of atomic arrangement}, Journal of the American Chemical
+  Society \textbf{57} (1935), 2680--2684.
+
+\bibitem{xu2025tn}
+Xia-Ze Xu, Tong-Yu Lin, and Guang-Ming Zhang, \emph{Equivalence of residual
+  entropy of hexagonal and cubic ices from tensor network methods}, 2025, v3
+  2026-06; published as Phys. Rev. B 113, 214416 (2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

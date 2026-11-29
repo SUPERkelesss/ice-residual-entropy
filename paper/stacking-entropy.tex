@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdftitle={Stacking extrema and entropy bounds for ice I}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Ic}{\mathrm{Ic}}
+\newcommand{\Ih}{\mathrm{Ih}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Stacking extrema and entropy bounds for ice I}
+\author{Research manuscript}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that cubic stacking minimizes the ideal ice-rule entropy among
+periodic uniform-registry ice-I polytypes. The argument uses a common
+weighted geometric mean for a nonnegative transfer matrix and its
+transpose, followed by local convergence of Eulerian orientation counts.
+Closed-trail enumeration and periodic quotient certificates give
+\(1.50645556<w_{\Ic}\le w_\sigma\le w_{\Ih}<1.5134461\) and
+\(w_{\Ic}<1.5129971\).
+The equality question for cubic and hexagonal ice remains open.
+We also give a weighted cycle lower bound for Eulerian multigraphs of
+varying degrees.
+\end{abstract}
+
+\section{Ice-I layer transfer}
+
+An ice-rule configuration is an orientation with two incoming and two
+outgoing bonds at every vertex. On a closed graph \(G\), write \(Z(G)\)
+for its count. We use the per-vertex configuration constant
+\(w=\lim Z(G)^{1/|V(G)|}\) and the entropy \(s=\log w\) in units of
+Boltzmann's constant. The transverse section is
+\(Q=(\mathbb Z/n\mathbb Z)^2\). At each layer and each \(q\in Q\) there
+are two vertices \(U(q),V(q)\). Write \(D=\{0,e_1,e_2\}\). A layer of
+sign \(\varepsilon\in\{+1,-1\}\) has bonds \(V_z(q)U_z(q+\varepsilon d)\)
+for \(d\in D\) and a bond \(V_z(q)U_{z+1}(q)\). The fourth bond at \(U\)
+comes from the previous layer. This coordinate choice is an integral
+change of basis of the uniform-registry model in \cite{chen}.
+
+Select a bond when its arrow points from \(U\) to \(V\), so each vertex
+has selected degree two. For the positive layer, the matrix \(K_{ab}\)
+counts fillings with external masks \(a\) at \(U\) and \(b\) at \(V\).
+Exchanging \(U\) and \(V\) gives the negative layer matrix
+\(K^{\mathsf T}\). A period of \(L\) layers with transfer product \(W\),
+repeated \(m\) times, has count \(\tr W^m\).
+Constant signs give Ic and alternating signs give Ih \cite{li,chen}.
+
+\section{Stacking extrema}
+
+\begin{lemma}[A matrix word bound]\label{lem:word}
+For a finite nonnegative square matrix \(A\) and any length-\(L\) word
+\(W\) in \(A,A^{\mathsf T}\),
+\[
+ \rho(A)^L\le \rho(W)\le \|A\|_2^L .
+\]
+If \(A\) is irreducible with positive diagonal, a word using both letters
+achieves the lower bound exactly when the positive left and right Perron
+vectors of \(A\) are proportional.
+\end{lemma}
+\begin{proof}
+The upper bound follows from submultiplicativity. For the lower bound,
+take \(A\) irreducible with \(\rho=\rho(A)>0\). Let \(r,\ell\) be its
+positive right and left Perron vectors, scaled so that
+\(\sum_i\ell_i r_i=1\). Put \(\pi_i=\ell_i r_i\) and
+\(F(x)=\prod_i x_i^{\pi_i}\) for \(x>0\). The matrix
+\(P_{ij}=A_{ij}r_j/(\rho r_i)\) is stochastic with invariant law
+\(\pi\). Weighted arithmetic--geometric mean in each row gives
+\[
+ F(Ax)\ge \rho F(r)
+ \prod_j(x_j/r_j)^{\sum_i\pi_i P_{ij}}=\rho F(x).
+\]
+Transposition interchanges \(r,\ell\) and preserves \(\pi\). Iteration
+gives \(\|W^m\one\|_\infty\ge F(W^m\one)\ge\rho^{mL}\).
+The spectral radius formula gives the result. If \(A\) is reducible and
+\(\rho>0\), keep intermediate indices in an irreducible principal block
+attaining \(\rho\). The embedded product is entrywise bounded above by
+\(W\), so monotonicity gives the bound. The case \(\rho=0\) is immediate.
+
+With positive diagonal, a word product contains the entire positive
+support of either letter it uses, so it is irreducible. Apply the
+geometric mean inequalities around a cycle of factors to its positive
+Perron vector. If the total is equality, each row step is equality.
+The positive diagonal and irreducibility then force an input to an \(A\)
+step to be proportional to \(r\), and an input to an \(A^{\mathsf T}\)
+step to be proportional to \(\ell\). A change of letter forces
+proportionality. Conversely a common positive Perron vector is a positive
+eigenvector of every word with eigenvalue \(\rho^L\).
+\end{proof}
+
+\begin{theorem}[Three-dimensional comparison]\label{thm:stacking}
+For every periodic uniform-registry ice-I word \(\sigma\),
+\[
+ w_{\Ic}\le w_\sigma\le w_{\Ih}.
+\]
+Every limit point of the entropy per vertex of uniform-registry closed
+boxes, with both transverse injectivity radius and height growing, lies
+in \([s_{\Ic},s_{\Ih}]\). Each value in that interval is realized by a
+stacking with a limiting entropy and lies in the closure of the periodic
+entropy rates.
+\end{theorem}
+\begin{proof}
+For fixed \(Q\), \(\limsup_m(\tr W^m)^{1/m}=\rho(W)\). The trace is
+bounded above by the dimension times \(\rho(W)^m\). On multiples of
+the period of a maximal Perron block, the trace of that block has
+exponential rate \(\rho(W)\). Choose such repetition counts tending
+to infinity so that the normalized log count approaches
+\(\log\rho(W)/(2|Q|L)\) as \(Q\) grows. Ic has rate
+\(\log\rho(K)/(2|Q|)\); Ih has rate
+\(\log\rho(KK^{\mathsf T})/(4|Q|)=\log\|K\|_2/(2|Q|)\).
+These are the two bounds of Lemma~\ref{lem:word}. The corresponding
+finite Eulerian graphs converge locally to their infinite lattices.
+The local convergence theorem for Eulerian orientations \cite{bencs}
+implies convergence of the normalized log counts. Interleaving
+exhaustions with the same local limit identifies their limits.
+
+For a sequence of finite words, compare each closed box with a sufficiently
+large periodic repetition of its word, chosen to approximate that word's
+thermodynamic entropy. The two sequences see the same frequencies of every
+fixed-radius layer pattern away from the closing seam and any transverse
+identification. The seam affects a vanishing fraction of roots. By local
+compactness, on any subsequence realizing a limit point the two sequences
+have a further common local limit. The same counting convergence theorem
+makes their entropy difference tend to zero, proving the bounds.
+
+For \(0\le p\le1\), append segments of length \(2j\) for successive
+positive integers \(j\). Within segment \(j\), use \(2\lfloor pj\rfloor\)
+cubic layers and the remaining layers in alternating order. Through
+segment \(J\) there are \(J(J+1)\) layers and at most \(2J\) joins.
+A partial final segment contributes \(O(J)\) layers. The rooted local
+limit is the mixture of cubic and hexagonal environments with weights
+\(p,1-p\). Large pure-phase tori in disjoint union with the same proportions
+have this local limit and factorized counts. Thus the mixture realizes
+\(p s_{\Ic}+(1-p)s_{\Ih}\). Periodic repetitions of the prefixes
+approach the same rate.
+\end{proof}
+
+\paragraph{Finite sections.}
+Each common mask-weight block of \(K\) is primitive. Its diagonal is
+positive because one can select a whole offset matching and choose
+the zero-offset edges at the zero positions of both masks. Moving
+one occupied slot by \(e_1\) or \(e_2\) gives a positive entry by
+selecting the other full matching, the move edge and the zero-offset
+edges at the positions empty in both masks. The move graph is weakly
+connected, and each vertex has equal in- and out-degree by summing
+\(a(q)-a(q+e_i)\) over \(Q\). This makes it strongly connected.
+Consequently the fixed-section gap is
+\(\delta_Q=(2|Q|)^{-1}\log(\|K\|_2/\rho(K))\).
+Inversion intertwines \(K\) and \(K^{\mathsf T}\). It fixes the
+translation orbits of masks of weight at most two and their complements.
+Averaging nonnegative Perron vectors for \(K\) and \(K^{\mathsf T}K\)
+shows that the translation-invariant subspace retains both extrema.
+Thus these low and high flux blocks have equal spectral radius and norm.
+
+For the particular rectangular sections below the offsets in the
+rectangular coordinates are \(0,(1,0),(1,1)\).
+If \(B\) is the translation orbit row-sum matrix and \(D_o\) is diagonal
+with orbit sizes, a primitive block is certified equal when
+\((D_oB-B^{\mathsf T}D_o)B^j\one=0\) for \(0\le j<\dim B\).
+Cayley--Hamilton extends the identities to all \(j\); the Perron limit
+of the normalized iterates then gives a common Perron vector in
+orthonormal orbit coordinates. Weighted Schur gives the norm bound.
+Integer comparison vectors yield one-sided Collatz--Wielandt and
+Rayleigh bounds in the remaining blocks. The resulting full-matrix
+comparison is:
+\[
+\begin{array}{c r r}
+\text{section}&\text{upper }\rho(K)&\text{lower }\|K\|_2\\
+\hline
+2\times b,\ 2\le b\le5 & \multicolumn{2}{c}{\text{equality}}\\
+3\times3 & 1917.524 & 1917.674\\
+2\times6 & 25470.395 & 25470.687\\
+3\times4,\ 4\times3 & 22771.626 & 22771.774
+\end{array}
+\]
+These comparisons use fixed \(Q\). A positive \(\delta_Q\) at a
+fixed section can tend to zero when the transverse area grows.
+
+\section{Lower bound from closed trails}
+
+On a closed four-regular graph with \(N\) vertices, independently
+choose one of three pairings of half-edges at each vertex. The pairings
+partition the edges into \(X\) unoriented closed trails. Each trail has
+two orientations, and each Eulerian orientation has two compatible
+pairings per vertex. Hence
+\[
+ Z(G)=(3/2)^N\E\,2^X.
+\]
+Fix a finite set \(\mathcal T\) of permitted edge-simple trails, where
+starting point and reversal are identified. If \(l(T)\) is the length
+and \(d(T)\) the number of distinct vertices, the event that a trail
+appears fixes one pairing at each of its vertices and has probability
+\(p_T=3^{-d(T)}\). Two trails that share a vertex but no edge request
+the same pairing there. Thus a family of edge-disjoint trails appears
+with probability at least the product of its activities.
+
+Make trails adjacent when they share an edge. Let \(H(t)\) be the
+independence polynomial with activities \(tp_T\), and \(N[T]\) the
+closed neighborhood in this conflict graph. Expanding \(2^X\) over
+subsets gives \(\E 2^X\ge H(1)\). In the normalized independence
+measure,
+\[
+ (\log H)'(t)=\sum_T p_T\,\Pr_t(I\cap N[T]=\varnothing).
+\]
+Deleting a specified occupied trail shows that
+\(\Pr_t(S\in I)\le tp_S\). The union bound and integration give
+\begin{equation}\label{eq:activity}
+ \log H(1)\ge \sum_Tp_T-\frac12\sum_T\sum_{S\in N[T]}p_Tp_S.
+\end{equation}
+
+In the line graph, an edge-simple trail is a simple cycle on the
+original edges. The intersection of distinct cycles is a union of
+paths and isolated vertices. When two trails conflict, the number
+of common original edges minus the number of common unoriented turns
+is at least one unless the trails coincide. Include an explicit
+diagonal term for identical trails. On a sufficiently large cubic-ice
+torus, write
+\[
+ A=N^{-1}\sum_Tp_T,\qquad
+ B=N^{-1}\sum_T l(T)p_T,\qquad D_2=N^{-1}\sum_Tp_T^2 .
+\]
+The four affinely independent bond offsets \(0,e_1,e_2,e_3\) of the
+diamond lattice may be permuted by integral affine coordinate changes
+that preserve periods \(n\mathbb Z^3\); sublattice exchange and
+inversion give vertex transitivity. Thus all edges and all unoriented
+turns, respectively, have common total activity \(B/2\) and \(B/6\).
+There are \(2N\) edges and \(6N\) turns. The ordered conflict sum per
+vertex is bounded by \(2(B/2)^2-6(B/6)^2+D_2\). Using
+\eqref{eq:activity} and taking the local limit gives
+\begin{equation}\label{eq:lower}
+ \log(w_{\Ic}/(3/2))\ge A-B^2/6-D_2/2 .
+\end{equation}
+
+\subsection*{Integer trail table}
+The densities below count unoriented trails per original vertex.
+Within a row the entries run consecutively in \(d\), starting at the
+middle column.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+\(l\)&first \(d\)&densities\\
+\midrule
+6&6&2\\
+8&8&3\\
+10&10&24\\
+12&11&24, 94\\
+14&13&96, 582\\
+16&14&24, 912, 3126\\
+18&16&696, 5232, 19402\\
+20&17&192, 4992, 39432, 118110\\
+22&19&3072, 47544, 262128, 759846\\
+24&20&888, 39712, 358968, 1888416, 4930656\\
+\bottomrule
+\end{tabular}
+\end{center}
+One enumeration fixes an unordered pair of origin ports and joins
+length-\(l/2\) paths starting at these distinct ports. Group by common
+tip, reject pairs with a shared edge, and use the size of the union of
+visited vertices for \(d\). Multiply by six for the possible port pairs
+and divide by \(l\) for marked traversals, including repeated visits
+to the origin. The independent enumeration directly walks the full
+trail. Translate its smallest lexicographic \(U\) vertex to the
+origin and use the smallest port used there as its first step. This
+fixes a unique representative even under a repeated visit. Divide by
+two to convert the count per translation cell to the count per
+vertex. The 26 nonzero entries agree between methods, and the simple
+cycle diagonal agrees with the table in \cite{guttmann}.
+For the rows shown, the right side of \eqref{eq:lower} is exactly
+\[
+ u=\frac{228370160157871273327}{53177628717915006575574}.
+\]
+The rational comparison
+\((3/2)(1+u+u^2/2+u^3/6)>1.50645556\)
+implies the stated strict lower bound.
+
+\section{Upper bounds from periodic quotients}
+
+For a two-sheeted cover \(\widetilde G\) of an Eulerian graph \(G\),
+\(Z(\widetilde G)\le Z(G)^2\) \cite{csikimolay}. One proof groups
+orientations by the base edges whose two lifts agree, and by their
+directions. On the remaining edges, use an unoriented half-edge
+pairing at each vertex. Each resulting circuit contributes two choices
+when the twist parity is even and none when it is odd. A compatible
+orientation has multiplicity \(\prod_v j_v!\), where \(j_v\) is the
+number of incoming remaining half-edges. This factor is common within
+the group. The untwisted double copy has two choices on every
+circuit and therefore bounds the cover.
+
+In particular, for a four-regular base the exact quotient
+\(Z(\widetilde G)/Z(G)^2\) is the probability of even twist on every
+circuit obtained by drawing two independent uniform base orientations
+and uniformly pairing incoming and outgoing half-edges of their
+difference. On the Ice-I quotients the first horizontal doubling
+\(2\times3\to2\times6\) has a relative Ih-to-Ic log probability rate
+per layer strictly greater than \(292/25470687\), by the two fixed-width
+comparisons above and \(\log x\ge1-1/x\). A subsequent alternating
+doubling of both axes gives an absolutely convergent signed series for
+the normalized bulk difference. If \(g_j\) is the relative log count
+rate per layer at stage \(j\), its increments
+\(\eta_j=g_{j+1}-2g_j\) are bounded by \(k_j\log2\) in magnitude, where
+\(k_j\) is the number of twists per layer. Indeed, coincidence of the
+two orientations on the twist set suffices for even parity, and
+Cauchy--Schwarz lower bounds this coincidence probability by
+\(2^{-k_j L}\) at height \(L\).
+Here \(k_{2r}=2\cdot2^r,\ k_{2r+1}=12\cdot2^r\).
+The limit satisfies \(12(s_{\Ih}-s_{\Ic})=
+\sum_{j\ge0}\eta_j/2^{j+1}\), with \(g_0=0\).
+The absolute tail after the first increment is bounded by \(7\log2\).
+Its signed value remains undetermined.
+
+\subsection*{Application to an upper certificate}
+For a full-rank period lattice \(\Lambda\), successively double the
+basis periods. The sequence of covers has decreasing normalized log
+counts and converges locally to the physical lattice. Therefore every
+finite period quotient gives a three-dimensional upper bound.
+
+Use a primitive projection \(h=ax+by+ck\) on crystallographic cell
+coordinates \((x,y,k)\), with \(k\) the complete cell index in the
+stacking direction. The kernel modulo \(m\) is a full-rank period
+lattice. Let \(p=4\) for Ih and \(p=2\) for Ic. Assign vertex type \(s\)
+time \(ph+\phi_s\) with distinct residues modulo \(p\). At projected
+layer \(z\) the three in-layer offsets are
+\((-1)^z(0,a,b)\). The bond to the next layer shifts \(h\) by \(c\)
+exactly when it crosses the cell boundary.
+
+Scan the vertices in time order. The state is an orientation bit on
+each labeled edge crossing the cut, with one indicating a forward
+arrow in time. At a vertex with \(i\) earlier legs and \(o=4-i\) later
+legs, keep inputs and outputs precisely if \(j+o-k'=2\), where \(j\)
+and \(k'\) count forward arrows on the earlier and later legs. Copy
+all continuing bits. Sweep one period of \(p\) vertices and identify
+edge labels by translation to obtain a nonnegative integer operator
+\(T\). Closing \(m\) cells gives \(\tr T^m\) orientations. For
+sufficiently large \(m\), the covering argument gives
+\(w^{pm}\le\tr T^m\le\dim(T)\rho(T)^m\); hence \(w^p\le\rho(T)\).
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Lattice & \((a,b,c)\) & phases in type order & cut bits & \(\rho(T)\) upper\\
+\midrule
+Ih & \((2,10,1)\) & \((0,9,10,3)\) & 21 & \(1311619/250000\)\\
+Ic & \((3,4,20)\) & \((0,7)\) & 21 & \(57229/25000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, start with every coordinate \(2^{36}\).
+Each of 180 steps applies \(T\) then, separately for each mask weight,
+rescales the largest new coordinate \(M\) to \(2^{36}\).
+A coordinate \(u\) is stored as
+\(\max\{1,\lfloor (2^{36}u+\lfloor M/2\rfloor)/M\rfloor\}\) for
+\(M>0\); set the coordinates to one if \(M=0\).
+For each phase in the table, the final vector \(v>0\) satisfies
+\(qTv\le b v\) on all \(2^{21}\) states, with \(b/q\) the stated
+rational. Suitable integer overflow checks were used in the
+certificate evaluation. The bound follows from the maximum row sum
+after diagonal similarity by \(v\). The strict decimal bounds follow
+by rational comparison after raising the proposed upper endpoints
+to the \(p\)th power.
+
+As an independent graph check, on the same quotients choose two
+outgoing edges from every \(V\) and retain the coefficient of degree
+two at every \(U\). For \(m=3,4,5\), this gives Ih counts
+\(522,5346,34338\) and Ic counts \(42,162,306\), matching the corresponding
+retimed transfer traces. Additional small multigraph cases agree with
+direct orientation enumeration.
+
+\section{A weighted cycle bound at varying degree}
+
+\begin{theorem}
+Let \(G\) be a finite undirected multigraph with all degrees even, where
+each labeled loop has two orientations. A cycle is unoriented and
+simple, with loops and pairs of parallel edges allowed. For
+\(D_C=\max_{v\in C}d_v\), define
+\[
+ S(G)=\prod_v 2^{-d_v/2}\binom{d_v}{d_v/2},\qquad
+ \lambda(d)=(d-1)\log\!\frac{d}{d-1},\qquad
+ \Psi(G)=\sum_C\lambda(D_C)\prod_{v\in C}(d_v-1)^{-1}.
+\]
+Then \(\log(Z(G)/S(G))\ge\Psi(G)\). Subdivision of an edge leaves
+the bound invariant. A component consisting entirely of a single
+degree-two cycle attains its bound.
+\end{theorem}
+\begin{proof}
+Omit isolated vertices. Choose a vertex \(v\) of minimum degree \(d\).
+Remove its \(k\) loops, pair its \(d-2k\) remaining half-edges uniformly,
+and join the other endpoints of each pair with a new labeled edge,
+forming \(G_P\). The remaining degrees are preserved. A base orientation
+allows \((d/2-k)!\) pairings, while each orientation of \(G_P\) gives
+\(2^k\) original orientations. Double counting and division by the
+baseline yield
+\[
+ \frac{Z(G)}{S(G)}
+ =R(d,k)\E_P\frac{Z(G_P)}{S(G_P)},\qquad
+ R(d,k)=\prod_{j=0}^{k-1}\frac{d-2j}{d-2j-1}
+ \ge\left(\frac d{d-1}\right)^k .
+\]
+Cycles avoiding \(v\) are unchanged. A cycle through \(v\) of length
+at least two survives as a shorter cycle if its two half-edges are
+paired, an event of probability \(1/(d-2k-1)\). Its shortened weight
+is \(d-1\) times the old weight because a maximum-degree vertex
+remains. New edge labels make the shortening injective on surviving
+cycles, and distinguish these from cycles avoiding \(v\).
+Each removed loop contributes \(\log(d/(d-1))\) to the old cycle
+sum. Thus \(\E_P\Psi(G_P)\ge\Psi(G)-k\log(d/(d-1))\).
+Induction using Jensen's inequality gives the result. At a subdivision
+vertex the degree-two baseline and cycle factors both equal one,
+and the orientation extends uniquely.
+\end{proof}
+The theorem recovers the regular-degree bound of \cite{srimani}.
+As a finite check, 368 labeled pseudographs on at most three vertices
+with degrees in \(\{2,4,6\}\) were compared by exact rational
+arithmetic after clearing the denominators of the logarithmic
+coefficients. Of these, 302 had mixed degrees and eight attained equality.
+
+\section*{Status of the three-dimensional endpoint comparison}
+
+The two-sided interval and the first doubling gain leave the endpoint
+equality question open. A separate manuscript gives a sufficient
+condition for a strict bulk gap in terms of inversion asymmetry of
+the cubic free-face law. Proving the premise for the physical law
+remains open. The published Lean library checks finite algebra,
+several fixed-geometry certificates and the abstract winding identities.
+The global arguments and the newest integer enumerations are documented
+here as mathematical proofs and exact calculations.
+
+\begin{thebibliography}{9}
+\bibitem{chen}
+Z. Chen and S. Ran, \emph{Hexagonal stacking maximizes proton
+configurational entropy among ice-I polytypes},
+\href{https://arxiv.org/abs/2608.07613}{arXiv:2608.07613}, 2026.
+\bibitem{li}
+D.-Z. Li, Y.-J. Cen, X. Wang, and X.-B. Yang,
+\emph{Residual entropy of ice: A study based on transfer matrices},
+\href{https://doi.org/10.1103/PhysRevB.110.195414}{Phys. Rev. B 110, 195414}, 2024.
+\bibitem{bencs}
+F. Bencs, M. Borb\'enyi, and P. Csikv\'ari,
+Eulerian orientation counts under local convergence,
+\href{https://arxiv.org/abs/2409.18012}{arXiv:2409.18012}, 2024.
+\bibitem{csikimolay}
+P. Csikv\'ari and S. Imolay, two-cover bound for Eulerian orientations,
+Theorem 1.7 of \href{https://arxiv.org/abs/1905.06678}{arXiv:1905.06678}.
+\bibitem{guttmann}
+A. J. Guttmann and I. Jensen, diamond lattice polygon counts,
+\href{https://bpb-ap-se2.wpmucdn.com/blogs.unimelb.edu.au/dist/0/310/files/2019/09/appendixstandalone.pdf}{Table 12 of the polygon enumeration appendix}.
+\bibitem{srimani}
+D. Srimani, J. Verstra\"ete, and J. Yang,
+weighted cycle lower bound for regular Eulerian graphs,
+\href{https://arxiv.org/abs/2611.29726}{arXiv:2611.29726}, 2026.
+\end{thebibliography}
+\end{document}
