@@ -83,4 +83,29 @@ The right side compares the Ic density of $\Phi$ with its Ih density under tilt 
 
    Even-area cross-sections show a sharp dip at $t=1$. For $t<1$ defects mix the flux blocks and add about $\tfrac12(K_c-K_h)\langle x^2\rangle$ to the gap. The excess of the plateau over $\delta_0$, multiplied by $|Q|$, is $3.0\times10^{-5}$ on both $4\times3$ and $4\times4$, so it scales as $1/|Q|$ and disappears in three dimensions. On a cylinder the defects are confined and $\Delta_Q$ is smooth at $t=1$. These data therefore leave the sign of $\kappa_c-\kappa_h$ undetermined, and the plateau values are no estimate of the bulk gap.
 
-Items 4 to 6 are floating-point results except for the ranks. They use ARPACK, power iteration, and linear programming on exact integer layer counts. The $\rho$ and $\|K\|$ values agree to all printed digits with the independent finite-cylinder computation of 16 November.
+7. **Size dependence of the zero-flux gap.** Exact enumeration on this machine reaches 20 cells. Cross-sections are quotients of the triangular lattice by sublattices of index $N$, given by periods $(n_1,0)$ and $(k,n_2)$ and identified under the twelve point symmetries. All 22 inequivalent tori with $12\le N\le20$ even and shortest period $|v|^2\ge7$ were computed, where $|(x,y)|^2=x^2+y^2-xy$. The most isotropic torus at each $N$ gives
+
+| $N$ | Torus $(n_1,n_2,k)$ | Two shortest $\lvert v\rvert^2$ | $\delta_0$ | $K_c$ | $K_c-K_h$ |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 12 | $(6,2,4)$ | 12, 12 | $0.81\times10^{-7}$ | 1.2916 | $2.16\times10^{-3}$ |
+| 14 | $(7,2,4)$ | 12, 13 | $2.18\times10^{-7}$ | 1.2989 | $2.26\times10^{-3}$ |
+| 16 | $(4,4,0)$ | 16, 16 | $3.27\times10^{-7}$ | 1.3052 | $2.48\times10^{-3}$ |
+| 18 | $(6,3,4)$ | 13, 19 | $4.70\times10^{-7}$ | 1.3082 | $2.41\times10^{-3}$ |
+| 20 | $(4,5,0)$ | 16, 21 | $5.53\times10^{-7}$ | 1.3121 | $2.53\times10^{-3}$ |
+
+   On near-isotropic tori $\delta_0$ grows by about $1.2\times10^{-7}$ per two cells. At fixed area a more elongated torus has a larger $\delta_0$, up to $1.26\times10^{-6}$ for $(10,2,3)$ at $N=20$. The stiffness difference stays between $2.0$ and $2.7\times10^{-3}$ over all 22 tori.
+
+8. **Local potential and Monte Carlo extrapolation.** On every torus $\delta_0=\operatorname{Var}_\pi(f)/(4N)$ holds to within $0.3\%$, with $f=\log(r/\ell)$ and $\pi=\ell r$ the cubic cut law. A $\pi$-weighted least-squares fit of $f$ to the inversion-odd part of the pattern counts on the seven-site hexagonal window explains $92\%$ of the variance on $(6,3,4)$, $86\%$ on $(4,5,0)$, and $87\%$ on $(4,4,0)$. The 20-cell potential applied to the 18-cell torus leaves $12\%$ unexplained, against $8\%$ for the 18-cell fit itself. The 16-cell potential differs more. Four-spin terms of range three raise the explained fraction to $99\%$ on a single torus and fail on transfer, with error above $100\%$, so tori of linear size 4 to 5 leave that range unresolved. A short-directed-loop Monte Carlo for Ic on $L\times L\times L_z$ at zero $c$-axis flux then measures $\langle S^2\rangle/(4N)$ for the sum $S$ of the fitted potential over a cut. It reproduces the exact value on two small tori: $4.2973\times10^{-7}$ against $4.304(6)\times10^{-7}$ on $(6,3,4)$, and $3.5893\times10^{-7}$ against $3.583(12)\times10^{-7}$ on $(4,4,0)$. The values $\langle S^2\rangle/(4N)\times10^{7}$ are
+
+| Cross-section | 18-cell potential | 20-cell potential |
+| --- | ---: | ---: |
+| $4\times4$ | 3.90 | 3.58 |
+| $6\times6$ | 6.17 | 5.92 |
+| $8\times8$ | 6.36 | 6.12 |
+| $12\times12$ | 6.45 | 6.18 |
+| $16\times16$ | 6.47 | 6.20 |
+| $24\times24$ | 6.43 | 6.22 |
+
+   Statistical errors are 1 to 3 in the last digit, and heights 24, 32, and 48 agree. The short-range part saturates from $6\times6$ on, near $6.3\times10^{-7}$. The growth of $\delta_0$ between 12 and 20 cells therefore reflects the suppression of cut-pattern fluctuations on small tori. Between $8\%$ and $14\%$ of the variance at the fitted sizes comes from longer-range structure whose large-volume contribution is undetermined. If it scales like the short-range part, the bulk gap is about $7\times10^{-7}$ per vertex. This is a rough numerical estimate without an error analysis. It is compatible with the tensor-network value $3(15)\times10^{-7}$ of Xu, Lin, and Zhang and lies well below the four-term truncation $3.05\times10^{-6}$ of the bulk series at $t=1$.
+
+Items 4 to 8 are floating-point results except for the ranks and the integer layer counts. They use ARPACK, power iteration, linear programming, and Monte Carlo sampling. The $\rho$ and $\|K\|$ values agree to all printed digits with the independent finite-cylinder computation of 16 November.
