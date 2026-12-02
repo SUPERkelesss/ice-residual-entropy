@@ -41,3 +41,46 @@ An early approach used Perron-vector overlaps and hard seams to express the bulk
 5. **Additional finite checks.** The finite Nagle log ratio on $2\times3$ has negative series coefficients. At height 2 the first two nonzero terms are $2t^4/27-4t^6/81$. At height 4 they are $10t^8/2187-88t^{10}/19683$. Both are consistent with a positive derivative on the interval. For the two six-slot quotients in Ha-1, a hidden-state representation using eight rotation orbits recovers the joint weight for each reflection choice at a fixed middle seam. Conditional on a zero middle seam, the indicators that the two endpoints are zero have covariance $36634883184639/465696400000000>0$. The conditional endpoint dependence therefore persists under the mixture.
 
 The algorithms, certificate inequalities, and normalizations are given in the [stacking manuscript](paper/stacking-entropy.tex). For this release, both trail enumerations, all integer frontier inequalities, and the small multigraph enumeration were rerun. Lean covers finite algebra and the Ha certificates listed above. The manuscripts give the mathematical arguments for the global stacking theorem, the physical limits in the entropy bounds, and the free-face criterion. Bulk Ih–Ic entropy equality remains open.
+
+## 2 December — Formal word sandwich, first-order criteria, and flux dependence
+
+Bulk Ih–Ic entropy equality remains open after this round.
+
+1. **Word sandwich in Lean.** Let $A$ be a nonnegative real square matrix with strictly positive vectors $r,\ell$ and $\rho>0$ such that $Ar=\rho r$ and $\ell^{\mathsf T}A=\rho\,\ell^{\mathsf T}$. Let $W$ be a product of $L$ factors, each $A$ or $A^{\mathsf T}$. Then $\rho$ is the spectral radius of $A$, and
+$$\rho(A)^L=\rho(A^L)\le\rho(W),\qquad \rho(W)^2\le\rho(AA^{\mathsf T})^L .$$
+The Lean statements are `IceWord.sandwich`, `IceWord.cubic_le_word`, `IceWord.spectralRadius_cubic`, and `IceWord.spectralRadius_toC_eq`, with `spectralRadius ℂ` from Mathlib. A version free of spectral theory is `IceWord.total_ge`: $\rho^{Lm}\le\sum_{i,j}(W^m)_{ij}$ for every $m$. The lower bound applies Jensen's inequality for the logarithm with weights $\pi_i=\ell_ir_i$ and passes to the spectral radius through Gelfand's formula for the row-sum norm. The upper bound uses submultiplicativity of the $C^*$ norm and needs no positivity. The proofs contain no `sorry` and depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+   Scope: the existence of positive Perron vectors is a hypothesis, since the Perron–Frobenius theorem is absent from the pinned Mathlib. Applying the theorem to an irreducible flux block that attains the spectral radius, and passing to three dimensions, remain arguments of the [stacking manuscript](paper/stacking-entropy.tex). The one-step inequality is of Friedland–Karlin type. The formalization is the contribution here, with no claim to a new matrix inequality.
+
+2. **Real weights and a single-layer density criterion.** The Schatten–Hölder inequality $|\operatorname{tr}W|\le\operatorname{tr}(KK^{\mathsf T})^n$ holds for every real matrix $K$ and every word $W$ of length $2n$. Hence Ih dominates Ic for any real single-layer weight, with mirrored weights on alternate Ih layers. Let $f_h^N(\lambda)$ and $f_c^N(\lambda)$ be the per-vertex log partition functions with layer weight $e^{\lambda\Phi}$ for a real function $\Phi$ of a single layer. Both are convex in $\lambda$ and $f_h^N\ge f_c^N$, so for every real $\lambda$
+$$f_h^N(0)-f_c^N(0)\ \ge\ \lambda\,\bigl[(f_c^N)'(0)-(f_h^N)'(\lambda)\bigr].$$
+The right side compares the Ic density of $\Phi$ with its Ih density under tilt $\lambda$. If the bulk entropies are equal, every single-layer density of Ic lies between the Ih densities at tilts $-\lambda$ and $+\lambda$, for each $\lambda>0$.
+
+3. **Defect cusp criterion.** In Nagle's even-subgraph representation $Z(t)=\sum_\Gamma t^{|\Gamma|}3^{-n_2(\Gamma)}$, with $t=1$ the ice point, complementation gives $Z(t)=t^{2N}Z(1/t)$. With $\tau=\log t$, the pressure $f$ is convex and $f(\tau)=2\tau+f(-\tau)$. Assume the thermodynamic limits $f_h,f_c$ exist near $\tau=0$ and set $\kappa_L=f_L'(0^+)-1\ge0$, half the jump of the edge density at the self-dual point. Then $s_h-s_c\ge\tau(\kappa_c-\kappa_h)-o(\tau)$ as $\tau\downarrow0$. Thus $\kappa_c>\kappa_h$ implies $s_h>s_c$, and equal entropies imply $\kappa_h\ge\kappa_c$. In arrow language $\kappa$ is the first-order response of the defect density to its fugacity. It vanishes in finite volume. The four known coefficients of the bulk pressure-gap series give $\sum kc_k\approx+4.7\times10^{-5}$ for the left derivative at $t=1$, the sign that corresponds to $\kappa_c>\kappa_h$. The tail of that series is uncontrolled, so the sign is unproved.
+
+4. **Three shortcuts excluded on periodic cross-sections.** The layer matrix $K$ is singular on $2\times L$ for $L\le6$ and on $3\times3$, and every flux block is nonsingular on $3\times4$ (exact rational ranks). This rules out a local linear relation among rows of $K$ for any window that embeds injectively in the $3\times4$ torus. A function $G$ of the seven-site hexagonal window whose translation sum $g$ satisfies $(K^{\mathsf T}-K)g\ge0$ entrywise exists on the $3\times4$ half-flux block and fails to exist on $4\times4$ and $3\times6$ (floating-point linear programs). With $r,\ell$ the right and left Perron vectors, $\max_j|\log(r_j/\ell_j)|$ on the half-flux block is $0.014$, $0.020$, and $0.068$ on $3\times4$, $4\times4$, and $3\times6$, so atypical cuts show an asymmetry of a few percent at most. The same computations give $\|K\|/\rho\ge\mathbb E[e^{(f(X_0)-f(X_1))/2}]\ge1$ for $f=\log(r/\ell)$ and consecutive cuts $X_0,X_1$ of the stationary cubic chain, by the Rayleigh quotient at $\sqrt{\pi}$. Numerically the logarithm of the middle term is about half of $\log(\|K\|/\rho)$.
+
+5. **Flux dependence of the gap.** At the ice point reflection positivity holds in each $c$-axis flux block. With $x=(m-|Q|/2)/|Q|$ for the block of flux $m$, the per-vertex gap $\delta(x)=\log(\|K_m\|/\rho(K_m))/(2|Q|)$ is
+
+| Cross-section | $x=0$ | Smallest nonzero $\lvert x\rvert$ | Next $\lvert x\rvert$ | $(\delta-\delta_0)/x^2$ |
+| --- | ---: | ---: | ---: | ---: |
+| $3\times3$ | no such block | $4.35\times10^{-6}$ at $1/18$ | $1.94\times10^{-5}$ at $1/6$ | — |
+| $3\times4$ | $2.73\times10^{-7}$ | $8.59\times10^{-6}$ at $1/12$ | $2.18\times10^{-5}$ at $1/6$ | $1.20\times10^{-3}$, $7.8\times10^{-4}$ |
+| $4\times4$ | $3.27\times10^{-7}$ | $5.17\times10^{-6}$ at $1/16$ | $1.63\times10^{-5}$ at $1/8$ | $1.24\times10^{-3}$, $1.02\times10^{-3}$ |
+| $3\times6$ | $1.05\times10^{-6}$ | $5.21\times10^{-6}$ at $1/18$ | — | $1.35\times10^{-3}$ |
+
+   For small $|x|$, $\delta(x)\approx\delta_0+1.2\times10^{-3}x^2$. Writing $s_L(x)=s_L(0)-\tfrac12K_Lx^2$, this corresponds to a $c$-axis flux stiffness $K_c\approx1.30$ with $K_c-K_h\approx2.5\times10^{-3}$. The gaps on odd-area cross-sections, which have no zero-flux block, are therefore dominated by the flux term. Blockwise reflection positivity requires $K_c\ge K_h$ when $\delta_0=0$, so the observed sign is consistent with either answer to the bulk question. At saturation $|x|=1/2$ both lattices reduce to independent honeycomb dimer layers and the gap vanishes exactly.
+
+6. **Cylinders at $t<1$.** A matrix-free layer operator with vertex weights $1+2t/3+t^2$, $1-t^2$, $(1-t)^2$ by number of selected edges reproduces the known ice-point spectra on $3\times3$, $4\times3$, and $4\times4$. The per-vertex gap $\Delta_Q(t)\times10^6$ is
+
+| $t$ | $3\times3$ | $4\times3$ | $5\times3$ | $4\times4$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.000 | 4.352 | 0.273 | 2.147 | 0.327 |
+| 0.995 | 3.932 | 1.930 | 2.395 | 1.792 |
+| 0.990 | 3.754 | 2.604 | 2.641 | 2.139 |
+| 0.980 | 3.460 | 2.754 | 2.659 | 2.197 |
+| 0.950 | 2.364 | 1.993 | 1.906 | 1.593 |
+| 0.900 | 1.062 | 0.909 | 0.869 | 0.728 |
+
+   Even-area cross-sections show a sharp dip at $t=1$. For $t<1$ defects mix the flux blocks and add about $\tfrac12(K_c-K_h)\langle x^2\rangle$ to the gap. The excess of the plateau over $\delta_0$, multiplied by $|Q|$, is $3.0\times10^{-5}$ on both $4\times3$ and $4\times4$, so it scales as $1/|Q|$ and disappears in three dimensions. On a cylinder the defects are confined and $\Delta_Q$ is smooth at $t=1$. These data therefore leave the sign of $\kappa_c-\kappa_h$ undetermined, and the plateau values are no estimate of the bulk gap.
+
+Items 4 to 6 are floating-point results except for the ranks. They use ARPACK, power iteration, and linear programming on exact integer layer counts. The $\rho$ and $\|K\|$ values agree to all printed digits with the independent finite-cylinder computation of 16 November.

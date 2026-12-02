@@ -11,3 +11,7 @@ import IceEntropy.Certificates.Ha8
 import IceEntropy.Certificates.Ha9
 import IceEntropy.Certificates.Ha10
 import IceEntropy.Certificates.Ha11
+import IceEntropy.WordCore
+import IceEntropy.WordLower
+import IceEntropy.WordUpper
+import IceEntropy.WordSandwich
