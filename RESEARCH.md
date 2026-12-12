@@ -109,3 +109,38 @@ The right side compares the Ic density of $\Phi$ with its Ih density under tilt 
    Statistical errors are 1 to 3 in the last digit, and heights 24, 32, and 48 agree. The short-range part saturates from $6\times6$ on, near $6.3\times10^{-7}$. The growth of $\delta_0$ between 12 and 20 cells therefore reflects the suppression of cut-pattern fluctuations on small tori. Between $8\%$ and $14\%$ of the variance at the fitted sizes comes from longer-range structure whose large-volume contribution is undetermined. If it scales like the short-range part, the bulk gap is about $7\times10^{-7}$ per vertex. This is a rough numerical estimate without an error analysis. It is compatible with the tensor-network value $3(15)\times10^{-7}$ of Xu, Lin, and Zhang and lies well below the four-term truncation $3.05\times10^{-6}$ of the bulk series at $t=1$.
 
 Items 4 to 8 are floating-point results except for the ranks and the integer layer counts. They use ARPACK, power iteration, linear programming, and Monte Carlo sampling. The $\rho$ and $\|K\|$ values agree to all printed digits with the independent finite-cylinder computation of 16 November.
+
+## 12 December 2026. Fixed height and fixed cross-sections
+
+[Strict nonnormality per site](paper/normality.md) proves a strict infinite-plane separation for the four-layer fidelity of Xu, Lin and Zhang. Its proof uses a saturated lateral cut and the conditional law of a circuit pairing. It gives no positive lower bound on the bulk gap.
+
+### Testing thicker slabs
+
+Write $A=KK^\top,B=K^\top K$ and let $N$ count transverse cells. Define
+
+$$
+D_m=N^{-1}\log\frac{\operatorname{tr}(A^{2m})}{\operatorname{tr}(A^mB^m)},\qquad
+E_m=N^{-1}\log\frac{\operatorname{tr}(A^{2m})}{\|A\|_2^{2m}} .
+$$
+
+For $m$ a power of two the per-vertex cylinder gap is at least $(D_m-E_m)/(8m)$. Indeed for positive semidefinite $X,Y$ one has $\|XY\|_2^2=\rho(X^2Y^2)\le\|X^2Y^2\|_2$. Start with $A^{1/2},B^{1/2}$, whose product has norm $\|K^2\|_2$ by singular value decomposition. Repeated squaring gives $\rho(K)^{4m}\le\|A^{m/2}B^{m/2}\|_F^2=\operatorname{tr}(A^mB^m)$. A positive lower limit for $D_m-E_m$ at a fixed $m$ would imply a strict bulk gap.
+
+[The diagnostic](scripts/normality_moments.py) uses integer powers and rational Collatz–Wielandt bounds on all flux blocks. On the ten-cell torus $(5,2,3)$ the sign is negative through $m=16$ and positive at $m=32$ with $D_m-E_m$ about $7.03\times10^{-7}$. On $(2,3,0)$, inversion fixes every power of the layer applied to the all-ones vector, as checked through each block dimension and then by Cayley–Hamilton. Since inversion intertwines the transpose, the norm and spectral radius agree. A key remaining question is whether a fixed thickness suffices as the transverse dimensions grow.
+
+### Equality on narrow cylinders
+
+For this subsection the periods are $(n_1,0),(k,n_2)$ and $D=\{0,e_1,e_1+e_2\}$. If a pair of cell permutations $s,t$ satisfies $s(p+D)=t(p)+D$, then $K[sa,tb]=K[a,b]$. Iterate the map $s\mapsto t$ as long as it is defined, assuming distinct neighborhoods. Permutations admitting arbitrarily many iterates preserve $K^j\mathbf1$ for all $j$. Hence they fix the right Perron vector in a primitive flux block. Complementation does too at half flux. If every cut can reach its inversion by these symmetries then the left and right Perron vectors coincide, proving equality of spectral radius and norm.
+
+On width two, swapping the two cells in a row induces a swap in the preceding row. The invariant cut is a cyclic word of row occupancies 0, 1, 2. At half flux through length five, reversal is equivalent to rotation and possibly complementation. The converse chirality test remains conjectural. Across 166 tested flux blocks on 43 tori of 6 to 16 cells, the symmetry test gives 41 equalities and the other 125 have strict integer certificates. The width-two reduction yields a nineteen-vertex model. Its floating-point total half-flux log gap grows from about $1.15\times10^{-5}$ at length 6 to $2.42\times10^{-4}$ at length 16. This does not establish superadditivity or a positive gap per site.
+
+Run the symmetry and width-two checks on Linux with Python, NumPy, SciPy and an OpenMP C++ compiler. The full block scan takes considerably longer than the six-cell sample.
+
+~~~sh
+w=$(mktemp -d)
+g++ -O3 -fopenmp scripts/word_sandwich/torus_gap.cpp -o "$w/torus_gap"
+bash scripts/equality_cases/verify_blocks.sh 6 6 "$w/torus_gap" "$w"
+# Replace the second 6 by 16 for the full scan.
+python3 scripts/equality_cases/v19_weights.py
+g++ -O3 -fopenmp -shared -fPIC scripts/equality_cases/v19.cpp -o "$w/libv19.so"
+python3 scripts/equality_cases/v19_gap.py "$w/libv19.so" 6 7 8
+~~~

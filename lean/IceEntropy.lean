@@ -15,3 +15,4 @@ import IceEntropy.WordCore
 import IceEntropy.WordLower
 import IceEntropy.WordUpper
 import IceEntropy.WordSandwich
+import IceEntropy.NormalityGap
