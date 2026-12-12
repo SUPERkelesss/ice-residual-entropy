@@ -109,7 +109,9 @@ Every nonalternating cyclic word of length four can be rotated so that its first
 
 ## Limits of the conclusion
 
-The matrix with rows $(3,1,2),(2,2,2),(1,3,2)$ has all row and column sums 6, hence spectral radius and operator norm both 6. Its two Gram matrices have inner product 1300 and squared Frobenius norms 1312. Tensor powers thus have fidelity per factor $325/328$ while retaining exact equality of norm and spectral radius. Even on the actual six-slot ice cylinder the two four-layer counts are 2011297230 and 2011213422 while the infinite-height entropies agree.
+The matrix with rows $(3,1,2),(2,2,2),(1,3,2)$ has all row and column sums 6, hence spectral radius and operator norm both 6. Its two Gram matrices have inner product 1300 and squared Frobenius norms 1312. Tensor powers thus have fidelity per factor $325/328$ while retaining exact equality of norm and spectral radius. Even on the $2\times 3$ ice cylinder with offsets $0,e_1,e_1+e_2$ the two four-layer counts are 2011297230 and 2011213422 while the infinite-height entropies agree.
+
+For the relation between periodic repetition, bulk equality and uniqueness of the maximizer, see [Extremal rigidity and the density of stacking faults](stacking-rigidity.md).
 
 Run the following from the repository root. The first script requires only Python 3.10 or newer. The second uses NumPy, with optional gmpy2 for speed.
 

@@ -2,6 +2,8 @@
 
 These notes trace the derivations, specify the inputs and boundary conditions for finite calculations, and record the remaining mathematical questions. Entropies are per original vertex in units of $k_B$.
 
+For the current three-dimensional theorem and a reproducible finite test, see [the December update](#bulk-extrema-and-the-three-count-test) and the [full proof](paper/stacking-rigidity.md).
+
 ## 8–9 November — Layer transfer and fixed cross-sections
 
 Close the stack by identifying transverse slots with matching labels. Each cell in a layer has two vertices, $U$ and $V$. For each offset $d\in\{0,e_1,e_2\}$, an in-layer bond joins $V(q)$ to $U(q+d)$. Summing the selected-edge degrees on each side shows that the face masks have equal Hamming weight, so the transfer matrix $K$ decomposes into flux blocks. Each block has positive diagonal entries. The directed graph of single occupied-slot moves along the offsets is weakly connected and has equal in-degree and out-degree at every mask. Thus each flux block is primitive. At even height $L$, the closed Ic and Ih counts are $\operatorname{tr}(K^L)$ and $\operatorname{tr}((KK^{\mathsf T})^{L/2})$. At fixed cross-section, the entropy difference per vertex is $\log(\|K\|_2/\rho(K))/(2|Q|)$.
@@ -125,7 +127,7 @@ $$
 
 For $m$ a power of two the per-vertex cylinder gap is at least $(D_m-E_m)/(8m)$. Indeed for positive semidefinite $X,Y$ one has $\|XY\|_2^2=\rho(X^2Y^2)\le\|X^2Y^2\|_2$. Start with $A^{1/2},B^{1/2}$, whose product has norm $\|K^2\|_2$ by singular value decomposition. Repeated squaring gives $\rho(K)^{4m}\le\|A^{m/2}B^{m/2}\|_F^2=\operatorname{tr}(A^mB^m)$. A positive lower limit for $D_m-E_m$ at a fixed $m$ would imply a strict bulk gap.
 
-[The diagnostic](scripts/normality_moments.py) uses integer powers and rational Collatz–Wielandt bounds on all flux blocks. On the ten-cell torus $(5,2,3)$ the sign is negative through $m=16$ and positive at $m=32$ with $D_m-E_m$ about $7.03\times10^{-7}$. On $(2,3,0)$, inversion fixes every power of the layer applied to the all-ones vector, as checked through each block dimension and then by Cayley–Hamilton. Since inversion intertwines the transpose, the norm and spectral radius agree. A key remaining question is whether a fixed thickness suffices as the transverse dimensions grow.
+[The diagnostic](scripts/normality_moments.py) uses integer powers and rational Collatz–Wielandt bounds on all flux blocks. On the ten-cell torus $(5,2,3)$ the sign is negative through $m=16$ and positive at $m=32$ with $D_m-E_m$ about $7.03\times10^{-7}$. On $(2,3,0)$, inversion fixes every power of the layer applied to the all-ones vector, as checked through each block dimension and then by Cayley–Hamilton. Since inversion intertwines the transpose, the norm and spectral radius agree. The [bulk criterion](paper/stacking-rigidity.md#9-a-necessary-and-sufficient-finite-height-criterion) now shows that some fixed thickness suffices if the bulk gap is positive. The required thickness and transverse dimensions remain unknown.
 
 ### Equality on narrow cylinders
 
@@ -144,3 +146,26 @@ python3 scripts/equality_cases/v19_weights.py
 g++ -O3 -fopenmp -shared -fPIC scripts/equality_cases/v19.cpp -o "$w/libv19.so"
 python3 scripts/equality_cases/v19_gap.py "$w/libv19.so" 6 7 8
 ~~~
+
+## Bulk extrema and the three-count test
+
+**12 December 2026.** Let $a(w)$ be the fraction of sign changes in a cyclic stacking word. The [rigidity theorem](paper/stacking-rigidity.md#1-statement) shows that if the endpoint entropies differ, there are positive constants $u,v$ independent of the period such that
+
+$$
+s(w)-s_c\ge u\,a(w),\qquad
+s_h-s(w)\ge v\,(1-a(w)).
+$$
+
+One can take $v=s_h-s(++--)$, where the four-layer unit repeats indefinitely. In particular, one nonalternating maximizer would force equality for all periodic stackings. This uses a local skew insertion at positive density, equality of the outward free laws at each maximizing seam, and propagation of that equality through successive layers.
+
+For a rectangular section of sides $a,b$ in the basis with offsets $0,e_1,e_2$, put $Z_m=\operatorname{tr}(A^{2m})$ and $W_m=\operatorname{tr}(A^mB^m)$. Strict bulk inequality holds if and only if some integers $a,b\ge3$ and some power of two $m\ge2$ satisfy
+
+$$
+Z_m^2>2^{16m(a+b)}Z_{m/2}^2 W_m.
+$$
+
+The exponent covers the horizontal tiling error in all three counts. The [rectangle checker](scripts/stacking_certificate.py) includes this penalty. The test at $a=b=3,m=2$ is inconclusive. It needs 192 bits of boundary allowance and its uncorrected log margin per slot is already negative.
+
+The [moment diagnostic](scripts/normality_moments.py) uses a separate convention for tilted cylinders. On the ten-slot $(5,2,3)$ cylinder the raw three-count log margin per slot is negative at $m=32$ and has a positive lower bound of about $6.70\times10^{-7}$ at $m=64$. This test differs from the earlier $D_m-E_m$ test because it replaces the spectral norm with another trace. Neither sign on that cylinder establishes the three-dimensional result.
+
+Two open tasks are to bound the combined boundary error in the ratio more sharply and to distinguish finite free-face marginals of any two half-stacks with a rigorous bound on the unobserved exterior. Either a passing rectangle or a certified difference of the limiting free laws would settle strictness.

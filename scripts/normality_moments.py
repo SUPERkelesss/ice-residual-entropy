@@ -1,4 +1,4 @@
-"""Finite-thickness diagnostic from notes/normality-20261212/STATUS.md.
+"""Finite-thickness diagnostic from paper/stacking-rigidity.md, sections 9 and 10.
 
 Python 3.10+, numpy. Optional gmpy2 speeds up the 10-site case.
 Run without arguments for a quick test, add --ten for the larger torus.
@@ -17,7 +17,7 @@ except ImportError:
 
 
 def blocks(a, b, twist):
-    # Coordinates of notes/equality-cases-20261202, D={(0,0),(1,0),(1,1)}.
+    # Cylinder convention of RESEARCH.md, D={(0,0),(1,0),(1,1)}.
     n = a*b
 
     def cell(x, y):
@@ -113,6 +113,22 @@ def study(shape, levels):
             raise ValueError("false positive")
         print(m, *(show(t, n) for t in (Fraction(z,w), z/high, z/low, low/w, high/w)),
               sign, flush=True)
+    # The three-trace test at m=2k compares Z_m^2 with Z_k^2 W_m,
+    # Z_k=tr A^(2k), W_k=tr A^k B^k. Also bound the next test without
+    # squaring the largest matrix: W_(2k) <= lambda^(2k) W_k, lambda=||A||.
+    for j in range(1, levels):
+        left = pure[j]**2
+        right = pure[j-1]**2 * mixed[j]
+        print("three traces, m =", 2**j, "margin", show(Fraction(left,right),n),
+              "sign", '+' if left > right else '-' if left < right else '0')
+        if n == 6 and left > right:
+            raise ValueError("false positive in the three-trace test")
+    k_last = 2**(levels-1)
+    lower = lo**(8*k_last) / (pure[-1]**2 * hi**(2*k_last) * mixed[-1])
+    print("three traces, m =", 2*k_last, "log margin lower bound (rounded)",
+          show(lower,n), "certified positive:", lower > 1, flush=True)
+    if shape == (5,2,3) and levels == 6 and lower <= 1:
+        raise ValueError("ten-site certificate failed")
 
 
 if __name__ == '__main__':
