@@ -2,7 +2,18 @@
 
 These notes trace the derivations, specify the inputs and boundary conditions for finite calculations, and record the remaining mathematical questions. Entropies are per original vertex in units of $k_B$.
 
-For the current three-dimensional theorem and a reproducible finite test, see [the December update](#bulk-extrema-and-the-three-count-test) and the [full proof](paper/stacking-rigidity.md).
+## Strict separation in three dimensions
+
+**14 December 2026.** The [new manuscript](paper/ice-gap.pdf) gives a proposed proof of $s_{\rm Ih}>s_{\rm Ic}$ in the equal-weight ice-rule model, with $s=\log w$ per molecule. The [standalone source](paper/ice-gap.tex) includes all seven parts of the proof and the optional supplements. This AI-generated draft has not undergone peer review or complete formal verification. Entries below describe what was known at the date of each investigation.
+
+### Reading the proof
+
+1. **Fix the window first.** If both endpoint rates agree, the weak bounds make every periodic word a maximizer. A skew-symmetric insertion would exploit any persistent difference between the two exposed marginals at linear order, while its norm costs only quadratic order. The exterior may still couple the marginals. See SR through §2.1.
+2. **Recover the surface cost.** PF and FLD establish strict concavity along interior chords and the block counting estimates. SA uses the estimates with the actual exterior. First fix the window and the word, then enlarge the surrounding torus. Equality forces the same continuum surface action for each stacking.
+3. **Test the sign.** DF supplies the saturated honeycomb law. PC uses a slow step to find a positive nonsaturated mean and an inserted segment of slope $1/4$ to force a strictly positive transverse current averaged over sufficiently thin slabs. TR reverses a slab and tests one optimizer in the other problem. Common surface actions would force a nonpositive current along a sequence of slab thicknesses tending to zero.
+4. **Return to periodic words.** The contradiction gives the strict order. SR §§3–7 add uniqueness and the bounds in terms of fault density. The fixed-width calculation in CG has a different normalization and supplies no numerical bound for the bulk gap.
+
+The guide on page 2 gives the dependencies. The main comparison uses no numerical extrapolation. To check the optional calculations independently, copy either Python block from Appendix A into a file and run it with Python 3.10 or newer, with assertions enabled. The first prints 2318090. The second verifies the finite inequalities and prints the two counts at height twelve. Neither program verifies the analytic argument.
 
 ## 8–9 November — Layer transfer and fixed cross-sections
 

@@ -1,22 +1,38 @@
 # Proton configurational residual entropy of ice I
 
-**Status as of 12 December 2026.** In the ideal equal-weight ice-rule model, let $w=\lim Z(G)^{1/|V(G)|}$. The configurational residual entropy per water molecule is $k_B\log w$.
+**14 December 2026 · Proposed proof of strict separation**
+
+[Read the manuscript (PDF)](paper/ice-gap.pdf) · [Standalone LaTeX source](paper/ice-gap.tex) · [Proof outline and checks](RESEARCH.md#strict-separation-in-three-dimensions)
+
+In the ideal ice-rule model each oxygen has two incoming and two outgoing arrows. All legal orientations have equal weight. Let $Z(G)$ count them and set $w=\lim Z(G)^{1/|V(G)|}$ as all three dimensions grow. The configurational residual entropy per molecule is $k_B\log w$.
+
+The new manuscript proposes a proof of
+
+$$
+w_{\mathrm{Ic}} < w_{\mathrm{Ih}}.
+$$
+
+For periodic ice-I stackings with uniform registry in each layer, it also gives uniqueness of both extrema up to symmetry and bounds the entropy loss from each extreme above and below by positive multiples of the corresponding fault density. It does not give a numerical value or an explicit positive lower bound for the three-dimensional gap.
+
+**Review status.** This is an AI-generated research draft, open for independent scrutiny. It has not been peer reviewed or fully verified in Lean. The comparison is analytic. Appendix A contains the complete integer programs for two optional results. The Lean files on this branch cover earlier results.
+
+[Chen and Ran, §5](https://arxiv.org/html/2608.07613v2#S5) discuss the equality and uniqueness questions. [Xu, Lin and Zhang](https://doi.org/10.1103/3myh-6pdf) report numerical evidence consistent with equality. The manuscript addresses the exact order and makes no claim about the accuracy of their estimates.
+
+## Earlier bounds and finite tests
+
+For any periodic uniform-registry stacking $\sigma$, the [earlier bounds](paper/stacking-entropy.pdf) give
 
 $$
 1.50645556 < w_{\mathrm{Ic}}\leq w_\sigma\leq w_{\mathrm{Ih}}<1.5134461,
 \qquad w_{\mathrm{Ic}}<1.5129971 .
 $$
 
-Here $\sigma$ is any periodic uniform-registry ice-I stacking. A common Perron-weighted geometric mean and a three-dimensional local limit establish cubic minimality. Chen and Ran established hexagonal stacking as a maximizer. Equality of $w_{\mathrm{Ih}}$ and $w_{\mathrm{Ic}}$ in three dimensions remains open.
-
-## Latest results
-
-[The three-dimensional comparison](paper/stacking-rigidity.md) gives a dichotomy. Either every periodic uniform-registry stacking has the same entropy, or the hexagonal and cubic stackings are the unique maximizer and minimizer up to symmetry. In the latter case the entropy difference from each extreme has a positive lower bound proportional to the density of departures from that stacking.
+The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichotomy. Either all periodic stackings tie, or the two extrema are unique up to symmetry. The new manuscript uses a fixed window to exclude the first case.
 
 | Geometry | Result |
 | --- | --- |
 | Four layers closed once, with the transverse plane growing | [Alternation strictly beats every nonalternating word.](paper/normality.md) |
-| A four-layer unit repeated in three dimensions | The repeated $++--$ word ties Ih exactly when Ic ties Ih. Which case occurs remains open. |
+| A four-layer unit repeated in three dimensions | The repeated $++--$ word ties Ih exactly when Ic ties Ih. The new draft excludes the tie. |
 | A finite rectangle with the boundary cost included | [Three integer counts](paper/stacking-rigidity.md#10-a-one-parameter-test-and-a-finite-integer-certificate) give a necessary and sufficient existence criterion for a positive bulk gap. No passing rectangle has been found. |
 
 ## Research history
@@ -30,6 +46,7 @@ Here $\sigma$ is any periodic uniform-registry ice-I stacking. A common Perron-w
 | 2 December | Formalized in Lean 4 the matrix inequality behind both stacking extrema on a fixed cross-section: for a nonnegative matrix $A$ with positive Perron vectors and any word $W$ of length $L$ in $A$ and $A^{\mathsf T}$, $\rho(A)^L\le\rho(W)$ and $\rho(W)^2\le\rho(AA^{\mathsf T})^L$. Derived two first-order sufficient criteria for a strict bulk gap. Floating-point computations on cylinders found that the Ih–Ic gap grows with $c$-axis flux density $x$ as about $1.2\times10^{-3}x^2$, three orders of magnitude above the zero-flux gap. On all inequivalent tori of 12 to 20 cells the zero-flux gap grows with area, and a fitted local potential with Monte Carlo sampling gives a rough bulk estimate of $7\times10^{-7}$ per vertex. |
 | 12 December | Proved that the normality fidelity per transverse site is strictly below one. Alternation strictly maximizes the limiting count per molecule at fixed height four. The proof includes two independent exact counts and three Lean lemmas. |
 | 12 December | Related uniqueness of the two three-dimensional extrema to the Ih–Ic equality question and derived a three-count test with an explicit boundary cost. |
+| 14 December | [Proposed an analytic proof of strict three-dimensional separation](paper/ice-gap.pdf) using fixed windows, a surface variational principle and two planar boundary tests. |
 
 ## Proofs and verification
 
@@ -53,7 +70,17 @@ python3 scripts/normality_moments.py --ten
 
 The first check should print PASS. The second compares all 16,384 entries of the seven-slot transformation. The third should report INCONCLUSIVE for this small rectangle. The last run tests narrow cylinders without the bulk boundary penalty. Its positive ten-slot result therefore applies only to that cylinder.
 
-## Build the Lean project and manuscripts
+## Build the manuscripts and earlier Lean results
+
+The new paper is self-contained. Run the following from the repository root with pdfLaTeX installed. Three passes resolve the table of contents and internal links.
+
+~~~sh
+cd paper
+pdflatex -halt-on-error -no-shell-escape ice-gap.tex
+pdflatex -halt-on-error -no-shell-escape ice-gap.tex
+pdflatex -halt-on-error -no-shell-escape ice-gap.tex
+cd ..
+~~~
 
 Install [Elan](https://github.com/leanprover/elan). Use a prebuilt Mathlib cache for the pinned dependency before building the project.
 
@@ -63,13 +90,13 @@ lake exe cache get
 lake build
 ~~~
 
-The Lean build checks the formalized matrix estimates and finite lemmas. The full graph and thermodynamic-limit arguments are in the manuscripts. To inspect the new matrix theorem after building, run this in the Lean directory.
+The Lean build checks the formalized matrix estimates and finite lemmas. The full graph and thermodynamic-limit arguments are in the manuscripts. To inspect the matrix theorem after building, run this in the Lean directory.
 
 ~~~sh
 printf '%s\n' 'import IceEntropy' '#print axioms IceEntropy.StackingRigidity.dyadic_gram' | lake env lean --stdin
 ~~~
 
-Both TeX files include their own bibliography. Run these commands from the repository root to render the PDFs in `paper/`.
+Both earlier TeX files include their own bibliography. Run these commands from the repository root to render the PDFs in `paper/`.
 
 ~~~sh
 cd paper
