@@ -54,7 +54,7 @@ pdfauthor={Ice residual entropy project - AI-generated research draft}]{hyperref
 {\fontsize{20.74}{25}\selectfont\color{ink}\bfseries
 Strict separation of the residual entropies\\of hexagonal and cubic ice\par}
 \medskip
-{\sffamily\small\color{muted}14 December 2026\enspace / \enspace AI-generated research draft\enspace / \enspace Not peer reviewed\par}
+{\sffamily\small\color{muted}14 December 2026\enspace / \enspace Revised AI-generated draft\enspace / \enspace Not peer reviewed\par}
 \Rule
 \begingroup\small
 We give a proposed proof that the equal-weight ice rule has strictly more entropy per molecule on hexagonal ice Ih than on cubic ice Ic. The two stackings are the unique periodic extrema among uniform-registry ice-I networks. The loss from either extremum is bounded above and below by positive constants times the corresponding density of stacking faults.
@@ -70,12 +70,18 @@ At each site of a tetrahedral ice network require two incoming and two outgoing 
 There exist $u,v>0$, independent of the period, such that
 \[
 \begin{aligned}
- u\,a(\omega)&\le s(\omega)-s_{\rm Ic}\le(\log 2)\,a(\omega),\\
+ u\,a(\omega)&\le s(\omega)-s_{\rm Ic}\le\tfrac12(\log 2)\,a(\omega),\\
  v\,(1-a(\omega))&\le s_{\rm Ih}-s(\omega)
        \le\tfrac12(\log 2)(1-a(\omega)).
 \end{aligned}
 \]
 In particular, after allowing shifts of phase and global sign reversal, Ic is the unique periodic minimum and Ih is the unique periodic maximum. For a sequence of growing finite boxes, convergence of the entropy per vertex to the lower or upper extreme is equivalent to the corresponding fault density tending to zero. This last assertion permits isolated faults of zero density.
+
+More generally, align two periodic words on a common period and let $d$ be the fraction of joins at which exactly one word changes sign. Then
+\[
+ |s(\omega)-s(\omega')|\le\tfrac12(\log 2)\,d.
+\]
+The same estimate holds for the normalized log counts on any common rectangular torus, before passing to the limit.
 \vfill{\small\color{muted}The proof map and part links are on page \pageref{toc}.}
 
 \clearpage
@@ -133,7 +139,7 @@ The Onsager--Dupuis weak comparison is also given by \href{https://arxiv.org/abs
 
 \textbf{From volume to a window.} In \hyperref[part:SR]{Stacking rigidity} (SR) \S{}2.1 a common weighted geometric mean gives the weak lower comparison for every periodic word. If the two endpoints coincide, all words maximize. Any persistent difference across a fixed open window permits a skew-symmetric insertion at positive spatial density. It gains linearly in its strength, whereas the operator norm bound costs only quadratically. This contradicts maximality. Thus the two marginal laws approach each other for each fixed window and word. We can build the word so that the two sides have any desired finite prefixes, taking the surrounding torus to infinity last. The strict comparison needs only SR through \S{}2.1.
 
-\textbf{From a face to a continuum cost.} In \hyperref[part:PF]{Periodic flows} (PF) we prove the interior strictness of the entropy at fixed currents by patching two replicas and using the trajectories of their differences. The block count in \hyperref[part:FLD]{Flow large deviations} (FLD) supplies the local variational principle. At the exposed surface \hyperref[part:SA]{The free surface action} (SA) uses a reflected splice to keep the actual exterior and leave the bottom free. Tilt a square of side proportional to $N$ by a potential of size $N$. The logarithmic moment at speed $N^3$ recovers the cost of a divergence-free flow in a half-space. It is this scaled family of moments that would have to agree for every stacking.
+\textbf{From a face to a continuum cost.} In \hyperref[part:PF]{Periodic flows} (PF) we prove the interior strictness of the entropy at fixed currents by patching two replicas and using the trajectories of their differences. The block count in \hyperref[part:FLD]{Flow large deviations} (FLD) supplies the local variational principle. At the exposed surface \hyperref[part:SA]{The free surface action} (SA) uses a reflected splice to keep the actual exterior and leave the bottom free. Tilt a square of side $NR$ by a potential of size $N$. Prescribe $N^2$ layers on each side, giving depth $N$ in rescaled units. With the estimates uniform over the remaining exterior, the log moment divided by $R^2N^3$ recovers a half-space action, first taking $N$ large at fixed $R$ and then letting $R$ grow. It is this scaled family of moments that would have to agree for every stacking.
 
 \textbf{The transverse observable.} Mark edges oriented from $V$ to $U$ and write $a_0,a_1,a_2,a_3$ for their probabilities in a homogeneous positive stack, in offset order, with index 3 vertical. Each cell contains two vertices. Write $s(a)$ for the maximal entropy per cell at these means, $s_0=2s_{\rm Ic}$ and
 \[
@@ -146,7 +152,7 @@ The arguments of $s$ distinguish the cell entropy from the per-vertex word rate.
 \[
  \liminf_{t\downarrow0}\frac1t\int_0^t\int_0^1 R(b,j)\,dx\,dz>0.
 \]
-Yet \hyperref[part:TR]{Transverse response} (TR) shows that common surface actions would give a nonpositive integral at $t=1/k$ for one of these means and every prescribed bottom. The argument separates a long horizontal period and a short one. The long-period potential has small constant slope between jumps. The two choices of sign on $[0,t]$ have equal values. Testing the positive problem on the reflected negative optimizer and sending the slope to zero gives the required sign. This contradicts the second test. SR \S{}\S{}3--7 now give the uniform estimates, and the assertion about growing boxes follows by tiling.
+Yet \hyperref[part:TR]{Transverse response} (TR) shows that common surface actions would give a nonpositive integral at $t=1/k$ for one of these means and every prescribed bottom. The argument separates a long horizontal period and a short one. The long-period potential has small constant slope between jumps. The two choices of sign on $[0,t]$ have equal values. Testing the positive problem on the reflected negative optimizer and sending the slope to zero gives the required sign. This contradicts the second test. SR \S{}2 gives both upper bounds. SR \S{}\S{}3--7 give the positive lower coefficients, and the assertion about growing boxes follows by tiling.
 
 \Sec{main.3}{Reading and verification}
 
@@ -169,7 +175,7 @@ Use the equal-weight ice rule. A layer consists of $U(p),V(p)$ for planar slots 
 
 2. There exist $u,v>0$, independent of the period, such that
 \[
-u\,a(w)\le s(w)-s(c)\le(\log 2)\,a(w),\qquad
+u\,a(w)\le s(w)-s(c)\le\tfrac12(\log 2)\,a(w),\qquad
 v\,(1-a(w))\le s(h)-s(w)\le\tfrac12(\log 2)(1-a(w)).
 \]
 In this case the two cubic free boundary laws differ, as do the two alternating free boundary laws.
@@ -196,11 +202,33 @@ s(h)=\lim_Q\frac{\log\|K\|_2}{2N}.
 \]
 Indeed the sum of entries of $W^j$ counts free end faces and has $j$th-root limit $\rho(W)$. The two-face gluing penalty is at most $N\log 2$ for any height, so these iterated limits agree with the joint limit. Norm submultiplicativity gives $s(w)\le s(h)$. The next subsection gives $s(c)\le s(w)$.
 
-Two easy estimates will be useful. For a constant run of length $r$, the sum of matrix entries is at most $2^N\operatorname{tr}(K^r)\le 4^N\rho(K)^r$ by gluing and the dimension bound. Cut the cyclic word into constant runs to obtain the first upper bound in \S{}1 when there is a change. For an alternating run of length $r$ its matrix has norm $\|K\|_2^r$ by singular value decomposition, so its entry sum is at least that large. Glue the alternating runs at the equal-letter joins at cost at most $N\log 2$ per join. This gives the second upper bound. The pure cases follow directly.
+\textbf{Comparing two words.} For words $w,w'$ aligned on a common period of length $H$, let $c_i(w)=\mathbf1_{\{w_i\ne w_{i+1}\}}$ with indices modulo $H$. Set
+\[
+ d(w,w')=\frac1H\sum_{i=1}^H |c_i(w)-c_i(w')|.
+\]
+This compares the positions of the changes. Taking the absolute difference of the two change frequencies would allow cancellations.
+
+Let $Z_Q(w)$ count the closed stack of these $H$ layers. Regard the signs as numbers and put $\epsilon_i=w_iw'_i$. Cut both stacks at every join where $\epsilon_i\ne\epsilon_{i+1}$. There are exactly $k=H d(w,w')$ such joins. On each resulting segment the two words either agree or are negatives of each other. In the latter case $p\mapsto-p$ on every layer of the segment gives an isomorphism, with the free stubs permuted. Thus both cut counts equal the same $P$. When $k=0$ the same argument applies to the entire torus without cutting.
+
+Each stack reconnects $kN$ wires. The pairing bound gives
+\[
+ 2^{-kN}P\le Z_Q(w),\, Z_Q(w')\le P .
+\]
+Both logarithms lie in one interval of length $kN\log 2$. Dividing by $2NH$ gives
+\[
+ \frac{|\log Z_Q(w)-\log Z_Q(w')|}{2NH}
+ \le \tfrac12(\log 2)\,d(w,w').
+\tag{1}
+\]
+Repeating the common period preserves $d$. Let the repetition count and the transverse sides grow to obtain
+\[
+ |s(w)-s(w')|\le \tfrac12(\log 2)\,d(w,w').
+\]
+Taking $w'=c$ or $h$ gives $d=a(w)$ or $1-a(w)$, respectively. Use an even common period for $h$. This proves both upper bounds in \S{}1 independently of strict separation. The same cutting argument with free end faces counts only internal joins, so reversing all signs after one internal join changes the log count by at most $N\log 2$.
 
 \Sub{SR.3}{2.1 A finite window suffices for strict separation}
 
-This subsection, together with the first two paragraphs of \S{}2, is the only stacking input needed in the proof of strict separation. The later sections give the stronger conclusions about arbitrary maximizers and fault frequencies.
+The strict comparison uses the counting and limit facts of \S{}2 and the window argument below. Estimate (1) controls the size of a change in entropy. The later sections give the stronger conclusions about arbitrary maximizers and the positive cost per fault.
 
 Repeat a word of length $L$ exactly $H$ times. Put $Y=W^H$ and $d=2^N$. Two finite comparisons are
 \[
@@ -865,7 +893,7 @@ The target is $\beta(d,sd+w)$ with $\beta=e^{-2l}\chi\in[0,1]$ and zero off $I$.
 
 Translate the strict change by $k$ in $l$, multiplying its height increment by $e^k$. Its slope change $Z_k$ gives the same margin $\delta>0$ on that slab over $I$, and its whole support has area at most $C_2e^{2k}$. Add these height increments to $V$ with weights $\lambda_k=C_1 e^{-2k}(m+e_k)/\delta$ and divide the resulting change by $1+\sum\lambda_k$. To check feasibility pointwise, allocate weight $\beta$ to the trial, $1-\beta$ to the old slopes and $\lambda_k$ to each corrected field, before division. Put the residual into the field of the active slab after dividing it by $\lambda_k$. This stays feasible, including at an originally saturated point. Zero residual needs no allocation. Supports may overlap.
 
-Use minimality and convexity, then multiply out the common denominator. Since the area factor cancels the factor in $\beta$, and the cost oscillation is bounded,
+Use minimality and convexity, then multiply out the common denominator. The integral of the trial difference is weighted by $\beta e^{2l}=\chi$, with $\int\chi=n+1$. Each corrected field differs from the old one only on the union of its rescaled support and the active part of its slab. Thus its weighted cost difference is bounded by $C\lambda_k e^{2k}\le C_3(m+e_k)$, even when the supports overlap. This gives
 \[
  0\le (n+1)\Delta+C_3\sum_{k=0}^{n+1}(m+e_k)
     =(n+1)\Delta+C_3((n+2)m+2).
@@ -878,16 +906,21 @@ Send the convex epigraph of the trial cost difference to the pair consisting of 
  P(d)=-G(D)\quad\text{if }\int_I d=0 .
 \tag{4}
 \]
-Here $P(d)+G(w)$ depends linearly only on the defect. These identities concern bounded measurable functions with their actual sup norm. Subtract the mean from $d$ and bound its new primitive by $2\|d\|_1$. This gives $|P(d)|\le C_4\|d\|_1$.
+Here $P(d)+G(w)$ depends linearly only on the defect. For some scalar $c$ it equals $cD(v)+G(w-D)$, since the functional on the second coordinate is identified by setting $d=0$. Hence
+\[
+ |P(d)|\le |c|\,|D(v)|+\|G\|\,\|D\|_\infty
+ \le (|c|+\|G\|)\|d\|_1 .
+\]
+At this stage $\|G\|$ is the operator norm on bounded measurable tests with their actual sup norm. We still need an $L^1$ estimate for its argument.
 
 An explicit interior choice on the line $sX-Y=h$ is
 \[
  X=\frac{\operatorname{sgn}(s)a h}{a|s|+B},\qquad Y=-\frac{B h}{a|s|+B}.
 \tag{5}
 \]
-Take the sign at zero to be one. Compactness gives a common margin $\gamma>0$ in the smaller rectangle. For $|w|\le\gamma$ take $d=(|w|/\gamma)(X-p)$. The trial mixes the old slope with $(X,Y+\operatorname{sgn}(w)\gamma)$ in proportion $|w|/\gamma$. Thus $\Delta\le(\operatorname{osc}L)\|w\|_1/\gamma$ and $\|d\|_1\le 2a\|w\|_1/\gamma$. Use (4) for both signs of $w$, then scale, to get $|G(w)|\le C_5\|w\|_1$.
+Take the sign at zero to be one. The continuous ratio $|h(s)|/(a|s|+B)$ has maximum strictly below one on $I$, so both coordinates have a common margin $\gamma>0$ in the smaller rectangle. For $|w|\le\gamma$ take $d=(|w|/\gamma)(X-p)$. The trial mixes the old slope with $(X,Y+\operatorname{sgn}(w)\gamma)$ in proportion $|w|/\gamma$. Replacing $w$ by $-w$ leaves $d$ unchanged. Convexity bounds both cost increments above by $(\operatorname{osc}L)\|w\|_1/\gamma$. Since $\|d\|_1\le 2a\|w\|_1/\gamma$, (4) now bounds both $G(w)$ and $-G(w)$ above by $C_5\|w\|_1$. Scaling gives the bound for every bounded measurable $w$.
 
-Consequently $G$ is integration against a bounded density, still denoted $G$. One can differentiate its Lipschitz cumulative interval function and extend from intervals to measurable sets and simple functions. The zero-mean identity in (4) and Fubini give $P(d)=\int_I Kd$ with $K(s)=c-\int_s^vG$ for a constant $c$. The first inequality in (4) on all measurable subsets, for a countable dense set of trial slopes and then by continuity, proves (2).
+Consequently $G$ is integration against a bounded density, still denoted $G$. One can differentiate its Lipschitz cumulative interval function and extend from intervals to measurable sets and simple functions. The identity $P(d)=cD(v)-G(D)$ and Fubini give $P(d)=\int_I Kd$ with $K(s)=c-\int_s^vG$ with the same $c$. The first inequality in (4) on all measurable subsets, for a countable dense set of trial slopes and then by continuity, proves (2).
 
 \textbf{An explicit strict comparison.} Both applications reduce, after negating the height if necessary, to a profile $h\le0$ and a trace $e(s)=\min(ts,0)$, $|t|\le a$. Suppose $h\le e+b$ everywhere and $h>e-b$ on $I$. Choose $0<k<1$ sufficiently close to one and then $c>0$ small so that $c+kz(e(s)-b)<zh(s)$ for $s\in I$, $1\le z\le\exp(1)$. Take the minimum of the old height with
 \[
@@ -907,7 +940,7 @@ Choose $0<\delta<\min(a,b)$ and then $M$ large enough to keep the second term be
  (A_*,G_*)\in\partial L(P,Q).
 \tag{6}
 \]
-Thus $P$ minimizes the convex function
+Thus $P$ minimizes the convex function on $\{u:|u|\le a,\ |su-h(s)|\le B\}$ given by
 \[
  u\longmapsto L(u,su-h(s))-K(s)u .
 \tag{7}
@@ -947,7 +980,7 @@ For two values in decreasing order take the maximum first and the minimum last, 
 
 \Sec{PC.4}{4. A step potential has an intermediate response}
 
-We use a simple comparison on horizontal slices. Suppose $U$ has finite energy on a vertical strip and a line $\ell(x)=p_0x+c$ dominates $U$ on both vertical sides. Put $V=\max(U,\ell)$. At almost every height the mean of $V_x$ between the sides is $p_0$. Evenness in the second slope and Jensen give
+We use a simple comparison on horizontal slices. Suppose $U$ has finite energy on a vertical strip and a line $\ell(x)=p_0x+c$ with $|p_0|\le 1/2$ dominates $U$ on both vertical sides. Put $V=\max(U,\ell)$. At almost every height the mean of $V_x$ between the sides is $p_0$. Evenness in the second slope and Jensen give
 \[
  \int_{x_1}^{x_2} M(V_x,-V_z)\,dx\ge (x_2-x_1) M(p_0,0).
 \tag{10}
@@ -1097,7 +1130,7 @@ average slopes above it.}
 \Rule
 
 \Part{SA}{The free surface action}{The free surface action of a stack of ice I}
-We derive a half-space variational principle for the exposed arrows in a finite window. The observable is a bottom field of order $N$ on distances of order $N$. We do not exchange large deviations with a weak limit of probability laws. All finite-box probability estimates below hold uniformly in sufficiently large unweighted surroundings.
+We derive a half-space variational principle for the exposed arrows in a finite window. The observable is a bottom field of order $N$ on distances of order $N$. We first estimate moments in a prism of fixed rescaled depth. To recover the half-space action the available depth in these units must tend to infinity. The estimates are uniform over unweighted surroundings beyond the prescribed prism.
 
 \Sec{SA.1}{1. Notation and statement}
 
@@ -1150,9 +1183,9 @@ Use raw scaled coordinates $u=m/N,v=n/N,z=k/N$. A mark minus $1/2$ is a centered
 \]
 The determinant in the horizontal plane has absolute value two, removed by normalized spatial integration. The divergence equation in these coordinates uses $j$ and $r$ as the physical horizontal components in (2). Indeed the unsheared second component is $\sigma(a_1+a_2-1)$ and the shear adds $2\sigma b/3$. Interchanging the horizontal labels in a minus interval now gives the cost of (2). The transformation is continuous at each interface and keeps the vertical component unchanged. All statements also follow by the weak divergence test across interfaces.
 
-Use a raw box $[0,R]^2\times[0,T]$ with $R,T$ positive integers. On the finite set of layers take $\sigma_k=\sigma(k/N)$ using the right-hand value. Choose $N$ along multiples so every interface in this box is on a mesh plane. Denote by $P_N$ the bottom marginal in any finite unweighted four-valent graph with possible free stubs containing this box with these initial signs and all the indicated bottom stubs free. The ends outside this box can be joined arbitrarily without pinning. First take a continuous periodic $\phi$ and set
+Fix positive integers $R,T$. The raw box $[0,R]^2\times[0,T]$ has $NR$ by $NR$ cells in each of $NT$ layers. Take $\sigma_k=\sigma(k/N)$ using the right-hand value. For rational interfaces choose $N$ so that all jumps through depth $T$ lie on mesh planes. Let $G$ be any finite unweighted four-valent graph, possibly with free stubs, containing this prism with its prescribed bonds and all its bottom stubs free. Side and top stubs may be left free or connected to an arbitrary unpinned exterior. For the bottom marginal $P_N^G$ and a continuous periodic $\phi$ put
 \[
- Z_{N,R}=\mathbb E_{P_N}\exp\left(
+ Z_{N,R}^G(\phi)=\mathbb E_{P_N^G}\exp\left(
  N\sum_{0\le m,n<NR}
  \phi((m-n)/N,(m+n)/N)\, b_{mn}^{\rm bottom}
  \right).
@@ -1161,7 +1194,7 @@ Use a raw box $[0,R]^2\times[0,T]$ with $R,T$ positive integers. On the finite s
 
 Cut all wires from the box to the rest of this graph. The probability of any event in the cut box, evaluated originally with its actual crossing marks, is bounded above by its probability in the free box times $2^{O_{R,T}(N^2)}$. Indeed remove the matching conditions in the numerator and use the wire bound in the denominator. This also holds for nonnegative observables. In the free box the uniform counting exponent at speed $N^3$ is $R^2 T s_0$. Cut across the finitely many sign changes and use the same wire estimate and the single-sign limit. For a restricted family of fields the upper exponent is at most the integral of $s(a)$ at a weak limiting field, maximized over possible limits. This follows by the block entropy bound of FLD \S{}2 independently inside the sign intervals. The raw components determine the four local means there. Sending the discarded interface thickness to zero loses nothing. Summation by parts on the full box gives the divergence constraint including across the jumps, and identifies the bottom traces. On an open bottom one first tests away from the sides and then discards a side strip of vanishing width. The normal at the bottom points down, while our $b_0$ is positive upwards.
 
-It follows that an upper bound on $\limsup N^{-3}\log Z_{N,R}$ is the supremum of bottom reward minus integrated cost in this finite box, without side or top restrictions, in raw volume units. It follows also that the centered displacement of an unweighted sample in the box tends weakly in probability to zero, uniformly over the surroundings. Indeed outside any fixed weak neighborhood there is a strictly positive loss by compactness and uniqueness of the zero of the cost.
+Thus $\limsup_N N^{-3}\log Z_{N,R}^G(\phi)$ is bounded above by the supremum of bottom reward minus integrated cost in this finite box, in raw volume units, with no side or top restrictions. The bound holds for any sequence of allowed exteriors. The centered displacement of an unweighted sample also tends weakly in probability to zero, uniformly over the surroundings. Indeed outside any fixed weak neighborhood there is a strictly positive loss by compactness and uniqueness of the zero of the cost.
 
 For the matching lower bound it will suffice to realize strict continuum fields with zero centered values near the sides and top, but arbitrary bottom. Here strict means that all four means are bounded away from 0 and 1. Assume they have uniformly bounded horizontal derivatives, with $b$ Lipschitz vertically. Smoothness in the vertical variable of the horizontal components is unnecessary. The lower bound for each such field is its bottom reward minus integrated cost.
 
@@ -1185,36 +1218,57 @@ The conditional denominator is bounded by the free box count. The preceding cons
 
 \Sec{SA.6}{3. From large boxes to (2)}
 
-In this section take $N$ along factorials or any sequence eventually aligning each finite set of rational interfaces. For continuous periodic potentials the preceding estimates give
+\textbf{Depth hypothesis.} Fix $\sigma$ with rational jumps. For each fixed $R$ prescribe integers $D_{N,R}$ with $D_{N,R}/N\to\infty$. Let $\mathcal G_{N,R}$ consist of the graphs of \S{}2 containing the full $NR$ by $NR$ prism through these first $D_{N,R}$ layers, with signs $\sigma(k/N)$ and all bottom stubs free. This includes the free prism itself. Take $N$ along factorials, or any sequence eventually aligning all jumps on each fixed bounded depth interval.
+
+For continuous periodic $\phi$ write $\ell_{N,R}^G(\phi)=\log Z_{N,R}^G(\phi)/(R^2N^3)$. We claim
 \[
  \limsup_{R\to\infty}\limsup_{N\to\infty}
- \frac{\log Z_{N,R}}{R^2N^3}\ \le\ \mathcal V_\sigma(\phi)
+ \sup_{G\in\mathcal G_{N,R}}\ell_{N,R}^G(\phi)
+ \ \le\ \mathcal V_\sigma(\phi)
  \ \le\ \liminf_{R\to\infty}\liminf_{N\to\infty}
- \frac{\log Z_{N,R}}{R^2N^3}.
+ \inf_{G\in\mathcal G_{N,R}}\ell_{N,R}^G(\phi).
 \tag{6}
 \]
 
-For the first inequality keep $T$ fixed initially. Translate raw fields by the full lattice of periods in the $u,v$ plane induced by the periods $1,L$ of (4). Average the translates over the tiles in the large square. On any fixed compact horizontal set one may omit translates too close to the boundary, discarding a vanishing fraction. For instance keep all lattice vectors at distance greater than $\sqrt R$ from the edge inside the square. Subsequential weak limits are periodic by cancellation of all but a vanishing fraction upon translation. They preserve the divergence constraint and the traces. Jensen's inequality and weak lower semicontinuity bound the cost on a period by the limiting normalized cost, and the normalized reward converges to that on a period. Use (4) to obtain the finite-height periodic upper bound. As $T$ increases these upper bounds decrease to (2), by compactness on finite cylinders and nonnegativity of the cost.
+\textbf{Upper bound.} Fix $T,R$. Eventually $NT\le D_{N,R}$, so \S{}2 bounds the inner limsup uniformly in $G$ by treating everything beyond layer $NT$ as exterior. The family in (6) is the same for every $T$.
 
-For the other direction, first approximate any finite-cost admissible field by one vanishing at large height. Mix with a small proportion of zero to create a uniform strict margin without increasing cost. There are arbitrarily deep slices with $b$ arbitrarily small in $L^1$ by finite cost. One may first smooth horizontally by convolution with a fixed small kernel, also without increasing cost, losing arbitrarily little reward. Then these slices have $b$ small in the uniform norm and in any fixed horizontal derivative norm. At such a slice with trace $g$ of mean zero, continue over one unit with $b=(1-t)g$, $0<t<1$, and choose a horizontal field of divergence $g$ tending uniformly to zero. For instance, integrate $g$ minus its $x$ average in $x$ and the remaining average in $y$. Above this unit set everything to zero. The extra cost tends to zero by continuity, uniformly in the two signs. Horizontal derivatives are bounded and $b$ is vertically Lipschitz by the equation.
+At fixed $T$ let $R$ grow. Average the raw fields over translations by the period lattice induced by $1,L$ in (4), using lattice vectors in the square at distance greater than $\sqrt R$ from its boundary. The translates are eventually defined on every fixed compact horizontal set. Shifting by any period affects a vanishing fraction of terms, so weak limits are periodic. The divergence constraint and traces pass to the limit. Jensen's inequality and weak lower semicontinuity bound the cost per period by the limiting normalized cost, and the normalized reward converges to that per period.
+
+After (4) we obtain (2) truncated at $T$, with free top and no mean constraint on $b$. These suprema decrease with $T$ by restriction and nonnegativity of cost, and dominate (2). For the converse, near-maximizers have uniformly bounded cost by bounded reward and comparison with zero. Extract a diagonal weak limit on finite cylinders, use trace convergence and lower semicontinuity on each, then exhaust the half-space.
+
+\textbf{Lower bound.} First approximate any finite-cost admissible field by one vanishing at large height. Mix with a small proportion of zero to create a uniform strict margin without increasing cost. There are arbitrarily deep slices with $b$ arbitrarily small in $L^1$ by finite cost. One may first smooth horizontally by convolution with a fixed small kernel, also without increasing cost, losing arbitrarily little reward. Then these slices have $b$ small in the uniform norm and in any fixed horizontal derivative norm. At such a slice with trace $g$ of mean zero, continue over one unit with $b=(1-t)g$, $0<t<1$, and choose a horizontal field of divergence $g$ tending uniformly to zero. For instance, integrate $g$ minus its $x$ average in $x$ and the remaining average in $y$. Above this unit set everything to zero. The extra cost tends to zero by continuity, uniformly in the two signs. Horizontal derivatives are bounded and $b$ is vertically Lipschitz by the equation.
 
 Return to raw coordinates. For a field of bounded depth let $W$ be its raw horizontal part and put
 \[
  A(u,v,z)=\int_z^\infty W(u,v,t)\,dt .
 \]
-Then $b=\operatorname{div}_{u,v} A$ and $W=-\partial_z A$. Multiply $A$ by a horizontal cutoff that vanishes near the square boundary and is one beyond a sufficiently wide fixed rim. The extra vertical component from the cutoff derivative is uniformly small by choosing the rim wide, so strict feasibility persists. The rim fraction vanishes as $R\to\infty$. Apply the finite-box lower bound with a top beyond the support. Period averaging proves the second inequality of (6).
+Then $b=\operatorname{div}_{u,v} A$ and $W=-\partial_z A$. Multiply $A$ by a cutoff vanishing near the square boundary and equal to one beyond a fixed rim. A sufficiently wide rim makes the extra vertical term from the cutoff derivative uniformly small, preserving strict feasibility. Fix an integer $T$ beyond the trial support. At each fixed $R$, eventually every $G\in\mathcal G_{N,R}$ contains the first $NT$ layers. Thus \S{}2.3 bounds even the infimum from below. Let $R$ grow to average over periods and lose the rim, then send the trial approximation error to zero. This proves (6).
+
+\textbf{Why depth matters.} With constant positive signs take only $N$ layers and leave every boundary free. For $\phi\equiv8$, mark all vertical and zero-offset bonds and stubs, and no others. Each vertex has two marks and every bottom value is $1/2$. This one configuration contributes $\exp(4R^2N^3)$ to the tilted sum. There are at most $6^{2R^2N^3}$ configurations, by the six local choices at each vertex. Hence
+\[
+ \ell_{N,R}^G(8)\ge 4-2\log 6>0,
+ \qquad \mathcal V_+(8)=0 .
+\]
+The half-space trace has mean zero and the zero field is admissible. Thus \S{}2 alone cannot give the first inequality of (6).
 
 \Sub{SA.7}{3.1 Applying the finite-window lemma}
 
-Fix a rational-interface stack $\sigma$ and compare it to the constant positive stack. At each $N,R$ open the $NR$ by $NR$ rectangle of (5) at the start of a word consisting of $N^2$ positive layers followed by the reversed, sign-negated first $N^2$ layers of the sampled $\sigma$. The two boxes used in \S{}2 therefore see the desired initial stacks for every fixed $T$ once $N>T$. The remainder of the torus, including the entire opposite side, is an admissible unweighted exterior. Take both transverse sides and the number of repeated words to be $n+1$.
+For $\sigma$ with rational jumps take $N^2$ positive layers followed by the first $N^2$ sampled layers of $\sigma$ in reverse order with signs negated. Open the $NR$ by $NR$ window at the start of this word. With both transverse sides and the repeat count equal to $n+1>NR$, each inward reading has depth $D_{N,R}=N^2$, so $D_{N,R}/N=N\to\infty$. Each includes the opposite side in its unpinned exterior.
 
-For any $\delta>0$, (6) and its uniform estimates allow us to fix a common $R$ and then $N$ large enough that the two normalized logs are within $\delta$ of their respective actions for arbitrarily large $n$. Indeed the upper estimates are valid for any exterior and the lower estimates lose only a uniformly vanishing exceptional probability. At these \textbf{fixed} $R,N$, both evaluations in (5) use the same strictly positive function of the window. It is bounded above and away from zero independently of $n$, with bounds allowed to depend on $R,N,\phi$. By (1) the expectations and hence their logarithms approach one another as $n$ tends to infinity. Thus the two actions differ by at most $2\delta$. This proves equality and does not require a rate in (1). The quantifiers and the implication for the two logarithms are formalized in the Lean module SurfaceTests.
+Given $\delta>0$, use (6) for the two stacks to choose first a common $R$, then a common $N$, so that each normalized log is within $\delta$ of its action for every such $n$. Now \textbf{hold $R,N$ fixed}. Both evaluations use the same strictly positive function $f$ of the exposed marks in (5). Let $m_f=\min f$ and $M_f=\max f$. With total variation equal to half the $\ell^1$ distance,
+\[
+ \left|\log\mathbb E_{P^+}f-\log\mathbb E_{P^-}f\right|
+ \le \frac{M_f-m_f}{m_f}\,\|P^+-P^-\|_{\rm TV}.
+\]
+Subtract $m_f$ to compare expectations and bound the derivative of the logarithm by $1/m_f$. The factor may grow with $R,N$ but is independent of $n$. Under equality of bulk rates, (1) sends the difference to zero as $n\to\infty$. The actions differ by at most $2\delta$, proving equality. The Lean module SurfaceTests formalizes this last implication from simultaneous approximation.
 
 \Sec{SA.8}{4. Submodularity}
 
 In the entire finite graph with its cut stubs give each vertex a variable per incident edge and use the elementary symmetric polynomial of degree two, selecting the incoming incidences. Identify the two copies of each internal edge variable and extract its coefficient of degree one. This enforces one arrow per edge. Specialize all unused stub variables to one. The resulting multiaffine generating polynomial on bottom marks is real stable by products, identification, differentiation and real specialization. The starting vertex polynomial is stable by differentiating $\prod_i(t+x_i)$ twice in $t$ and setting $t=0$. The closure rules follow by univariate differentiation in the upper half-plane and limits.
 
-For two retained marks and positive activities elsewhere this gives $a+bX+cY+dXY$ with $bc\ge ad$, by testing the imaginary part of the root in $Y$ at $X$ in the upper half-plane. Equivalently the two marks have nonpositive covariance under every real exponential tilt. Thus the log moment generating function has nonpositive mixed second derivatives in distinct fields. Integrating between the minimum and maximum of two field vectors gives (3) at the finite level, unchanged by centering the marks. Apply (6) to the four potentials on the same graph. Continuous functions suffice there. Approximation in $L^1$ gives (3) and independence of $\sigma$ for all bounded measurable potentials since $|b_0|\le1/2$. The extension from rational to arbitrary jump locations follows by approximating the signs locally in measure. The upper bound on the limiting values follows by compactness on finite cylinders, discarding the vanishing sets of differing signs. For the lower bound take a strict competitor of bounded depth with bounded horizontal derivatives as in \S{}3. For new signs $\sigma_n$ take $r_n=\sigma_n\sigma r$, retaining $j$, and add $\int_z^\infty\partial_y(r_n-r)\,dt$ to $b$. This restores divergence and tends uniformly to zero, preserving feasibility and convergence of costs. This proves Theorem 1.
+For two retained marks and positive activities elsewhere this gives $a+bX+cY+dXY$ with $bc\ge ad$, by testing the imaginary part of the root in $Y$ at $X$ in the upper half-plane. Equivalently the two marks have nonpositive covariance under every real exponential tilt. Thus the log moment generating function has nonpositive mixed second derivatives in distinct fields. Integrating between the minimum and maximum of two field vectors gives (3) at the finite level, unchanged by centering the marks. For continuous $f,g$ and rational interfaces, take a single family of graphs as in (6), for example the free prisms of depth $N^2$. Evaluate $f,g,f\wedge g,f\vee g$ on the same graph at each $N,R$. The uniform bounds in (6) let us pass all four values to their actions, first making $R$ large and then $N$ large at that $R$.
+
+Approximation in $L^1$ gives (3) and independence of $\sigma$ for all bounded measurable potentials since $|b_0|\le1/2$. The extension from rational to arbitrary jump locations follows by approximating the signs locally in measure. The upper bound on the limiting values follows by compactness on finite cylinders, discarding the vanishing sets of differing signs. For the lower bound take a strict competitor of bounded depth with bounded horizontal derivatives as in \S{}3. For new signs $\sigma_n$ take $r_n=\sigma_n\sigma r$, retaining $j$, and add $\int_z^\infty\partial_y(r_n-r)\,dt$ to $b$. This restores divergence and tends uniformly to zero, preserving feasibility and convergence of costs. This proves Theorem 1.
 
 A useful consequence for bottom responses $b_f,b_g$ is
 \[
@@ -1249,7 +1303,7 @@ For the converse, by the approximation of \S{}3 applied to the square constraint
 \]
 This satisfies the exact equation. The added vertical term is uniformly $O(\varepsilon)$ by cancellation, so both signs are feasible for large $n$. The rewards converge and the costs converge to the chosen average cost. This proves Lemma 2. The maximizing trace of (8) agrees with the original one by equality of the values for all potentials and uniqueness.
 
-\textbf{Consequence.} For some step potential $\Phi$ of period one, the bottom trace $B(Y)$ for (8) is strictly between zero and $1/2$ on a set of positive measure. Indeed take $\Phi=-m\mathbf1_{(0,1/2)}$ from PC Theorem 2. For later use put $\Phi_g(Y)=\Phi(Y)-gY$ on $0\le Y<1$, extended periodically, and denote the new maximizing trace by $B_g$. Then $B_g\to B$ in $L^1$ as $g\to0$. In fact a translate by a small $h$ of $\Phi_g$ differs from it by a constant except on a set of length at most $2|h|$. Estimate (7) gives a uniform translation modulus in $L^1$. This gives compactness by averaging on short intervals, and weak convergence is already known. The linear part is used only between jumps. No nonperiodic potential has been introduced on the torus.
+\textbf{Consequence.} For $\Phi=-m\mathbf1_{(0,1/2)}$ from PC Theorem 2, the maximizing trace $B$ in (8) satisfies $0<B<1/2$ on a set of positive measure. Extend $\Phi_g(Y)=\Phi(Y)-gY$ from $0\le Y<1$ periodically. Its maximizing trace $B_g$ tends to $B$ in $L^1$ as $g\to0$. Indeed a small translation by $h$ changes $\Phi_g$ by a constant except on a set of length at most $2|h|$. By (7) the $L^1$ translation error of $B_g$ is at most $4|h|$. Averaging on short intervals gives compactness, and weak convergence identifies the limit.
 
 \Part{TR}{The strict comparison}{Transverse response and strict separation of the ice-I entropies}
 \Sec{TR.1}{1. Statement and strategy}
@@ -1356,13 +1410,19 @@ Only values in the cutoff support are needed. This is exactly the divergence cor
 \]
 by the derivative bounds. The margin of the blend absorbs this in all four marks, since they depend affinely on $b,j,r$ at each sign. No change is made outside the slab. This argument allows even a saturated top trace in the construction of the trial.
 
-Subtract the old objective from the new one. In the large part of the bottom reward, (3) and the unchanged top give exactly
+Subtract the old objective from the new one and write $\Delta$ for the increment. Averaging (3) over $x$ and integrating from the bottom to the unchanged top gives
+\[
+ L\Delta\bar b_0=\partial_Y\int_0^h\Delta\bar r\,dz,
+ \qquad \Delta r=\chi(r'-r).
+\]
+On the support of the change, $\Psi_L$ has no jumps and $\Psi_L'=-g$. Integrating by parts in $Y$ gives
 \[
  L\int\Psi_L\,\Delta b_0\,dx\,dY
-   =g\int_0^h\!\int\chi(r'-r)\,dx\,dY\,dz ,
+   =-\int \Psi_L'\!\int_0^h\Delta\bar r\,dz\,dY
+   =g\int_0^h\!\int\chi(r'-r)\,dx\,dY\,dz .
 \tag{8}
 \]
-since $\Psi_L'=-g$ on the support. For the short-period part the correction (7) contributes $o(1)$. By convexity the blended cost is at most the blended individual costs, up to $o(1)$ by uniform continuity after (7). The previous field was optimal up to $o(1)$. Consequently, on $I$ the old score is at least the trial score up to $o(1)$, where score means
+For the short-period part the correction (7) contributes $o(1)$. By convexity the blended cost is at most the blended individual costs, up to $o(1)$ by uniform continuity after (7). The previous field was optimal up to $o(1)$. Consequently, on $I$ the old score is at least the trial score up to $o(1)$, where score means
 \[
  \int_I\left\{\int u b_0\,dx-
  \int_0^h\!\int E_{\tau(z)}(B_g(Y),g;b,j,r)\,dx\,dz\right\}\,dY .
@@ -1388,7 +1448,7 @@ In the first trial put $b'=B'$, $j'=0$ and use the corresponding smooth approxim
 \]
 with $C_I$ independent of $h$. If necessary take a regular height just above $h$ and use nonnegativity. In particular the weak limiting scalar fields have integrable excess on $I$ over the full half-line by lower semicontinuity. This use of lower semicontinuity for measurable $B_g$ is legitimate since the terms depending on $B_g$ in (1) are constant or bounded linear tests.
 
-Fix a large $H$. By (11) choose $h=h_L\in[H,2H]$ so that the integral of $|b_h-B_g(Y)|$ over $x,Y\in I$ is small, tending to zero as $H\to\infty$ after a limsup in $L$. Here and below this notation integrates $x$ on its full circle and $Y$ in $I$. Indeed some slice has integrated excess at most $(C_I+1)/H$. If the uniform gap at distance $\epsilon$ is $c_\epsilon>0$, that slice has integrated error at most $\epsilon |I|+(C_I+1)/(Hc_\epsilon)$, since the vertical component ranges over an interval of length one. The cost of (10) now tends to zero in these successive limits, since $B'$ approaches $B_g$ in $L^1$, the primitive tends to zero in $L^1$, and all quantities stay bounded.
+Fix a large $H$. Apply (11) at the fixed height $2H$ and for each sufficiently large $L$ choose $h=h_L\in[H,2H]$ so that the integral of $|b_h-B_g(Y)|$ over $x,Y\in I$ is small, tending to zero as $H\to\infty$ after a limsup in $L$. Here and below this notation integrates $x$ on its full circle and $Y$ in $I$. Indeed some slice has integrated excess at most $(C_I+1)/H$. If the uniform gap at distance $\epsilon$ is $c_\epsilon>0$, that slice has integrated error at most $\epsilon |I|+(C_I+1)/(Hc_\epsilon)$, since the vertical component ranges over an interval of length one. The cost of (10) now tends to zero in these successive limits, since $B'$ approaches $B_g$ in $L^1$, the primitive tends to zero in $L^1$, and all quantities stay bounded.
 
 To finish, take a point $Y_0$ of continuity of a representative of $B_g$ inside the good range, and put $B_*=B_g(Y_0)$. At almost every such point the full limiting score as a function of $Y$ also has a Lebesgue value. The trace $B_g$ has a representative of bounded variation by the translation estimate in SA \S{}5, hence only countably many discontinuities. Take any strict trial for (2) at $B_*$ agreeing with the background above height $h_0$, as in Lemma 2. On a small interval $I$ about $Y_0$ use the trial up to $h_0$ adding $B'-B_*$ to its vertical component. The cutoff can here be chosen with $J_0,J_1$ sufficiently small around $B_*$ to preserve strictness. In particular $r'$ on this part is independent of $Y$. Between $h_0$ and the final part (10) use the preceding background trial. The normal traces match at both joins. Take $H>h_0+d$ sufficiently large.
 
@@ -1557,7 +1617,7 @@ There is a three-dimensional consequence of \hyperref[part:SR]{Stacking rigidity
  \ \le\ F_Q(ww')\ \le\ F_Q(w)+F_Q(w').
 \tag{5}
 \]
-Closing the ends also changes $F_Q$ by at most $(\log2)/2$. A whole-word sign change preserves $F_Q$ by inversion. The limit $F(w)$ as the two transverse sides go to infinity exists by tiling, with
+Closing the ends also changes $F_Q$ by at most $(\log2)/2$. A whole-word sign change preserves $F_Q$ by inversion. The free-end version of SR (1) bounds the change of $F_Q$ by $(\log 2)/2$ per mismatched internal join. The limit $F(w)$ as the two transverse sides go to infinity exists by tiling, with
 \[
  |F_Q(w)-F(w)|\le \tfrac h2(1/a+1/b)\log2
 \]
@@ -1565,7 +1625,7 @@ on sides $a,b$. Indeed there are at most $h(a+b)$ wires between the tiles per ti
 
 For $p\in[0,1]$, start a word with a fair sign and change sign at each step independently with probability $p$. The rate $s_p=\lim_h F(w_1\cdots w_h)/h$ exists almost surely and is deterministic. Indeed in successive blocks of any fixed length $r$ the $F$ values are independent and identically distributed, since they depend only on changes internal to each block. The strong law and (5) confine the upper and lower limits to a deterministic interval of length at most $(\log2)/(2r)$, the final incomplete block contributing a vanishing error. Intersect over $r$. The same limit holds on jointly growing tori by the uniform estimates.
 
-Couple two parameters by the same independent uniform numbers. Changing one transition negates the whole subsequent suffix. Cutting at this transition, applying inversion to the suffix and rejoining changes $F$ by at most $(\log2)/2$, by (5). Thus
+Couple two parameters by using the same independent uniform numbers for the sign changes. A join differs exactly when its uniform number falls between the two thresholds. The fraction of mismatched joins tends almost surely to $|p-q|$. Applying the free-end bound and passing to the limit gives
 \[
  |s_p-s_q|\le \tfrac12(\log2)|p-q|.
 \]
@@ -1574,6 +1634,13 @@ The endpoint rates are $s_{\rm Ic}$ and $s_{\rm Ih}$. Continuity gives the whole
 For each desired rate take the first $n$ letters of a typical sequence and append the sign-negated copy in the same order. This is balanced. By inversion, (5) and the closing bound, its normalized log count converges to the desired rate. Taking a finite net of the compact interval gives Hausdorff convergence.
 
 Even independent of TR there is a fixed-width version with a nondegenerate interval. Use $Q=(\mathbb Z/3)^2$ throughout and $F_Q$ instead of $F$. The same argument gives every intermediate value between the two fixed-width rates on exactly cospectral graphs, and their separation is at least $1/250000$ by (1). The finite-width weak extremal comparison follows from the norm and trial-law arguments of SR \S{}\S{}2 and 7.
+
+\textbf{A finite distinction.} The position of each change matters in SR (1). For example, on the closed $3\times3$ torus both $+++-$ and $++--$ change sign at two of the four joins, yet their counts are
+\[
+ \operatorname{tr}(K^3K^\top)=36338530175676,\qquad
+ \operatorname{tr}(K^2(K^\top)^2)=36453020221188 .
+\]
+These are the entrywise inner products of $K^2$ with $KK^\top$ and with itself, respectively, using the blocks of \S{}2 with their complementary copies. The example concerns height four only.
 
 \textbf{Scope.} Fixed width and joint three-dimensional growth are different limits. No numerical estimate in (1) is asserted for the latter. The argument leaves all proposed large-degree asymptotics for regular graphs untouched. This is an AI-generated research draft, without peer review.
 
@@ -1878,7 +1945,7 @@ $\log(3/2)>2431/6000$. Both checks also run in the Lean module
 \Sec{A.2}{2. The finite Cayley graphs in CG}
 The following separate program is for the finite application only. It
 computes both sides of CG (3) with integer rounding. It needs Python 3.10+
-and no packages. It also prints the two counts at height twelve.
+and no packages. It checks the four-layer example of CG \S{}3 and prints the two counts at height twelve.
 \begingroup\footnotesize
 \begin{verbatim}
 from itertools import product
@@ -1913,12 +1980,14 @@ def sixth(A):
     return mul(T,T)
 
 U,D = [],[]
-zc = zh = 0
+zc = zh = z31 = z22 = 0
 for f in range(5):
     I = [i for i in masks if i.bit_count()==f]
     T = [[K[i][j] for j in I] for i in I]
-    B = sixth(mul(T,T))
-    C = sixth(mul(T,list(zip(*T))))
+    P,Q = mul(T,T),mul(T,list(zip(*T)))
+    z31 += 2*sum(dot(r,s) for r,s in zip(P,Q))
+    z22 += 2*sum(dot(r,r) for r in P)
+    B,C = sixth(P),sixth(Q)
     v,x = list(map(sum,B)),list(map(sum,C))
     assert min(v)>0 and min(x)>0
     I = range(len(v))
@@ -1927,6 +1996,7 @@ for f in range(5):
     zc += 2*sum(B[i][i] for i in I)
     zh += 2*sum(C[i][i] for i in I)
     print(f,U[-1],D[-1])
+assert (z31,z22) == (36338530175676,36453020221188)
 assert 10000*D[3] > 10009*U[3]
 assert 10000*D[4] > 10009*(U[4]+sum(U[:3]))
 print(zc,zh)

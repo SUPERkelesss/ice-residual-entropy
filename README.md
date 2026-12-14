@@ -1,6 +1,6 @@
 # Proton configurational residual entropy of ice I
 
-**14 December 2026 · Proposed proof of strict separation**
+**14 December 2026 · Revised draft of the proposed proof of strict separation**
 
 [Read the manuscript (PDF)](paper/ice-gap.pdf) · [Standalone LaTeX source](paper/ice-gap.tex) · [Proof outline and checks](RESEARCH.md#strict-separation-in-three-dimensions)
 
