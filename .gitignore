@@ -1,0 +1,17 @@
+# Python verification
+.venv/
+__pycache__/
+*.py[co]
+
+# Local builds of the finite checks
+/torus_gap
+/libv19.so
+
+# LaTeX intermediates for the manuscripts
+/paper/**/*.aux
+/paper/**/*.log
+/paper/**/*.out
+/paper/**/*.toc
+/paper/**/*.fls
+/paper/**/*.fdb_latexmk
+/paper/**/*.synctex.gz
