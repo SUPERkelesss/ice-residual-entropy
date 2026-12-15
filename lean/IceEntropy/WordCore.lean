@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # The Perron root of a word in a nonnegative matrix and its transpose
@@ -17,6 +19,7 @@ In the ice-rule application `A = K` is the layer transfer matrix: cubic ice is t
 and every other ice-I polytype is another word in `K`, `Kᵀ`.
 -/
 
+@[expose] public section
 open Matrix Finset
 
 namespace IceWord
@@ -53,6 +56,7 @@ def PerronData.transpose {A : Matrix n n ℝ} (P : PerronData A) : PerronData A�
   left := by rw [Matrix.vecMul_transpose]; exact P.right
   norm := by simpa [mul_comm] using P.norm
 
+omit [DecidableEq n] in
 theorem PerronData.transpose_π {A : Matrix n n ℝ} (P : PerronData A) :
     P.transpose.π = P.π := by
   funext i; simp [PerronData.π, PerronData.transpose, mul_comm]
@@ -65,6 +69,7 @@ open Matrix Finset
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
+omit [DecidableEq n] in
 /-- One step: `A` maps positive vectors to positive vectors, and
 `log ρ + logGeo π x ≤ logGeo π (A x)` (Friedland–Karlin inequality). -/
 theorem step (A : Matrix n n ℝ) (hA : ∀ i j, 0 ≤ A i j) (P : PerronData A)

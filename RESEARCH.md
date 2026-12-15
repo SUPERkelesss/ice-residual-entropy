@@ -4,6 +4,8 @@ These notes trace the derivations, specify the inputs and boundary conditions fo
 
 ## Strict separation in three dimensions
 
+**15 December 2026.** The three-dimensional comparison now has a [Lean proof](lean/IceEntropy/StrictEntropy.lean) without variational assumptions. It starts from the [finite network counts](lean/IceEntropy/NetworkCount.lean). The [verification guide](lean/README.md) explains the discrete argument and how to replay it. The December 14 manuscript below uses a different surface-limit argument. The scope of the Lean theorem is the strict Ic–Ih comparison for the equal-weight periodic model.
+
 **14 December 2026.** The [revised manuscript](paper/ice-gap.pdf) gives a proposed proof of $s_{\rm Ih}>s_{\rm Ic}$ in the equal-weight ice-rule model, with $s=\log w$ per molecule. The [standalone source](paper/ice-gap.tex) includes all seven parts of the proof and the optional supplements. This AI-generated draft has not undergone peer review or complete formal verification. Entries below describe what was known at the date of each investigation.
 
 ### Reading the proof
@@ -53,11 +55,11 @@ An early approach used Perron-vector overlaps and hard seams to express the bulk
 4. **Eulerian graphs of varying degree.** Eliminate vertices by pairing their incident half-edges in increasing order of degree. A shortened cycle retains its maximum-degree factor. Jensen's inequality gives the weighted cycle lower bound for graphs with loops, parallel edges, or isolated vertices. Exact rational arithmetic was used to check 368 small multigraphs.
 5. **Additional finite checks.** The finite Nagle log ratio on $2\times3$ has negative series coefficients. At height 2 the first two nonzero terms are $2t^4/27-4t^6/81$. At height 4 they are $10t^8/2187-88t^{10}/19683$. Both are consistent with a positive derivative on the interval. For the two six-slot quotients in Ha-1, a hidden-state representation using eight rotation orbits recovers the joint weight for each reflection choice at a fixed middle seam. Conditional on a zero middle seam, the indicators that the two endpoints are zero have covariance $36634883184639/465696400000000>0$. The conditional endpoint dependence therefore persists under the mixture.
 
-The algorithms, certificate inequalities, and normalizations are given in the [stacking manuscript](paper/stacking-entropy.tex). For this release, both trail enumerations, all integer frontier inequalities, and the small multigraph enumeration were rerun. Lean covers finite algebra and the Ha certificates listed above. The manuscripts give the mathematical arguments for the global stacking theorem, the physical limits in the entropy bounds, and the free-face criterion. Bulk Ih–Ic entropy equality remains open.
+The algorithms, certificate inequalities, and normalizations are given in the [stacking manuscript](paper/stacking-entropy.tex). For the November release, both trail enumerations, all integer frontier inequalities, and the small multigraph enumeration were rerun. Lean then covered finite algebra and the Ha certificates listed above. The manuscripts give the mathematical arguments for the global stacking theorem, the physical limits in the entropy bounds, and the free-face criterion. The bulk Ih–Ic equality question was still open on November 29.
 
 ## 2 December — Formal word sandwich, first-order criteria, and flux dependence
 
-Bulk Ih–Ic entropy equality remains open after this round.
+The December 2 results left the bulk Ih–Ic equality question open.
 
 1. **Word sandwich in Lean.** Let $A$ be a nonnegative real square matrix with strictly positive vectors $r,\ell$ and $\rho>0$ such that $Ar=\rho r$ and $\ell^{\mathsf T}A=\rho\,\ell^{\mathsf T}$. Let $W$ be a product of $L$ factors, each $A$ or $A^{\mathsf T}$. Then $\rho$ is the spectral radius of $A$, and
 $$\rho(A)^L=\rho(A^L)\le\rho(W),\qquad \rho(W)^2\le\rho(AA^{\mathsf T})^L .$$

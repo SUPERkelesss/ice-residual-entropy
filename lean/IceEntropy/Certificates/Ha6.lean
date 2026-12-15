@@ -68,7 +68,9 @@ def blockCount (ih : Bool) : ℕ := Id.run do
       if a = b then count := count + w*t
   return count
 
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 30000 in
 theorem nonzeroCut : blockCount true = 1185120 ∧ blockCount false = 1853280 := by
-  native_decide
+  decide +kernel
 
 end Ha6

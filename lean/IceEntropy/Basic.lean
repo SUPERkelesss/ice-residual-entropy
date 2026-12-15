@@ -1,9 +1,11 @@
+module
+
 /-
 Formal foundations for the residual entropy of ice.
 
 This file defines the ice rule, configuration counts, and the configuration
-constant in Lean 4 and Mathlib. These definitions provide a starting point
-for formalizing the Onsager–Dupuis ordering and the open equality question.
+constant in Lean 4 and Mathlib. See `StrictEntropy` for the strict
+comparison and `CountGap` for its consequence for finite counts.
 
 * Vertices represent oxygen atoms. Bonds are hydrogen bonds between neighbors.
 * Orient each bond toward the endpoint nearer its proton.
@@ -13,7 +15,10 @@ for formalizing the Onsager–Dupuis ordering and the open equality question.
 * The configuration constant is `w = lim_N Z_N^(1/N)`. The residual entropy
   per molecule is `k_B log w`.
 -/
-import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
 
 namespace IceEntropy
 
@@ -71,7 +76,8 @@ noncomputable def paulingW : ℝ := 3 / 2
 /-- The approximate configuration constant from Nagle's 1966 series expansion. -/
 noncomputable def nagleW : ℝ := 1.50685
 
-/-- The open equality question for the hexagonal and cubic configuration constants. -/
+/-- Equality of configuration constants, excluded for the two limits by
+`MolecularConstant.unequal`. -/
 def HexCubicEntropyEquality (wHex wCub : ℝ) : Prop := wHex = wCub
 
 /-- The known Onsager–Dupuis ordering puts the hexagonal configuration

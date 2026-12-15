@@ -1,20 +1,20 @@
 # Proton configurational residual entropy of ice I
 
-**14 December 2026 · Revised draft of the proposed proof of strict separation**
+**15 December 2026 · Lean proof of strict separation in three dimensions**
 
-[Read the manuscript (PDF)](paper/ice-gap.pdf) · [Standalone LaTeX source](paper/ice-gap.tex) · [Proof outline and checks](RESEARCH.md#strict-separation-in-three-dimensions)
+[Main theorem](lean/IceEntropy/StrictEntropy.lean) · [Proof guide and verification](lean/README.md) · [Manuscript (PDF)](paper/ice-gap.pdf) · [LaTeX](paper/ice-gap.tex) · [Research notes](RESEARCH.md#strict-separation-in-three-dimensions)
 
 In the ideal ice-rule model each oxygen has two incoming and two outgoing arrows. All legal orientations have equal weight. Let $Z(G)$ count them and set $w=\lim Z(G)^{1/|V(G)|}$ as all three dimensions grow. The configurational residual entropy per molecule is $k_B\log w$.
 
-The new manuscript proposes a proof of
+For cubic and hexagonal ice, the Lean development proves
 
 $$
-w_{\mathrm{Ic}} < w_{\mathrm{Ih}}.
+s_{\mathrm{Ic}} < s_{\mathrm{Ih}},\qquad w_{\mathrm{Ic}} < w_{\mathrm{Ih}}.
 $$
 
-For periodic ice-I stackings with uniform registry in each layer, it also gives uniqueness of both extrema up to symmetry and bounds the entropy loss from each extreme above and below by positive multiples of the corresponding fault density. It does not give a numerical value or an explicit positive lower bound for the three-dimensional gap.
+The theorem [`IceEntropy.ThermodynamicLimit.sIc_lt_sIh`](lean/IceEntropy/StrictEntropy.lean) has no hypotheses. Both constants come from legal orientation counts on the periodic networks, with independent growth of all three dimensions. [The finite-box corollary](lean/IceEntropy/CountGap.lean) proves exponential separation at equal numbers of molecules for sufficiently large boxes. The proof gives no numerical lower bound on the entropy gap.
 
-**Review status.** This is an AI-generated research draft, open for independent scrutiny. It has not been peer reviewed or fully verified in Lean. The comparison is analytic. Appendix A contains the complete integer programs for two optional results. The Lean files on this branch cover earlier results.
+**Scope of verification.** The Lean proof uses discrete surface estimates and two-scale localization. The AI-generated manuscript predates the formal proof and has not been peer reviewed. Its further claims on uniqueness of extremizers and fault-density bounds for periodic uniform-registry stackings remain separate from the formalized comparison.
 
 [Chen and Ran, §5](https://arxiv.org/html/2608.07613v2#S5) discuss the equality and uniqueness questions. [Xu, Lin and Zhang](https://doi.org/10.1103/3myh-6pdf) report numerical evidence consistent with equality. The manuscript addresses the exact order and makes no claim about the accuracy of their estimates.
 
@@ -32,7 +32,7 @@ The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichoto
 | Geometry | Result |
 | --- | --- |
 | Four layers closed once, with the transverse plane growing | [Alternation strictly beats every nonalternating word.](paper/normality.md) |
-| A four-layer unit repeated in three dimensions | The repeated $++--$ word ties Ih exactly when Ic ties Ih. The new draft excludes the tie. |
+| A four-layer unit repeated in three dimensions | The repeated $++--$ word ties Ih exactly when Ic ties Ih. The strict comparison excludes the tie. |
 | A finite rectangle with the boundary cost included | [Three integer counts](paper/stacking-rigidity.md#10-a-one-parameter-test-and-a-finite-integer-certificate) give a necessary and sufficient existence criterion for a positive bulk gap. No passing rectangle has been found. |
 
 ## Research history
@@ -47,9 +47,11 @@ The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichoto
 | 12 December | Proved that the normality fidelity per transverse site is strictly below one. Alternation strictly maximizes the limiting count per molecule at fixed height four. The proof includes two independent exact counts and three Lean lemmas. |
 | 12 December | Related uniqueness of the two three-dimensional extrema to the Ih–Ic equality question and derived a three-count test with an explicit boundary cost. |
 | 14 December | [Proposed an analytic proof of strict three-dimensional separation](paper/ice-gap.pdf) using fixed windows, a surface variational principle and two planar boundary tests. |
+| 15 December | [Proved the strict order in Lean](lean/README.md) starting from the finite ice-rule counts. |
 
 ## Proofs and verification
 
+- [Three-dimensional strict comparison](lean/IceEntropy/StrictEntropy.lean) · [Count ratio](lean/IceEntropy/CountGap.lean) · [Axiom audit](lean/Audit.lean) · [Reproduction script](scripts/verify_lean.py)
 - [Extremal rigidity and the density of stacking faults](paper/stacking-rigidity.md) · [Local identity checks](scripts/stacking_rigidity.py) · [Three-count test](scripts/stacking_certificate.py) · [Lean matrix estimate](lean/IceEntropy/StackingRigidity.lean)
 - [Four-layer strictness and the normality fidelity](paper/normality.md) · [Integer checker](scripts/strict_normality.py) · [Lean lemmas](lean/IceEntropy/NormalityGap.lean)
 - [Lean 4 source](lean/IceEntropy.lean) includes the ice-rule definitions, a finite-sum Schur bound, cap and recovery lemmas, finite certificates and algebraic results from Ha-6 through Ha-11, and the word sandwich theorem (`IceWord.sandwich` in `lean/IceEntropy/WordSandwich.lean`). The manuscripts give the full arguments for three-dimensional minimality, the new entropy bounds, and the conditional free-face theorem.
@@ -70,9 +72,9 @@ python3 scripts/normality_moments.py --ten
 
 The first check should print PASS. The second compares all 16,384 entries of the seven-slot transformation. The third should report INCONCLUSIVE for this small rectangle. The last run tests narrow cylinders without the bulk boundary penalty. Its positive ten-slot result therefore applies only to that cylinder.
 
-## Build the manuscripts and earlier Lean results
+## Build the manuscripts and the Lean library
 
-The new paper is self-contained. Run the following from the repository root with pdfLaTeX installed. Three passes resolve the table of contents and internal links.
+The December manuscript is self-contained. Run the following from the repository root with pdfLaTeX installed. Three passes resolve the table of contents and internal links.
 
 ~~~sh
 cd paper
@@ -82,19 +84,14 @@ pdflatex -halt-on-error -no-shell-escape ice-gap.tex
 cd ..
 ~~~
 
-Install [Elan](https://github.com/leanprover/elan). Use a prebuilt Mathlib cache for the pinned dependency before building the project.
+Install [Elan](https://github.com/leanprover/elan). The public Lean project pins Mathlib to a Git revision. Run these commands from the repository root.
 
 ~~~sh
-cd lean
-lake exe cache get
-lake build
+(cd lean && lake exe cache get)
+python3 -B scripts/verify_lean.py
 ~~~
 
-The Lean build checks the formalized matrix estimates and finite lemmas. The full graph and thermodynamic-limit arguments are in the manuscripts. To inspect the matrix theorem after building, run this in the Lean directory.
-
-~~~sh
-printf '%s\n' 'import IceEntropy' '#print axioms IceEntropy.StackingRigidity.dyadic_gram' | lake env lean --stdin
-~~~
+The script builds the full library, checks the strict statements against the two physical patterns, and audits all project declarations. Add `--replay` to check the exported proof with the Lean kernel, lean4lean and nanoda. See the [Lean guide](lean/README.md) for the definitions, proof dependencies and toolchain.
 
 Both earlier TeX files include their own bibliography. Run these commands from the repository root to render the PDFs in `paper/`.
 

@@ -121,8 +121,10 @@ private def straightTests : Bool := Id.run do
     (parity i != 0 || (48313856 * h.getD i 0 ≤ hn.getD i 0)) &&
     (List.range 16).all (fun j => ((t.getD i #[]).getD j 0 != 0) == (parity i == parity j))
 
+set_option maxHeartbeats 50000000 in
+set_option maxRecDepth 30000 in
 /-- Independent integer enumeration and coordinatewise Collatz tests. -/
-theorem straightColumnTests : straightTests = true := by native_decide
+theorem straightColumnTests : straightTests = true := by decide +kernel
 
 /-- Here h,c are the two-layer longitudinal growth factors. Both parities
 enter the Ic upper bound; the Ih even block suffices for its lower bound.
