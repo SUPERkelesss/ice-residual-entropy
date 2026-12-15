@@ -4,11 +4,15 @@ These notes trace the derivations, specify the inputs and boundary conditions fo
 
 ## Strict separation in three dimensions
 
-**15 December 2026.** The three-dimensional comparison now has a [Lean proof](lean/IceEntropy/StrictEntropy.lean) without variational assumptions. It starts from the [finite network counts](lean/IceEntropy/NetworkCount.lean). The [verification guide](lean/README.md) explains the discrete argument and how to replay it. The December 14 manuscript below uses a different surface-limit argument. The scope of the Lean theorem is the strict Ic–Ih comparison for the equal-weight periodic model.
+**15 December 2026.** The [current paper](output/pdf/ice-entropy-lean.pdf) proves the strict Ic–Ih comparison for the equal-weight periodic model. The proof assumes equal bulk entropies and derives a contradiction by comparing boundary values on finite meshes at two horizontal scales. In Section 5 the exterior grows first at fixed window size. Under the equality assumption the difference between the normalized log moments on the two faces tends to zero. The bounds in (5.9) then allow the window to grow.
+
+The [Lean theorem](lean/IceEntropy/StrictEntropy.lean) starts from the [finite network counts](lean/IceEntropy/NetworkCount.lean) and has no variational hypotheses. [Appendix C](paper/arxiv/verification.tex) relates the paper to the formal proof. The [verification guide](lean/README.md) gives the replay commands.
 
 **14 December 2026.** The [revised manuscript](paper/ice-gap.pdf) gives a proposed proof of $s_{\rm Ih}>s_{\rm Ic}$ in the equal-weight ice-rule model, with $s=\log w$ per molecule. The [standalone source](paper/ice-gap.tex) includes all seven parts of the proof and the optional supplements. This AI-generated draft has not undergone peer review or complete formal verification. Entries below describe what was known at the date of each investigation.
 
 ### Reading the proof
+
+The following guide uses the section labels of the [14 December draft](paper/ice-gap.pdf).
 
 1. **Fix the window first.** If both endpoint rates agree, the weak bounds make every periodic word a maximizer. A skew-symmetric insertion would exploit any persistent difference between the two exposed marginals at linear order, while its norm costs only quadratic order. The exterior may still couple the marginals. See SR through §2.1.
 2. **Recover the surface cost.** PF and FLD establish strict concavity along interior chords and the block counting estimates. SA (6) requires the available depth in rescaled units to diverge at each fixed $R$. A free top at fixed depth gives a counterexample even for a constant potential. SA §3.1 takes $N^2$ layers on each side of the window, so the rescaled depth is $N$. Choose $R$, then $N$, and hold the window, word and test fixed while enlarging the surrounding torus. Equality forces the same continuum surface action for each stacking.

@@ -1,8 +1,10 @@
 # Proton configurational residual entropy of ice I
 
-**15 December 2026 · Lean proof of strict separation in three dimensions**
+**Strict separation of proton configurational entropies in cubic and hexagonal ice**
 
-[Main theorem](lean/IceEntropy/StrictEntropy.lean) · [Proof guide and verification](lean/README.md) · [Manuscript (PDF)](paper/ice-gap.pdf) · [LaTeX](paper/ice-gap.tex) · [Research notes](RESEARCH.md#strict-separation-in-three-dimensions)
+Hanshen Chen · Peking University · 15 December 2026
+
+[Paper (PDF)](output/pdf/ice-entropy-lean.pdf) · [LaTeX](paper/arxiv/main.tex) · [Source archive (ZIP)](output/arxiv/ice-entropy-lean.zip) · [Main theorem](lean/IceEntropy/StrictEntropy.lean) · [Verification guide](lean/README.md) · [Research notes](RESEARCH.md#strict-separation-in-three-dimensions)
 
 In the ideal ice-rule model each oxygen has two incoming and two outgoing arrows. All legal orientations have equal weight. Let $Z(G)$ count them and set $w=\lim Z(G)^{1/|V(G)|}$ as all three dimensions grow. The configurational residual entropy per molecule is $k_B\log w$.
 
@@ -14,7 +16,9 @@ $$
 
 The theorem [`IceEntropy.ThermodynamicLimit.sIc_lt_sIh`](lean/IceEntropy/StrictEntropy.lean) has no hypotheses. Both constants come from legal orientation counts on the periodic networks, with independent growth of all three dimensions. [The finite-box corollary](lean/IceEntropy/CountGap.lean) proves exponential separation at equal numbers of molecules for sufficiently large boxes. The proof gives no numerical lower bound on the entropy gap.
 
-**Scope of verification.** The Lean proof uses discrete surface estimates and two-scale localization. The AI-generated manuscript predates the formal proof and has not been peer reviewed. Its further claims on uniqueness of extremizers and fault-density bounds for periodic uniform-registry stackings remain separate from the formalized comparison.
+**Scope of verification.** The paper follows the discrete surface comparison and two-scale localization used in Lean. Appendix C maps the argument to the [formal proof at revision 07fa15c](https://github.com/SUPERkelesss/ice-residual-entropy/tree/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean) and explains where the mathematical exposition uses different arguments. The paper describes the role of AI agents in developing the arguments, formalizing the proof and preparing the manuscript.
+
+The [14 December draft](paper/ice-gap.pdf) predates the formal proof and develops a different surface-limit argument. Its additional results on uniqueness of extremizers and stacking fault density lie outside the formalized comparison.
 
 [Chen and Ran, §5](https://arxiv.org/html/2608.07613v2#S5) discuss the equality and uniqueness questions. [Xu, Lin and Zhang](https://doi.org/10.1103/3myh-6pdf) report numerical evidence consistent with equality. The manuscript addresses the exact order and makes no claim about the accuracy of their estimates.
 
@@ -27,7 +31,7 @@ $$
 \qquad w_{\mathrm{Ic}}<1.5129971 .
 $$
 
-The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichotomy. Either all periodic stackings tie, or the two extrema are unique up to symmetry. The new manuscript uses a fixed window to exclude the first case.
+The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichotomy. Either all periodic stackings tie, or the two extrema are unique up to symmetry. The strict Ic–Ih comparison excludes the first case.
 
 | Geometry | Result |
 | --- | --- |
@@ -47,7 +51,7 @@ The [earlier rigidity theorem](paper/stacking-rigidity.md) establishes a dichoto
 | 12 December | Proved that the normality fidelity per transverse site is strictly below one. Alternation strictly maximizes the limiting count per molecule at fixed height four. The proof includes two independent exact counts and three Lean lemmas. |
 | 12 December | Related uniqueness of the two three-dimensional extrema to the Ih–Ic equality question and derived a three-count test with an explicit boundary cost. |
 | 14 December | [Proposed an analytic proof of strict three-dimensional separation](paper/ice-gap.pdf) using fixed windows, a surface variational principle and two planar boundary tests. |
-| 15 December | [Proved the strict order in Lean](lean/README.md) starting from the finite ice-rule counts. |
+| 15 December | [Proved the strict order in Lean](lean/README.md) from the finite ice-rule counts and [wrote out the discrete argument](output/pdf/ice-entropy-lean.pdf). |
 
 ## Proofs and verification
 
@@ -74,7 +78,15 @@ The first check should print PASS. The second compares all 16,384 entries of the
 
 ## Build the manuscripts and the Lean library
 
-The December manuscript is self-contained. Run the following from the repository root with pdfLaTeX installed. Three passes resolve the table of contents and internal links.
+To build the current paper, run the following command from the repository root with Python 3.10 or newer and pdfLaTeX on the search path.
+
+~~~sh
+python3 -B scripts/build_arxiv.py
+~~~
+
+The [build script](scripts/build_arxiv.py) packages the [LaTeX sources](paper/arxiv/main.tex) and five vector figures. It extracts the archive into a temporary directory and runs pdfLaTeX three times with shell escape disabled. The outputs are the [35-page PDF](output/pdf/ice-entropy-lean.pdf) and the [arXiv source archive](output/arxiv/ice-entropy-lean.zip). To build from the ZIP, extract it and run pdfLaTeX three times on `main.tex`.
+
+To rebuild the earlier [14 December draft](paper/ice-gap.tex), run the following from the repository root.
 
 ~~~sh
 cd paper

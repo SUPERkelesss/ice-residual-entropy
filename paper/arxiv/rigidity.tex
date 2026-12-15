@@ -1,0 +1,206 @@
+\section{Rigidity of paired flows at an interior midpoint}\label{app:pair}
+
+We give the pairing and cut argument behind
+Proposition~\ref{prop:bulk}. It is convenient in prose to take
+stationary limits and use the ergodic theorem for the step along
+a trail. The formal development uses growing cubes, finite path
+averages and a second-moment estimate instead. The two versions
+are compared in Appendix~\ref{app:lean}. Related patching and
+double-dimer arguments for a different constraint appear in
+\cite{CSW}.
+
+\begin{lemma}[Paired flows]\label{lem:pair}
+Two ergodic laws maximizing \eqref{eq:var} at the same finite field
+cannot have distinct means with interior midpoint.
+\end{lemma}
+
+\subsection{Filling a core}
+Orient the reference edges from $V$ to $U$ and write divergence
+as outgoing minus incoming. A double marking has capacities $[0,2]$
+and divergence $d=4$ at $V$, $-4$ at $U$. Consider two nested
+rectangular boxes with a positive gap on each side, dilated by $N$.
+Suppose two integral flows $f^I,f^O$ with these data have, in the
+open shell, the same constant weak limit $u$ on each edge type after
+rescaling. Suppose $\delta\le u_i\le2-\delta$ for some $\delta>0$.
+One can keep all edges touching the inner box from $f^I$ and all
+edges touching the exterior from $f^O$, filling in the shell by an
+integral flow for all sufficiently large $N$.
+
+Here are details of the cut test. Free only the edges with both
+endpoints in the shell. For a subset of shell vertices write its
+indicator as $s$, extended by zero, and $\eta_e=s_{\rm tail}-s_{\rm head}$.
+The integral flow theorem reduces feasibility to
+\begin{equation}\label{eq:cut}
+ \sum_{\rm free}2(\eta_e)_+
+       +\sum_{\rm fixed}\eta_e f_e-\sum_v s_vd_v\ge0.
+\end{equation}
+Total balance holds by summing over each box separately. Subtract
+the constant flow $u$. Every free cut edge now costs at least
+$\delta$, and only $O(N^2)$ fixed edges can contribute.
+
+If a negative minimum occurs along a sequence, choose minimizing
+indicators. Their free cut size is $O(N^2)$. In the interior of
+the shell both vertex types have a common subsequential $L^1$
+limit taking values zero and one. Indeed paths of length two realize
+unit translations, and the zero edge compares types. Thus on compact
+subsets the grid variation is $O(N^2)$. Averaging on cubes of side
+$\varepsilon N$ costs $O(\varepsilon)$ in normalized $L^1$ by
+summing coordinate differences. Use a diagonal subsequence.
+
+Use two smooth cutoffs $\chi_I,\chi_O$ equal to one near their
+respective fixed regions with disjoint supports, leaving a connected
+middle band. At the tail cell $x$ put
+\[
+ u_e^*=u_e+\sum_{\nu=I,O}\chi_\nu(x/N)(f_e^\nu-u_e).
+\]
+This respects capacities and fixed edges. Its divergence error
+summed against $s$ is $o(N^2)$. In fact, use the zero divergence
+of each difference and move the cutoff from the tail to the head.
+For offset $z_i$ the resulting difference is
+$z_i\cdot\nabla\chi_\nu(x/N)/N+O(N^{-2})$. Replacing the head
+indicator by the tail indicator costs $O(N)$ in total, by the cut
+bound. After division by $N^2$ this pairs a strongly converging test
+with a bounded field weakly tending to zero. Subtracting $u^*$ in
+\eqref{eq:cut} now leaves nonnegative free terms. Negativity forces
+$o(N^2)$ cut edges in the middle band. The limit is constant there.
+
+To exclude a thin intrusion, center a cube of radius $l$ at a cut
+edge in a smaller band. For either phase let $B_l$ be the vertices
+of that phase in the cube. Flip $B_l$ in the minimizing test,
+using the expression with $u$. Every removed cut edge saves at
+least $\delta$, and each new one costs at most two. The number
+of new ones is at most a constant times $|B_{l+2}|-|B_l|$.
+The grid isoperimetric inequality, transferred by the bounded
+translation paths on each type, therefore gives
+\[
+ |B_l|^{2/3}\le C_1(|B_{l+2}|-|B_l|),\qquad 2\le l\le c_1N .
+\]
+Induction gives $|B_l|\ge c_2 l^3$ for both phases, contradicting
+the constant limit. Thus a separating band has constant indicator.
+Split the test there, continuing each half by this constant through
+the other half of the shell. Evaluate the inner test using $f^I$
+at both boundaries, the outer using $f^O$ at both. Both are
+nonnegative. The free costs add to the original cost. The extra
+fixed terms vanish because each $f^\nu-u$ has zero net flux across
+a whole box. This proves the filling assertion.
+
+For any mean $a\in\cD$ there are periodic single markings tending
+to $a$. Start with constant vertices of the polytope. The directed
+difference of two markings on a common torus splits into cycles.
+In an $m$-fold enlargement along each axis, any one cycle lifts
+to at least $m^2$ equal-length cycles since its translation has
+order at most $m$ modulo $m$. Switch a rounded fraction of the
+lifts of each cycle. Iterating approximates any convex combination.
+Choose successive approximants slowly enough that the period is
+$o(N)$. Their doubles tend weakly to $2a$ and have no odd edges.
+
+\subsection{Why finite edits preserve almost sure properties}
+Take independent maximizing samples $X,Y$. Put $f=X+Y$ and
+direct the odd edges by $X-Y$. At a vertex with $2r_v$ such
+incidences pair arriving to departing edges uniformly among the
+$r_v!$ choices, independently. Forget directions but retain $f$
+and the pairings. For any stationary law $\nu$ of these unoriented
+objects let $\kappa$ be the intensity of finite circuits, counting
+each once at its least edge in lexicographic order. Then
+\begin{equation}\label{eq:pairpressure}
+ \mathsf h(\nu)+\kappa\log2
+ -\EE_\nu\sum_{v\text{ in cell }0}\log(r_v!)
+ + h\cdot\EE_\nu f(0)\ \le\ 2P(h).
+\end{equation}
+Indeed orient each component independently and fairly and recover
+two legal markings. This gains exactly $\kappa\log2$ in entropy
+rate. In a cube, all internal circuits supply independent bits
+and the path pieces touching the boundary need only surface order
+many additional bits. Forgetting pairings loses at most the
+factorial term, and joint entropy is at most the sum of marginal
+entropies. For the original pair equality holds, since adding the
+pairings gains exactly the factorial term and forgetting the
+directions costs at most the circuit term.
+
+Under such a maximizing law any specified legal finite replacement
+preserves null sets. Otherwise for two patterns $\alpha,\beta$ and
+some $a>0$ there would be exterior cylinders $E$ with
+$u=\PP(E,\alpha)>a$ and $\PP(E,\beta)<q$ for arbitrarily small
+$q>0$. This follows by approximating a separating exterior event in
+both measures, including the legality collar. Space copies of this
+test on a grid so their windows are disjoint. On eligible occurrences
+change $\alpha$ to $\beta$ independently with probability $p$,
+randomizing the grid phase uniformly. The entropy gain per grid
+point is at least
+\[
+ u[-p\log p-(1-p)\log(1-p)]-(up+q)\log2 .
+\]
+Given the input the decisions are visible in the output, and given
+the output at most one bit per occurrence of $(E,\beta)$ is needed
+to recover the input. The grid phase has zero entropy rate. Each
+other term of \eqref{eq:pairpressure} loses at most a constant times
+$up$ per grid point, charging destroyed circuits to changed
+incidences. The constant depends on the edited pattern, independently
+of the exterior test. First choose $p$ small, then $q$ smaller.
+This contradicts maximality. By countability almost sure properties
+therefore survive all feasible finite edits simultaneously.
+
+\subsection{Counting paths that must escape}
+\begin{proof}[Proof of Lemma~\ref{lem:pair}]
+Choose the vertical axis and its sign so that $X-Y$ has positive
+mean vertical displacement. This is possible since the three nonzero
+offsets are a basis and the four means sum to two. Give each oriented
+disagreement step starting in cell zero unit mass and normalize by
+the expected number of such steps. By stationarity the mean vertical
+increment under this law is the positive displacement per cell divided
+by that same number. Following the successor and translating back to
+the origin preserves the law, since each step has one predecessor.
+The two-sided ergodic theorem gives equal limiting forward speeds on
+the future and past halves, almost surely at every step. Their
+expectation equals the mean increment, so a sampled step has positive
+speed with positive probability. Joint ergodicity is unnecessary.
+The property that an upward ray of positive speed has an opposite
+end going down with the same speed depends only on the unoriented
+data and survives all legal finite edits.
+
+At a horizontal cut follow each crossing into the upper half-space
+until it returns or stays there forever. The intensity $\theta$ of
+nonreturning upward rays of positive speed is positive. Indeed a
+trail of positive speed has a last upward crossing, and there are
+countably many possible locations. Stationarity gives the same
+intensity on every plane. In a square window of side $L$ the expected
+number of returns outside the window is $o(L^2)$. Returns within
+distance $R$ can leave only from a boundary strip, and at a given
+edge the probability of a finite return farther than $R$ tends to
+zero. No integrability of the return distance is needed.
+
+Take the cells in $[-AN,AN)^2\times[-N,N)$ for an integer $A>2$
+and even $N$. Move each face inward by $N/2$ to form the core.
+By ergodicity of each sample, testing rational rectangles gives its
+constant mean as weak limit on the shell almost surely. For an
+interior midpoint the filling assertion therefore gives, with
+probability tending to one, a legal edit putting a doubled marking
+in the core. Call this event $E_N$. There are no odd edges in the
+core. Keep exterior pairings and pair inside arbitrarily, since
+divergence makes the number of odd incidences even at each vertex.
+
+Let $Q_N$ be the top window of $(2AN)^2$ crossing bonds, one per
+horizontal cell. Count the nonreturning upward rays of positive speed
+there by $F_N$ and the excursions whose first return to the top plane
+lies outside $Q_N$ by $B_N$. Both counts depend only on the unchanged
+exterior and crossing bonds. On $E_N$ follow each of the $F_N$ rays
+backwards into the edited box. Each upward end has only one last
+crossing, and its opposite end goes down. Thus the rays lie on
+distinct trails. Skip excursions returning to $Q_N$.
+Stop at the first exit through an upper side wall, the first departure
+counted by $B_N$, or the first crossing of the middle plane
+\emph{inside the box}, whichever comes first. A nonreturning top
+excursion is impossible on this downward end.
+
+Distinct trails share no edge. The side walls contribute $O(AN^2)$
+bonds and the middle crossing must lie in the ring of size
+$(2AN)^2-((2A-1)N)^2=(4A-1)N^2$. Since $F_N\le |Q_N|$ even on
+failure, for an absolute $C$ we have
+\[
+ \theta=\frac{\EE F_N}{|Q_N|}
+ \le \frac{CAN^2+\EE B_N}{|Q_N|}+\PP(E_N^c).
+\]
+At fixed $A$, $\EE B_N=o(|Q_N|)$ by the return estimate. Letting
+$N\to\infty$ gives $\theta\le C/(4A)$, and then letting $A\to\infty$
+contradicts $\theta>0$.
+\end{proof}

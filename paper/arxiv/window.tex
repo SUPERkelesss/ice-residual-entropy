@@ -1,0 +1,174 @@
+\section{A discrepancy on an open window costs bulk entropy}\label{sec:window}
+
+\subsection{Cutting and pricing bonds}
+At a four-valent vertex pair each incoming half-edge to an outgoing
+one. A legal orientation has exactly two compatible pairings per
+vertex. Conversely a pairing system decomposes a graph with free
+ends into paths and circuits, each independently orientable in two
+ways. Give the pairing system weight two per component. Two outward
+spins on distinct free ends have correlation minus the probability
+that the ends belong to the same path. Joining them therefore
+multiplies the count by a number in $[1/2,1]$. This argument works
+after any number of previous joins.
+
+Cutting $r$ bonds thus costs at most $r\log2$ in the logarithm.
+Tile a common multiple of any two boxes, aligning the layer periods.
+Cut the seams of the copies and also the corresponding seams of the
+large box. The free counts multiply. The two rates differ by at most
+a constant times the sum of their boundary-to-volume ratios, of order
+$a^{-1}+b^{-1}+h^{-1}$ for each. This proves the asserted joint
+convergence, also with free boundaries.
+
+We need a version with arbitrary positive edge activities. Use
+\emph{inward} bits for the two ends of a cut bond, so that a join
+requires complementary bits. Let $Z$ denote the open partition
+function.
+\begin{lemma}\label{lem:neg}
+At arbitrary real log activities the covariance of any two distinct
+free inward bits is nonpositive. If $r$ joins are required, write $Z_0$
+for the joined sum and $D_e$ for the sum of the two inward bits minus
+one on pair $e$. Then
+\begin{equation}\label{eq:dual}
+ 2^{-r}\inf_\lambda Z(\lambda)\le Z_0\le\inf_\lambda Z(\lambda),
+ \qquad Z(\lambda)=\sum_\omega w(\omega)
+                   e^{\sum_e\lambda_eD_e(\omega)} .
+\end{equation}
+The log partition function in free-end fields is submodular.
+\end{lemma}
+\begin{proof}
+Take two independent replicas and condition on the sum of their
+bits at every port. The activities now cancel from the conditional
+law. On ports that differ, the first replica has equally many inward
+and outward bits at every vertex. Pair these as above. A vertex of
+disagreement degree $2d$ contributes exactly $d!$ choices regardless
+of orientation. The differences at two ends thus have nonpositive
+expected product, equal after averaging to twice the covariance.
+Integrating this mixed second derivative over two positive increments
+and then summing over disjoint sets gives submodularity.
+
+For one join let $A,B,C,D$ be the open weights in states
+$00,01,10,11$. Then $AD\le BC$, so the minimum in the sense of
+infimum is $B+C+2\sqrt{AD}\le2(B+C)$. This includes zero weights.
+Apply this successively, keeping all remaining prices arbitrary.
+The upper bound follows by retaining only matched terms.
+\end{proof}
+
+\subsection{Words and the two faces}
+Let $K$ be the transfer matrix of a positive layer, with vertical
+marks below and above as its row and column. Exchanging the two
+sublattices while reading backwards gives $K^{\mathsf T}$ for a
+negative layer. Put $n=|Q|$, $d=2^n$. If a word of length $\ell$
+has matrix $W$, put $Y=W^r$. Then
+\begin{equation}\label{eq:squeeze}
+ d^{-2}\tr K^{\ell r}\le\tr Y\le d\norm K_2^{\ell r}
+ \le d\big[\tr (KK^{\mathsf T})^r\big]^{\ell/2}.
+\end{equation}
+Here $\norm{\cdot}_2$ is the Euclidean operator norm. For the lower
+bound first add a positive constant to every entry of $K$, obtaining
+$A$. Take positive left and right Perron vectors $l,u$ with
+$l^{\mathsf T}u=1$ and root $\rho$. The transition probabilities
+$A_{ij}u_j/(\rho u_i)$ preserve $\pi_i=l_i u_i$. Jensen's inequality
+applied to $x_j/u_j$ gives
+\[
+ \sum_i\pi_i\log(Ax)_i\ge\log\rho+\sum_i\pi_i\log x_i,\qquad x>0 .
+\]
+The same $\pi$ works for $A^{\mathsf T}$. Iterate starting with
+$\ind$. The sum of entries of the perturbed product is at least
+$\rho^{\ell r}$, whereas $\tr A^{\ell r}\le d\rho^{\ell r}$.
+Let the perturbation vanish. The sum of entries of $Y$ is at most
+$d\tr Y$ by joining the ends. This proves the lower bound. The other
+two follow by submultiplicativity and the singular value formula.
+Consequently $s_{\Ic}\le s_v\le s_{\Ih}$.
+
+\begin{lemma}[Window]\label{lem:window}
+Suppose $s_{\Ih}\le s_{\Ic}$. Open a fixed nonempty rectangular
+set $T$ at a seam of a fixed periodic word, leaving all other bonds
+closed. As both transverse lengths and the number of repetitions of
+the word tend to infinity, the total variation distance between the
+two marginals on $T$ tends to zero.
+\end{lemma}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/window.pdf}
+\caption{Opening a $4$ by $3$ window $T$ in a seam.
+In (a) only the bonds in $T$ split into free ends. The exterior
+still couples the two faces. In (b) disjoint translates of the
+same rectangle support simultaneous insertions. The bound on $m$
+is a guarantee for the greedy packing.}
+\label{fig:window}
+\end{figure}
+\begin{proof}
+Rotate the word to begin at the seam in Figure~\ref{fig:window}(a).
+The weights are
+$Y_{xy}\ind_{\{x=y\ {\rm off}\ T\}}$. If the assertion fails, Walsh
+inversion on the fixed $k=|T|$ bits gives a monomial
+$g(x)=(-1)^{\sum_{i\in S}x_i}$ with a discrepancy at least
+$\epsilon>0$ along a subsequence. The set $S\subset T$ is nonempty
+and even by global reversal. On $T$ insert $D_gJ-JD_g$ at the seam,
+where $D_g$ is diagonal and $J$ is all ones. Use the identity off
+$T$. The absolute trace divided by $\tr Y$ is at least $\epsilon$,
+since the open count dominates the closed count.
+
+Conjugate by $(\operatorname{diag}(1,i)H_2)^{\otimes n}$ with $H_2$
+the normalized two by two Hadamard matrix. In the new basis multiply
+each layer by $2^{2n}$. Its vertex weights in order of Hamming
+weight are $(3,0,1,0,3)$. Indeed four Hadamards give
+$(3/2,0,-1/2,0,3/2)$, and opposite phases on the two sublattices
+cancel on internal edges. Up to sign the insertion becomes $2^k C$
+where
+\[
+ C=|0\rangle\langle S|-|S\rangle\langle0|.
+\]
+This follows because $J$ becomes $2^k$ times the zero-mask projection
+and the monomial toggles $S$ before the phase change. Choose the
+sign so the normalized insertion has mean at least
+$\gamma=\epsilon/2^k$.
+
+Pair the sites of $S$ by paths modulo two in the following sheet.
+Adjacent lower sites of the rectangle in either coordinate have a
+common upper neighbour in the rectangle, for either sign. Toggle the
+path edges and the incident $S$ bits on that sheet. This involution
+preserves vertex parities and fixes the far face. Hence the insertion
+is represented in the unmodified positive measure by
+\[
+ f=\pm(\ind_{\{\text{mask}=0\}}-\ind_{\{\text{mask}=S\}})
+                \frac{\text{modified sheet weight}}{\text{sheet weight}},
+ \qquad |f|\le D=3^{2k}
+\]
+on its support. Greedily pack $m\ge n/k^2$ disjoint translates of
+$T$ as in Figure~\ref{fig:window}(b), since each chosen anchor
+excludes at most $k^2$ anchors.
+Insert $I+tC$ at these places once per word. Expanding by subsets
+and toggling at the selected places gives the exact trace ratio
+$\EE\prod(1+tf)$ over $mr$ occurrences. All expectations agree by
+translation and cyclicity. No independence is required.
+
+For $0<tD\le1/2$, Jensen and $\log(1+x)\ge x-x^2$ for $|x|\le1/2$
+give a log gain at least $mr(t\gamma-t^2D^2)$. Skew symmetry gives
+$\norm{I+tC}_2\le e^{t^2/2}$. Cancelling the change of normalization
+and using the upper bound of \eqref{eq:squeeze} gives
+\[
+ \log\tr Y+mr\{t\gamma-(D^2+1/2)t^2\}
+ \le\log d+\tfrac{\ell}{2}\log\tr (KK^{\mathsf T})^r .
+\]
+Fix $t$ so the braces are positive and divide by $2n\ell r$.
+The two unperturbed rates have the same limit by
+\eqref{eq:squeeze}, a contradiction.
+\end{proof}
+
+In particular one can compare two prescribed finite stacks facing
+into the two sides of the cut. Concatenate the first with the
+reversed, sign-changed second and repeat the word. Reading from the
+second side exchanges $U,V$ and preserves the labels of the exposed
+marks. Let $b_p$ be the mark at $p$ minus $1/2$ and write
+$\mu_1,\mu_2$ for the two marginal laws. For a field $g$ on
+$T$ put $B=\tfrac12\sum_{p\in T}|g_p|$. Since the exponential takes
+values in $[e^{-B},e^B]$, its oscillation and the Lipschitz bound
+for the logarithm on this interval give
+\[
+ \left|\log\EE_{\mu_1} e^{\sum_p g_p b_p}
+       -\log\EE_{\mu_2} e^{\sum_p g_p b_p}\right|
+ \le (e^{2B}-1)\|\mu_1-\mu_2\|_{\rm TV}.
+\]
+This tends to zero for each fixed patch and field. We require neither
+convergence of a single marginal nor uniformity in the patch size.

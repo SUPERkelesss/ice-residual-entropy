@@ -1,0 +1,312 @@
+\section{Localizing the comparison}\label{sec:local}
+
+\subsection{Two consequences for the bottom trace}
+We use $b^U_k,j^U_k,q^U_k$ for the entries of a flow $U$ when the
+choice of flow needs emphasis. Use the pairing $\langle u,v\rangle=\EE uv$.
+For a convex quadratic $Q$ and $X\in\{\sigma,\tau\}$ put
+\[
+ M_X=\max_{U\ {\rm sealed}}\{S_X(U;f)-Q(b^U_0)\}.
+\]
+Let $u_X$ be the trace of a maximizer. The same flow attains
+$\cP_X(p_X)$ at $p_X=f-\nabla Q(u_X)$. Indeed mix towards any rival
+with weight $t$, use convexity of the row costs and divide the
+optimality inequality by $t$ before sending $t$ to zero.
+Write $D_Q(u,v)=Q(u)-Q(v)-\langle\nabla Q(v),u-v\rangle\ge0$.
+At $p_\tau$ use the $\sigma$ maximizer as a trial and the $\tau$
+maximizer as an optimizer. Subtraction gives
+\begin{equation}\label{eq:tangent}
+ M_\sigma-M_\tau+D_Q(u_\sigma,u_\tau)
+ \le \cP_\sigma(p_\tau)-\cP_\tau(p_\tau).
+\end{equation}
+Thus to bound $M_\sigma-M_\tau$ from above by $\eta$ using
+\eqref{eq:tie}, only $p_\tau$ needs to be in budget.
+
+Partition $G$ into the $L$ strips of $N$ consecutive $y$ sites
+and all $x$. Let $\Pi$ denote conditional averaging on the strips.
+For $Q(u)=\zeta\EE(\Pi u)^2$, $\zeta>0$, we have
+$D_Q(u,v)=\zeta\EE|\Pi u-\Pi v|^2$. Put $u=u_\sigma,v=u_\tau$.
+If both adjusted fields are in budget, add \eqref{eq:tangent} to
+the same inequality with $\sigma,\tau$ exchanged and divide by two to obtain
+\begin{equation}\label{eq:tracetie}
+ \zeta\EE|\Pi u-\Pi v|^2\le\eta .
+\end{equation}
+On a single stack with fields $f,f'$ let $p=f-2\zeta\Pi u$,
+$p'=f'-2\zeta\Pi v$. Use $u,v$ as trials at $p\vee p',p\wedge p'$
+respectively in \eqref{eq:sub}. It follows that
+\[
+ \EE(p'-p)_+(u-v)\le\eta .
+\]
+If $f\ge f'$, the first factor is bounded by
+$2\zeta(\Pi u-\Pi v)_+$, with equality wherever $f=f'$.
+Self-adjointness of $\Pi$ therefore gives
+$2\zeta\EE(\Pi u-\Pi v)_+^2\le\eta+2\zeta\PP(f\ne f')$.
+Both traces have mean zero. Use $2dt\le d^2+t^2$ and compare two
+unordered fields through $f\vee f'$ to get, for $d_0>0$,
+\begin{equation}\label{eq:stability}
+ \zeta d_0\EE|\Pi u-\Pi v|
+ \le 2\{\zeta d_0^2+\eta+2\zeta\PP(f\ne f')\}.
+\end{equation}
+Here the surface budget is enlarged in advance to cover maxima and
+the stripwise gradients. A translate by whole strips and an additive
+constant give a translated maximizer, irrespective of uniqueness.
+
+\subsection{The short cylinder and its background}
+Fix $H$ and put $t=HN\le T$. A scalar flow depends only on $x,k$,
+satisfies \eqref{eq:balance}--\eqref{eq:row} with $\Delta_y q=0$,
+and has $\EE_x b_k=B$. The variable $q$ is still available in the
+cost. For an interior mean $B$ and a force $g$ define
+\begin{align}
+ m(B,g)&=\min_w\{D(B,w)-g(w-B/3)\},&
+ \rho(B,g)&=w_{\min}-B/3,\nonumber\\
+ l_\sigma(B,g)&=m(B,\sigma g)-\sigma g B/3.
+ \label{eq:floor}
+\end{align}
+Strict convexity of $D$ gives a continuous minimizing $w$, with
+$\rho(B,0)=0$ by symmetry. Thus $\rho(B,\pm g)\to0$ uniformly even
+for $|B|\le1/2$. A constant normal flow with $j=0$ and
+$q_k=\sigma_k(B/3+\rho(B,\sigma_k g))$ attains the layer floor
+$l_{\sigma_k}$. For a bottom penalty $Q$ write
+\begin{equation}\label{eq:excess}
+ E_\sigma(V)=Q(b_0)+\frac1N\sum_{k<t}
+ \left[\EE_x\{c_{\sigma_k}(b_{k+1},j_k,q_k)-gq_k\}
+                  -l_{\sigma_k}(B,g)\right].
+\end{equation}
+Each bracket is nonnegative by Jensen and symmetry in $j$. The
+term $-\sigma g B/3$ in \eqref{eq:floor} is necessary because the
+physical coordinate in \eqref{eq:chart} is $q$, whereas the discarded
+coordinate in \eqref{eq:coords} is $\sigma q-b/3$.
+
+Call a quadratic penalty admissible with bound $D_0$ if, on
+$|u|\le1/2$, it is convex, $0\le Q\le D_0$, and
+$\|\nabla Q(u)\|_\infty,N\EE_x|\Delta_x\nabla Q(u)|\le D_0$.
+It is then $D_0$-Lipschitz in averaged $L^1$. A strict trial of
+margin $r$ has $b_t=B$, all row marks between $r$ and $1-r$,
+and $|b_0|\le1/2-r$.
+
+\subsection{The region and the order of choices}
+Use a large integer $A$, $L=A^{11}$ even, and let $f(y)$ be the
+forward average over $A^9N$ sites of the periodic function
+\begin{equation}\label{eq:field}
+ Lc_*\ind_{\{0\le y<LN/2\}}-gy/N,\qquad 0\le y<LN.
+\end{equation}
+Here $c_*>0$ is a step strength as in Proposition~\ref{prop:step}.
+On stack $\sigma$ take a reference maximizer $U$ with strip penalty
+$\zeta\EE(\Pi b_0)^2$, and write $b_i^*$ for its strip averages.
+Let $I$ be a consecutive interval of whole strips of relative length
+$a>0$, with indicator $w$. Require the forward step of $f$ to be
+$-g/N$ throughout $I$ and its cutoff collar of $A^4N$ sites on
+the side from which a forward average meets $I$. The location of
+$I$ is allowed to depend on the maximizing flow.
+Figure~\ref{fig:scales} relates this region to the short cylinder
+used in Section~\ref{sec:slow}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/scales.pdf}
+\caption{Schematic separation of the horizontal scales.
+In (a) the bottom has $L$ strips of width $N$. The selected interval
+$I$ and its collar avoid the two smoothed jumps, so the forward
+difference there is $-g/N$. In (b) the short problem retains the
+period $N$ in $x$. Reversing $q$ in the first $m$ layers takes
+a flow on $\tau$ to one on the positive stack $\sigma$.
+The final test uses $m=N/i$ for fixed odd $i$.}
+\label{fig:scales}
+\end{figure}
+
+\begin{samepage}
+\begin{lemma}[Local comparison]\label{lem:local}
+Fix $H,g,D_0$ and accuracy $\epsilon>0$. Suppose
+$|\rho(B,\pm g)|<1/20$. For all sufficiently small $r>0$ there
+are $\alpha>0$ and $\iota>0$, independent of $I,B,Q$, with the
+following property. Take $|B|\le1/2-r$ and
+\begin{equation}\label{eq:good}
+ \EE_i w_i|b_i^*-B|\le a\iota,\qquad
+ \zeta+2\eta\le a\epsilon/4 .
+\end{equation}
+For fixed $a$, take $A$ sufficiently large and assume the surface
+comparisons with the budgets specified below. For every admissible
+$Q$ and band stack $\tau$ there is a scalar flow $Z$ on $\tau$,
+free at the top, such that
+\begin{equation}\label{eq:local}
+ E_\tau(Z)\le E_\sigma(V)+\epsilon
+ \qquad\text{for every strict trial $V$ of margin $r$ on $\sigma$}.
+\end{equation}
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+We give the estimates since a boundary error independent of $a$
+would interfere with selecting the region. Write
+$[u](x)=\EE_y w(y)u(x,y)/a$. For any global sealed flow $U$ on
+one stack let $e=\EE_i w_i|(\Pi b_0)_i-B|/a$. We first prove a
+replacement estimate when $e\le\delta$ and $5\delta\le r^2$.
+In this proof constants in $O(\cdot)$ may depend on $H,g,c_*$ and
+the cost, independently of $a,A,N,B$. Fix $K\ge2$ with
+$Kr^2\ge16$. Take $A$ large in terms of the fixed parameters
+including $a,\delta,K$.
+
+\paragraph{Preparing the flow.}
+Average $U$ over shifts $\pm j$ in $y$ with weight $1/(2m_0)$
+each, $0\le j<m_0=A^4N$, and multiply by $1-2r/A^{12}$ to obtain
+$S$. Neither operation increases cost. Put $C_*=|c_*|+|g|$ and let $f_0$
+be the field in \eqref{eq:field} before the forward average.
+Counting the jump at the periodic seam gives
+$\EE|\Delta_y f_0|\le 2C_*/N$. Subtracting the endpoints of the
+forward average gives
+\[
+ \EE|\Delta_y^2 f|\le \frac{2\EE|\Delta_y f_0|}{A^9N}
+ \le \frac{4C_*}{A^9N^2}.
+\]
+Move the symmetric average to $f$. Each difference
+$f(y+j)+f(y-j)-2f(y)$ is a sum of $j^2$ translates of $\Delta_y^2 f$
+by telescoping twice. Since $|b_0|\le1/2$, the smoothing loss is at
+most $m_0^2\EE|\Delta_y^2 f|/4\le C_*/A$. Contraction costs at most
+$2rLC_*/A^{12}$. Thus the bound $(5+2r)C_*/A$ suffices and is at
+most $a\delta$ for large $A$.
+
+Write $U^s=\EE_x S$ for the one-dimensional slow flow.
+For every $k\le t$,
+\begin{equation}\label{eq:along}
+ \EE_y w|b^s_k-B|\le 5a\delta,\qquad
+ \|[b^S_0]-[b^U_0]\|_\infty\le2\delta .
+\end{equation}
+Superscripts identify the flow. To see the first estimate
+at zero, pair the absolute value with its sign times $w$ and
+move the average to this test. The part of $\EE_x b_0$ of mean
+zero on each strip pairs with its oscillation on that strip,
+$O(N/m_0)$. Moving $w$ across the average costs
+$O(m_0/(LN))$ since $I$ is an interval. The same boundary estimate
+divided by $a$ gives the second assertion, uniformly in $x$.
+The remaining change up to depth $t$ is bounded by $H/A^4$
+by \eqref{eq:balance} after averaging out $x$. These errors and
+the contraction can all be made smaller than $a\delta$ in the
+unnormalized estimates.
+
+\paragraph{Extracting a scalar flow.}
+Average the first $t$ layers of $S$ conditionally on $I$. In
+\eqref{eq:balance} the defect is $d_k=[\Delta_y q^S_k]$, with
+$\sum_{k<t}\|d_k\|_\infty\le 2t/(aLN)$ by telescoping.
+Let $e_k=B-\EE_x[b^S_0]+\sum_{j<k}d_j$. The initial estimate
+above, before the height error, and a sufficiently large $A$ give
+$|e_k|\le5\delta$. Mix the averaged entries with weight $r$ of
+the array having tangentials zero and normal values
+$B+(1-r)e_k/r$. These auxiliary entries are feasible row by row
+since $5\delta\le r^2$. The resulting flow $Z$ has exact balance
+and mean $B$ by subtraction at successive depths. Its bottom differs
+from $[b^U_0]$ by at most $r+2\delta$. By Jensen its unpenalized
+excess is at most the conditional excess of $S$ plus $O(r)$.
+The conditional excess uses the same layer floors throughout.
+
+\paragraph{Inserting a scalar trial.}
+Let $w_0$ be the forward average of $w$ over $m_0$ positions. Set
+\[
+ \chi(y)=\min\{w_0(y),(1-K|b^s_t(y)-B|)_+\}^{\,4}.
+\]
+Then $\EE_y|\chi-w|\le 4(1+5K)a\delta$ by
+\eqref{eq:along} and the boundary estimate. Below $t$ use the
+tangential mixture $(1-\chi)U^s+\chi V$ and put
+\begin{align}
+ b'_k(x,y)={}&(1-\chi)b^s_k(y)+\chi\{b^V_k(x)+b^s_t(y)-B\}
+ \nonumber\\
+ &+\Delta_y\chi(y)\sum_{i=k}^{t-1}
+                 \{q^V_i(x)-q^s_i(y-1)\}.
+ \label{eq:patch}
+\end{align}
+At and above $t$ keep $U^s$. The top agrees since $b^V_t=B$.
+Taking the difference of successive sums verifies
+\eqref{eq:balance}, including the transition at $t$.
+
+To check feasibility, let $z=\chi^{1/4}$. Its step is at most
+$2K/m_0$. Hence $|\Delta_y\chi|\le
+8K(z+2K/m_0)^3/m_0$. For $A$ sufficiently large,
+\begin{equation}\label{eq:slack}
+ 2\{\chi|b^s_t-B|+t|\Delta_y\chi|\}
+ \le r\{(1-\chi)r/A^{12}+\chi r\}.
+\end{equation}
+Indeed the first term uses $1/K\le r^2/16$. For the second use
+$z^3\le A^3(z^4+A^{-12})$ and
+$t/m_0=H/A^4$, taking $A$ large compared with $HK/r^2$.
+The braces on the right are available slack in the mixture.
+The fourth power allows the estimate even at $z=0$. A perturbation
+of at most an $r$ fraction of the slack is a mixture of weight $r$
+with a feasible row, so its cost increment is at most $rP(0)$.
+Only sites with $\chi(y)$ or $\chi(y-1)$ nonzero pay this increment.
+Their fraction is at most $2a$ for large $A$. The bottom satisfies
+the same capacity bound. By \eqref{eq:patch} and \eqref{eq:along},
+\[
+ \sup_x\frac{\EE_y w|b'_0(x,y)-b^V_0(x)|}{a}
+ \le \frac{\EE_y|\chi-w|+\EE_y w|b^s_t-B|}{a}
+       +t\|\Delta_y\chi\|_\infty
+ =O((1+K)\delta).
+\]
+Here $t\|\Delta_y\chi\|_\infty\le 8KH/A^4\le\delta$ for large $A$.
+Thus $\|[b'_0]-b^V_0\|_\infty=O((1+K)\delta)$. Since $I$ consists of whole
+strips and $\Pi b^V_0=B$, averaging the difference on each strip
+before taking absolute values also gives
+$a^{-1}\EE_i w_i|(\Pi b'_0)_i-B|=O((1+K)\delta)$.
+
+\paragraph{Accounting for the reward.}
+With the top fixed, the change in bottom reward is
+$N^{-1}\sum_{k<t}\EE g(q'_k-q^s_k)$ by summation by parts,
+because the forward step of $f$ on the support is $-g/N$.
+Thus the exchanged density is exactly $c_\sigma-gq$.
+Collapsing $x$ does not lose the conditional energy needed for the
+extraction. In the expression
+\[
+ S_\sigma(S;f)+N^{-1}\sum_{k<t}\EE\chi(c_{\sigma_k}-gq_k)
+\]
+the remaining cost has coefficient $-(1-\chi)$, so Jensen only
+increases this expression on collapse. Replace $\chi$ by $w$
+at error $O(a(1+K)\delta)$ using bounded row costs. Combining
+the extraction and insertion and cancelling the identical floors
+gives a sealed global flow $U'$ with
+\begin{equation}\label{eq:relative}
+ S_\sigma(U;f)+a E_\sigma^0(Z)
+ \le S_\sigma(U';f)+a E_\sigma^0(V)+a\,O(r+(1+K)\delta),
+\end{equation}
+where $E^0$ omits $Q$. The extracted $Z$ depends only on $U$,
+the region and the fixed parameters.
+
+\paragraph{Comparing different stacks.}
+Use the joint penalty
+\[
+ J(u)=\alpha\EE w|\Pi u-B|^2+aQ([u]).
+\]
+Its gradient is $2\alpha w(\Pi u-B)+w\nabla Q([u])$.
+The conditional normalization cancels. Because $w$ is constant
+on whole strips, the budget for the adjusted field is bounded by
+$2L(|c_*|+|g|)+O(\alpha+D_0)$, independently of $a$.
+Take a maximizer $W$ on $\tau$ for $S_\tau-J$. Apply
+\eqref{eq:relative} on $\sigma$ to the reference with
+$\delta=\iota$. Drop the nonnegative extracted excess and use the
+bottom estimates to bound $J(b^{U'}_0)$ by
+$aQ(b^V_0)+a\,O((\alpha+D_0)(1+K)\iota)$.
+The reference loses at most $\zeta$ from the unpenalized maximum.
+Use \eqref{eq:tie} at $f$ to bound $\cP_\tau(f)-\cP_\sigma(f)\le\eta$.
+For the maxima with penalty $J$, apply \eqref{eq:tangent} and
+\eqref{eq:tie} at $p_\tau=f-\nabla J(b^W_0)$ to get
+$M_\sigma-M_\tau\le\eta$. Using $U'$ as a trial for $M_\sigma$
+therefore gives, for every $V$,
+\begin{equation}\label{eq:controls}
+ \cP_\tau(f)\le S_\tau(W;f)-J(b^W_0)+a(E_\sigma(V)+\epsilon/2)
+\end{equation}
+provided the errors just listed are small enough.
+
+Use the constant background as $V$. It is a strict trial for
+$r\le1/4$ by the bound on $\rho$ and $|B|\le1/2-r$. Thus
+$\alpha\EE w|\Pi b^W_0-B|^2\le a(D_0+\epsilon/2)$.
+Choose $\alpha\delta^2\ge D_0+\epsilon/2$. The flow $W$ now
+satisfies the deviation condition at tolerance $\delta$. Apply
+\eqref{eq:relative} to $W$ on $\tau$ with its own constant
+background as trial. Its excess is zero. Use the bound on the
+extracted bottom and the Lipschitz estimate for $Q$. The result is
+\[
+ S_\tau(W;f)-J(b^W_0)+a E_\tau(Z)
+ \le\cP_\tau(f)+a\,O\big(r+(1+K)\delta+D_0(r+2\delta)\big).
+\]
+Choose first $r$ small, then $K$, then $\delta$ small, then $\alpha$
+large and finally $\iota\le\delta$ small. The last error can be
+made at most $a\epsilon/2$ and the incoming errors at most
+$a\epsilon/4$ in addition to $\zeta+2\eta$. This proves
+\eqref{eq:local} by \eqref{eq:good} and \eqref{eq:controls}.
+\end{proof}

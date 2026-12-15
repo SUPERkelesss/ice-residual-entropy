@@ -1,0 +1,297 @@
+\section{From an open graph to a common mesh}\label{sec:mesh}
+
+The comparison needed below is uniform over a class of boundary
+fields. We establish it on finite meshes. The height will be chosen
+before the mesh is refined.
+
+\subsection{The finite optimization problem}
+Let $G=(\ZZ/N\ZZ)\times(\ZZ/LN\ZZ)$, with normalized counting
+average $\EE$. Write $\Delta_x u(p)=u(p)-u(p-e_x)$ and similarly
+for $y$. There are $T$ layers, beginning at $k=0$. A flow consists
+of vertical marks centered at $1/2$, denoted $b_k$ for $0\le k\le T$,
+and two real tangential components $j_k,q_k$ for $k<T$. Require
+\begin{align}
+ b_k&=b_{k+1}+\Delta_x j_k+\Delta_y q_k,\qquad |b_0|\le1/2,
+ \label{eq:balance}\\
+ c_{\sigma_k}(b_{k+1},j_k,q_k)
+ &:=c(b_{k+1},\sigma_k j_k,\sigma_k q_k)<\infty .
+ \label{eq:row}
+\end{align}
+Interchanging the middle two marks removes the sign on $j_k$ in
+the cost. The top is either free or \emph{sealed}, meaning $b_T=0$.
+A sealed flow has $\EE b_k=0$ on every slice. Put
+\begin{equation}\label{eq:score}
+ S_\sigma(U;f)=\EE f b_0-\frac1N\sum_{k<T}\EE c_{\sigma_k}(b_{k+1},j_k,q_k),
+ \qquad \cP_\sigma(f)=\max_{U\ {\rm sealed}} S_\sigma(U;f).
+\end{equation}
+Write $\cP^{\rm free}_\sigma(f)$ for the same maximum with a free top.
+These are compact convex optimization problems. We will also subtract
+continuous convex penalties on $b_0$. The value in \eqref{eq:score}
+is $1/2$-Lipschitz in averaged $L^1$ of $f$. Define the field budget
+\[
+ \|f\|_{\rm bd}=\max\{\|f\|_\infty,N\EE|\Delta_x f|,N\EE|\Delta_y f|\}.
+\]
+
+\begin{proposition}[Surface comparison]\label{prop:rules}
+Assume $s_{\Ih}\le s_{\Ic}$. Fix a positive integer $L$, a bound
+$C_0$ and $\eta>0$. For all sufficiently large integers $H_0$, then
+all sufficiently large $d$, then all sufficiently large odd multiples
+$N$ of $s=2d+1$, put $T=H_0N$. For any signs constant on each band of
+$s$ layers and all $f,g$ of budget at most $C_0$,
+\begin{align}
+ |\cP_\sigma(f)-\cP_\tau(f)|&\le\eta,\label{eq:tie}\\
+ \cP_\sigma(f\wedge g)+\cP_\sigma(f\vee g)
+ &\le\cP_\sigma(f)+\cP_\sigma(g)+\eta.\label{eq:sub}
+\end{align}
+The second inequality holds independently of the entropy hypothesis.
+\end{proposition}
+
+\subsection{The block bounds}
+For a free diamond cube of side $s$ and any real linear price
+$\ell$ on its edge and stub marks, the flat vector of means $a$
+satisfies
+\begin{equation}\label{eq:flat}
+ \log Z_s(\ell)\ge s^3s(a)+\ell(\operatorname{flat}a).
+\end{equation}
+Here and below $s(a)$ denotes the entropy function, whereas $s$
+alone denotes side length. This follows by restricting a law in
+\eqref{eq:var}. Its outgoing entropy on the cube is at least
+$s^3s(a)$ by subadditivity. Equivalently, one can average translated
+prices in a larger cube and take the pressure limit.
+
+A feasible fractional marking is a convex combination of integral
+ones, by integrality of the bipartite incidence constraints with
+free ends. For example, orient edges by the bipartition and attach
+all stubs to an additional vertex with the balancing demand. The
+ordinary integral flow theorem then applies, also after fixing any
+subset of integral entries. If $0<t\le1$, $\delta\le a_i\le1-\delta$
+and the fractional values differ everywhere from the corresponding
+$a_i$ by at most $t\delta$, subtract $(1-t)\operatorname{flat}a$ and
+divide by $t$. The remainder is feasible. Mix its integral
+representation with the law above. This realizes the prescribed
+individual means with entropy at least $(1-t)s^3s(a)$.
+Without slack we always have the lower bound zero.
+
+Conversely, if the average outgoing means on the cube are $a$, the
+entropy of \emph{any} law there is at most
+$s^3(P_s(h)-h\cdot a)$. For a given $\xi>0$, finitely many $h$ suffice
+to approximate the infimum in \eqref{eq:entropy} from above to
+$\xi$ uniformly in $a$. Use continuity and a finite subcover of
+$\cD$. Passing to large $s$ gives the uniform upper bound
+$s^3(s(a)+2\xi)$. Negative bands use the same bounds by reflecting
+both planar coordinates.
+
+\subsection{The prism cut and its exterior}
+Fix $L,H_0,d,N$, a stack $\sigma$ of height $T=H_0N$ and a field
+$f$ on $G$. In the original slot coordinates open a square window
+$\Omega_R$ of side $RP$, with $P=LN$. For each fixed $R$, let $n$
+index any sequence along which both transverse lengths and the number
+of repetitions of the word tend to infinity. On the face leading
+into $\sigma$ write $b^\sigma_{0,p}$ for the centered vertical mark.
+The normalized log moment under the uniform law on the open graph is
+\[
+ W^\sigma_{R,n}(f)=\frac{1}{N|\Omega_R|}
+ \log\EE\exp\!\left(N\sum_{p\in\Omega_R}\widetilde f(p)b^\sigma_{0,p}\right),
+ \qquad \widetilde f(p)=f(p_1-p_2,p_1+p_2).
+\]
+Both faces use this same periodic pullback since $S_0=0$ in
+\eqref{eq:chart}. To estimate the moment, isolate the cubes of side
+$s$ above the window by cutting their interfaces and outer boundary.
+Keep the rest of the graph as one exterior.
+
+For the upper bound on the weighted log count, take the actual
+weighted law. Subadditivity permits the exterior log count and the
+sum of the block entropy bounds, plus the actual mean reward.
+Matching holds for its expected marks. For the lower bound assign
+compatible fractional marks in the blocks and the central value
+$1/2$ at the interfaces with the exterior. Use the unweighted exterior
+law, which has precisely these means by reversal. For arbitrary
+matching prices in \eqref{eq:dual}, the sum of the expected price
+terms is zero. The block lower bounds and the exterior log count
+therefore survive the infimum, at a loss of at most $\log2$ per
+cut pair. Apply the same bounds to the unweighted count using the
+central flow. In the difference the exterior cancels exactly.
+In particular no assertion about typical exterior configurations
+is required.
+
+In units of \eqref{eq:score}, this sandwiches the moment between
+the following two optimizations, with error
+$O(H_0(\xi+1/s))$ and a vanishing side-boundary term. The upper
+one charges $C$ at the outgoing average of each cube and allows
+a free top. The lower one permits a strict trial with sealed top,
+charging $P(0)-(1-t)s(a)$ per cell under the preceding oscillation
+condition. A different reference $a$ is allowed for each cell if
+it controls the same whole cube, since one can average the valid
+lower bounds. Arbitrary feasible cubes can be charged $P(0)$.
+The cut count bound follows by counting $O(s^2)$ cut pairs per cube.
+
+For the comparison with $\tau$ use the concatenated word of
+Section~\ref{sec:window}. Under $s_{\Ih}\le s_{\Ic}$,
+Lemma~\ref{lem:window} gives, on this one open graph,
+\[
+ W^\sigma_{R,n}(f)-W^\tau_{R,n}(f)\longrightarrow0
+ \qquad(n\to\infty,\ R\ \text{fixed}).
+\]
+Only this difference needs to converge. For a single face we bound
+the inner upper and lower limits as $R\to\infty$, independently of
+the entropy hypothesis. For the upper bound take a subsequence of
+$R$ approaching the outer upper limit and choose $n$ arbitrarily
+large at each $R$ to approximate the inner upper limit within $1/R$.
+Average the upper flow over complete period translates. The unmatched boundary
+fraction tends to zero, the aligned block averages commute with
+translation, and convexity lowers cost. Compactness in one period
+gives a periodic feasible limit. For the lower bound repeat a
+strict periodic trial and cut off centered marks near the sides.
+If the multiplier has nearest-neighbour difference $u$, the
+divergence error on a slice is $O(u)$. Starting from the sealed
+top, sum these errors downwards into the vertical marks and compensate
+at the zero-offset mark so the outgoing sum remains fixed. The
+correction is $O(Tu)$, which fits in the slack by choosing a wide
+fixed collar. Leave a further zero collar at the edge. The affected
+fraction tends to zero at fixed $P,T,s$, uniformly for all sufficiently
+large exteriors at each $R$.
+
+\subsection{Integer coordinates}
+Let $S_0=0$, $S_{k+1}=S_k+\sigma_k$. Use the projections to $G$
+\begin{equation}\label{eq:chart}
+ U_k(m,n)\mapsto(m-n,m+n+S_k),\qquad
+ V_k(m,n)\mapsto(m-n,m+n+S_{k+1}).
+\end{equation}
+The map from the $P$ by $P$ torus is onto, since $N\mid P$ and
+$2$ is invertible modulo $N$. Averaging over its fibers preserves
+uniform averages. The horizontal offsets from $V$ become
+$(0,-\sigma_k),(\sigma_k,0),(-\sigma_k,0)$, and the vertical one
+has no horizontal shift. This unit shear fixes the coefficient in
+the transverse observation below.
+
+Write $p_+,p_-$ for the centered horizontal marks sorted by their
+actual $x$ direction. The zero-offset centered mark in the old
+coordinates is $-w$. With $b=b_{k+1}$ one has $p_++p_-=w-b$. Put
+\[
+ j(x,y)=p_+(x,y)-p_-(x+1,y),\qquad
+ q(x,y)=
+ \begin{cases} w(x,y+1)&\sigma_k=+1,\\-w(x,y)&\sigma_k=-1.\end{cases}
+\]
+Subtracting the vertex equations gives \eqref{eq:balance} exactly.
+Conversely undo the indicated translation of $q$ to obtain $w$.
+If $A_x$ averages a point and its right neighbour, use centered
+marks
+\begin{equation}\label{eq:inverse}
+ -A_xw,\quad p_-= (w-b-j)/2,\quad
+ p_+=A_x(w-b)-p_-,\quad A_x b .
+\end{equation}
+Then $p_+(x,y)-p_-(x+1,y)=A_xj(x,y)$. The two vertex sums
+are exact by \eqref{eq:balance}. Smoothness and a small interior
+margin ensure the resulting marks stay in range.
+
+\subsection{Removing the block scale}
+First assume $|f|\le C_0$, $|\Delta_x f|,|\Delta_y f|\le C_0/N$.
+Convolve all entries horizontally with the same probability kernel,
+the convolution of two square averages of width $\lfloor N/k_{\rm blk}\rfloor$.
+This preserves balance and reduces convex costs. The bottom loss is
+$O(C_0/k_{\rm blk})$. For fixed $L,k_{\rm blk}$ the kernel density relative to
+uniform measure is bounded, and its translate by a unit step differs
+in $L^1$ by $O(k_{\rm blk}/N)$. Write $\beta$ for this last bound.
+
+For the upper bound convolve the outgoing marks and their charged
+block averages after projection. Average tangential entries over
+each vertical band, keeping the two end normal entries. The
+tangential divergence now has factor $s$ by telescoping. The band
+averages of the smoothed original and charged marks differ by
+$O(s\beta)$. Indeed each entry is redistributed within its cube,
+where the two coordinates in \eqref{eq:chart} change by at most
+$3s$ steps in total up to an absolute constant. Compare the two
+translated kernels before summing over the band. Equivalently use
+the sup difference of kernel densities for fixed $L,k_{\rm blk}$, which
+is also $O_{L,k_{\rm blk}}(1/N)$. Replacing a vertical average by an end
+value costs $O(s\beta)$ by \eqref{eq:balance}. The one-step
+translations in $j,q$ give another $O(\beta)$. Repeat the averaged
+tangentials and linearly interpolate the vertical values to restore
+unit steps. The row marks are uniformly close to feasible averaged
+marks. Contract towards the center by a vanishing amount to restore
+all inequalities. Jensen and uniform continuity on $\cD$ give the
+free-top upper bound in \eqref{eq:score}.
+
+For the lower bound first smooth a sealed mesh trial, then contract
+it slightly. Average tangentials and interpolate the normal values
+on the same bands. Convexity and the preceding estimate control the
+cost. Use \eqref{eq:inverse} and pull back along \eqref{eq:chart}.
+For clarity, if neighbouring horizontal values differ by at most
+$u$, \eqref{eq:balance} bounds a normal step by $2u$. On a band
+the interpolated tangentials are constant in depth. The chart
+shifts by at most $3s$ horizontal steps in each coordinate, and
+\eqref{eq:inverse} uses only neighbours. The error from the reference
+row throughout a cube is bounded by $32su$. At fixed positive
+contraction and $t$, choose $N$ large enough that this is below
+$t$ times the margin. Apply the block lower bound. The change to
+the reward from $A_x$ tends to zero as well.
+
+Thus for fixed $H_0$ and any $e>0$ we obtain
+\begin{equation}\label{eq:momentbounds}
+ \begin{aligned}
+ \cP_\sigma(f)-e
+ &\le \liminf_{R\to\infty}\liminf_{n\to\infty} W^\sigma_{R,n}(f)\\
+ &\le \limsup_{R\to\infty}\limsup_{n\to\infty} W^\sigma_{R,n}(f)
+ \le \cP^{\rm free}_\sigma(f)+e .
+ \end{aligned}
+\end{equation}
+Choose $k_{\rm blk}$ large, then the contraction and $t,\xi$ small,
+then $d$ large and finally $N$ large. These choices are uniform in
+the band signs and in fields satisfying the stated step bounds.
+
+\subsection{Sealing the top}
+We show $\cP^{\rm free}_\sigma(f)\le\cP_\sigma(f)+e$ for all large
+$H_0$ and then all large $N$. A free maximizer has nonnegative score,
+so its total normalized cost is at most $C_0$. Smooth as above with
+a separate parameter $k_{\rm seal}$ chosen from $L,C_0,e$ before
+choosing $H_0$, at loss at most $e/3$. For any $v>0$, compactness
+and the unique zero give $|b|\le v+D_v c_\sigma(b,j,q)$ on every row.
+Some slice among the first $KN$ has averaged absolute normal value
+at most $v+D_v C_0/K$ before smoothing. The kernel density is bounded
+in terms of $L,k_{\rm seal}$. Thus for any required smallness of the
+smoothed slice we can choose $v$ small and then $K$ large.
+
+Now choose $\lambda\in(0,1)$ with $\lambda(C_0+KP(0))\le e/3$.
+Conservation and the same row bound over the full height give
+$|\mu|\le v'+D_{v'}C_0/H_0$ for the common mean, for every $v'>0$.
+Choosing $v'$ small and then $H_0\ge K+L$ large makes $|\mu|$ at most
+$\lambda/4$ and as small as required for the slice.
+Keep the first part up to the chosen slice,
+multiplying by $1-\lambda$ and subtracting $(1-\lambda)\mu$ in
+the normal coordinate throughout. This is mixing with a feasible
+constant vertical flow, at loss at most
+$\lambda(C_0+KP(0))$. The resulting small slice $u$ has mean zero.
+Solve $\Delta_x j+\Delta_y q=u/(LN)$ by taking the $x$ primitive
+of $u-\EE_x u$ and the $y$ primitive of $\EE_x u$, divided by
+$LN$. Both are $O(\|u\|_\infty)$. Interpolate the slice to zero
+over $LN$ layers with these tangentials and fill the rest by zero.
+The extra normalized cost is at most $L$ times a modulus tending
+to zero with $\|u\|_\infty$, uniformly in the signs. This fixes the
+slice tolerance above to make the last cost at most $e/3$.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:rules}]
+For fields with the pointwise step bound, the two inner lower limits
+at each fixed $R$ agree under the entropy hypothesis. Hence
+\eqref{eq:momentbounds} and sealing give
+\[
+ \cP_\sigma(f)\le\cP^{\rm free}_\tau(f)+2e\le\cP_\tau(f)+3e .
+\]
+Exchanging the faces gives the reverse bound. Passing through the
+all-positive stack ensures a positive first sign on at least one
+face in each comparison, at total error $6e$.
+For \eqref{eq:sub} apply Lemma~\ref{lem:neg} to all four fields on
+one finite open graph. Bound the two terms on the left from below
+and the two on the right from above by \eqref{eq:momentbounds},
+taking $n$ first and $R$ second. Sealing on the right gives error
+$6e$ without the entropy hypothesis.
+
+For the stated budget, first average $f,g$ over squares of width
+$\lfloor\nu N\rfloor$. By telescoping each changes by at most
+$2\nu C_0$ in averaged $L^1$. The averaged fields and their maximum
+and minimum have pointwise steps $O(C_0/(\nu N))$. Choose $\nu>0$
+small enough that the Lipschitz estimate after \eqref{eq:score}
+costs at most $\eta/2$ in either comparison. With the resulting
+step bound and $e=\eta/12$, choose $k_{\rm seal},v,K,\lambda,H_0$
+as above. Only then choose $k_{\rm blk}$ and the remaining block
+parameters, ending with $d,N$ in that order.
+\end{proof}

@@ -1,0 +1,91 @@
+\newcommand{\DoNotLoadEpstopdf}{} % The figures are already PDF files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=29mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,58,92}
+\definecolor{sea}{RGB}{0,88,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Strict separation of proton configurational entropies in cubic and hexagonal ice},
+  pdfauthor={Hanshen Chen}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Ic}{\mathrm{Ic}}
+\newcommand{\Ih}{\mathrm{Ih}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\href{https://github.com/SUPERkelesss/ice-residual-entropy/blob/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean/IceEntropy/#1.lean}{\texttt{#1}}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\bfseries\LARGE Strict separation of proton configurational\\[3pt]
+entropies in cubic and hexagonal ice}
+\author{Hanshen Chen\\[3pt]\normalsize Peking University\\
+\small\href{mailto:kelesss@stu.pku.edu.cn}{\texttt{kelesss@stu.pku.edu.cn}}}
+\date{\normalsize 15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that hexagonal ice has strictly greater proton configurational
+entropy per molecule than cubic ice in the equal-weight ice-rule model.
+For periodic boxes with equally many molecules, the log ratio of
+the two orientation counts, divided by the number of molecules,
+has a positive limit as the three dimensions grow independently.
+The key implication of equality is local. Opening any fixed rectangle of
+bonds would give asymptotically identical statistics on its two faces.
+We turn this identity into a comparison of discrete variational problems.
+A step in a boundary potential selects a region with an intermediate mean
+flux. Reversing a thin stack there forces a nonpositive transverse response,
+whereas a corner in prescribed boundary data gives a strictly positive
+response. The proof from the finite graph definitions through the
+thermodynamic comparison is formalized in Lean~4. The argument gives
+no numerical estimate of the entropy difference.
+\end{abstract}
+
+{\small\tableofcontents\par}
+\input{model}
+\input{window}
+\input{diamond}
+\input{tests}
+\input{mesh}
+\input{local}
+\input{slow}
+\input{fast}
+\appendix
+\input{rigidity}
+\input{angles}
+\input{verification}
+
+\section*{Use of generative AI}
+\addcontentsline{toc}{section}{Use of generative AI}
+The central mathematical arguments in this work were developed primarily
+by AI agents operating within OpenAI's Codex environment, through an
+iterative process of conjecture formation, proof exploration,
+formalization, and verification. The author initiated the project,
+specified the research objectives, and directed the overall
+investigation. AI agents also produced the Lean~4 formalization and
+assisted extensively in preparing this manuscript.
+
+The formal proof of the main theorem has been machine-checked in Lean~4.
+The complete formalization and instructions for independent verification
+are publicly available in the project repository~\cite{formal}.
+
+\input{references}
+\end{document}

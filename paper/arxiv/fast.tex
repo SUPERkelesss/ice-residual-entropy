@@ -1,0 +1,117 @@
+\section{A thin slab with incompatible signs}\label{sec:fast}
+
+Fix the limit $B$ just obtained. Let $W$ be the minimizing height
+of Proposition~\ref{prop:corner} and normalize $W(0,0)=0$. Write
+\[
+ \cE(U)=\int_0^\infty\left\{\int_0^1 F(U_x,-U_z)\dd x-F(B,0)\right\}\dd z
+\]
+for heights with increment $B$. The braces are nonnegative by
+Jensen after using evenness in the second variable. Fix an odd $i$
+for which $I_{1/i}(W)>0$. We will obtain the opposite bound from
+\eqref{eq:witness}. Subscripts $n$ on the selected mesh parameters
+are suppressed when unambiguous.
+
+\subsection{Forcing the bottom without prescribing a microscopic state}
+Adjust the increment to $B_n$ by taking
+\[
+ \lambda_n=\min\{1,|B_n-B|/(1/2-|B|)\},\qquad
+ W_n=(1-\lambda_n)W+(B_n-(1-\lambda_n)B)x .
+\]
+The linear correction has slope at most $\lambda_n/2$ in absolute
+value, so the slope bounds persist. Let $v_n$ be the bottom edge
+slopes of the sample of $W_n$. Define
+\begin{equation}\label{eq:penalty}
+ P_u(j)=\frac1N\sum_{x<j}u(x),\qquad
+ Q_n(u)=\frac n8\,\EE_{0\le j<N}(P_u(j)-P_{v_n}(j))^2 .
+\end{equation}
+Here representatives are $0,\ldots,N-1$. This penalty has bound
+$n$. Indeed each primitive difference has magnitude at most one.
+Its gradient in the averaged pairing is $n/4$ times the average
+of that difference multiplied by $\ind_{\{x<j\}}$. The indicator
+has total variation at most two including the wrap. This verifies
+both gradient bounds even at the seam.
+
+Choose $Z_n$ from \eqref{eq:witness} using this penalty and $m=N/i$.
+We claim
+\begin{equation}\label{eq:upper}
+ \limsup_n E_+(Z_n)\le\cE(W).
+\end{equation}
+For a fixed finite integer height $h_1$, sample $W_n$ by
+\eqref{eq:grid}. Choose the minimizing lift in \eqref{eq:fastcost}
+on each cell. This is allowed because the unused coordinate has
+no divergence in the scalar problem. The penalty is exactly zero.
+On this fixed cylinder the normalized excess tends to the truncated
+$\cE(W)$ by differentiability almost everywhere, bounded convergence,
+$g\to0$ and continuity of \eqref{eq:floor}. The small affine
+adjustment of $W$ changes its edge slopes uniformly by $o(1)$.
+Given a tolerance, choose $h_1$ sufficiently large to seal these
+samples to $B_n$ with that tolerance and unchanged bottom.
+Indeed the proof of Lemma~\ref{lem:cap} uses the uniform Jensen
+gap of $D$, unchanged by the linear term, and a uniform bound on
+the bridge cost for small $g$. The truncated excess is eventually
+bounded by $\cE(W)+1$. Extend by the exact background to height
+$H$. Use \eqref{eq:witness} and send the tolerance to zero. This
+proves \eqref{eq:upper} without requiring $Hg\to0$.
+
+Represent $Z_n$ by heights normalized at the bottom origin. By
+compactness a subsequence converges locally uniformly to $U$ of
+increment $B$. The penalty and the row excesses are nonnegative.
+The coefficient $n/8$ in \eqref{eq:penalty} tends to infinity,
+so the squared bottom primitive discrepancy tends to zero in mean.
+Uniform convergence of the heights and the sampled bottom then
+give $U(x,0)=W(x,0)$ everywhere.
+
+On any fixed integral height $h_1$, changing the normalization
+of the unpenalized excess to $C(a)-F(B,0)$ costs $o(1)$ in total,
+since $|q|\le1/2$, $g\to0$ and $B_n\to B$. A supporting term
+$\xi(b-B)$ at $(B,0)$ can also be subtracted at cost $o(1)$,
+as the mean of each row is $B_n$. Apply $C(a)\ge F(b,j)$ and
+Section~\ref{sec:grid} with odd coarse resolutions. The unused
+rows have nonnegative excess in the original normalization.
+Exhausting the cylinder gives $\cE(U)\le\cE(W)$. By uniqueness
+for the prescribed bottom, $U=W$.
+
+\subsection{Recovering the discarded coordinate}
+Weak convergence of gradients alone does not justify substitution
+into $R$. Put $\pi a=(b,j)$ and $d(a)=(a_1+a_2-2a_0)/3$. For
+each $\epsilon>0$ there is $\gamma>0$ such that on all of $\cD$
+\begin{equation}\label{eq:separate}
+ C(a)\ge F(\pi a)+\gamma\{R(\pi a)-d(a)-\epsilon\}.
+\end{equation}
+Indeed the gap $C-F$ is nonnegative and vanishes only where
+$d=R$ by uniqueness of the lift. On the compact set
+$R(\pi a)-d(a)\ge\epsilon$ the gap is bounded away from zero
+if that set is nonempty. Boundedness gives the claim.
+
+Fix $h_1\ge1$ and use coarse grids of resolution $K=i(2k+1)$,
+with $k$ growing slowly as in Section~\ref{sec:grid}. Each fixed
+$K$ eventually divides $N$, and the slab of depth $1/i$ comprises
+exactly $2k+1$ coarse rows. First apply Jensen to $C$ on the
+\emph{four averaged marks} of each square. Apply
+\eqref{eq:separate} to that average inside the slab, and $C\ge F$
+outside. The projected averages tend to the two slopes of $U$
+almost everywhere. The linear term $d$ is preserved exactly under
+averaging. Its normalized integral over the slab before averaging
+is precisely $J_m(Z_n)$ by the slice mean $B_n$ and
+\eqref{eq:coords}. Its upper limit is at most zero by
+\eqref{eq:witness}. Bounded convergence for $F,R$ on the coarse
+averages and \eqref{eq:upper} now give
+\[
+ \cE_{[0,h_1]}(U)+\gamma\big(I_{1/i}(U)-\epsilon/i\big)
+ \le\cE(W).
+\]
+Let $h_1\to\infty$ with $\epsilon$ fixed. Since $U=W$ and
+$\gamma>0$, we obtain $I_{1/i}(W)\le\epsilon/i$. Letting
+$\epsilon\downarrow0$ contradicts the choice of $i$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+The reverse inequality $s_{\Ih}\le s_{\Ic}$ supplied the window
+identity and hence all comparisons used to construct the sequence
+in Section~\ref{sec:slow}. The slab contradiction excludes it.
+Exponentiation preserves strict order. For the equal-size boxes,
+subtract the two normalized log counts and use joint convergence
+to obtain \eqref{eq:limit}. Choose
+$\epsilon=(s_{\Ih}-s_{\Ic})/2$. If no common threshold existed,
+a sequence with all three sides at least $n$ violating the claimed
+bound would contradict \eqref{eq:limit}.
+\end{proof}

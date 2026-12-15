@@ -1,0 +1,189 @@
+\section{Entropy at prescribed diamond flux}\label{sec:diamond}
+Use cells in $\ZZ^3$ with offsets $0,e_1,e_2,e_3$. A mark has
+reference direction $V\to U$. A free cube contains both vertices
+in each cell and the severed ends of all bonds that leave it. End
+marks are read in the reference direction also at $U$. Write $P_n(h)$
+for the log partition function per cell in a cube of side $n$,
+with field $h_i$ on marks of type $i$ at $V$. Define
+\begin{equation}\label{eq:entropy}
+ \begin{aligned}
+ \cD&=\{a\in[0,1]^4:\textstyle\sum a_i=2\},& P(h)&=\lim_n P_n(h),\\
+ s(a)&=\inf_h(P(h)-h\cdot a),& C(a)&=P(0)-s(a).
+ \end{aligned}
+\end{equation}
+This normalization is per \emph{two} molecules. In particular
+$P(0)=2s_{\Ic}$. We set the cost to infinity off $\cD$.
+
+\begin{proposition}\label{prop:bulk}
+The cost is convex, continuous on $\cD$, invariant under permutations
+and complementation, and has its only zero at
+$\bar a=(1/2,1/2,1/2,1/2)$. The entropy is zero on the edges of
+$\cD$. For distinct $a,a'$ which do not lie on a common edge,
+\[
+ C((a+a')/2)<\tfrac12(C(a)+C(a')) .
+\]
+\end{proposition}
+\begin{proof}
+Tiling a large cube by smaller ones and freeing their interfaces
+shows that the upper limit of $P_n$ is at most every $P_m$. The
+untiled fraction is negligible and each partial cell has bounded
+log weight. This proves existence. For clarity we describe a useful
+equivalent way to take these limits. If $\mu$ is stationary on
+infinite legal markings, let $\mathsf h(\mu)$ be the entropy rate
+of the four outgoing marks per cell and $a(\mu)$ their means. Then
+\begin{equation}\label{eq:var}
+ P(h)=\max_\mu\{\mathsf h(\mu)+h\cdot a(\mu)\},\qquad
+ s(a)=\max_{a(\mu)=a}\mathsf h(\mu).
+\end{equation}
+Indeed, restricting to free cubes gives one inequality by the finite
+log-sum inequality. Conversely take the maximizing finite laws, root
+uniformly in the cube and pass to a local limit. It is stationary and
+legal. For a fixed side $m$, partition into $m$-cubes and average over
+all $m^3$ offsets. Subadditivity and concavity of finite entropy
+bound the limiting rate from above by the entropy of the limiting
+$m$-cube divided by $m^3$. The boundary stubs cost $O(n^2)$ bits.
+Take the infimum over $m$. This also proves upper semicontinuity
+of the rate. Mixtures of constant markings realize every $a\in\cD$,
+since the vertices are the six two-element subsets. The constrained
+maximum is concave and upper semicontinuous, so separation gives the
+second equality. It is continuous even on the boundary. For $a'\to a$
+write $a'=(1-t)a+tu$ with $u\in\cD$ and $t\to0$ by extending the
+ray to the boundary of the polytope and use concavity and $s\ge0$.
+The four offsets form a unimodular simplex. Permuting them induces a
+unimodular change of coordinates and a translation of one sublattice,
+which preserve the rates in \eqref{eq:var} by tiling. Complementation
+is immediate.
+
+On $a_3=1$ each layer is a honeycomb perfect matching. Its entropy
+is the single-layer entropy, by subadditivity for the upper bound
+and independent layers for the lower bound. In this normalization
+the honeycomb formula \cite{Kenyon} reads
+\begin{equation}\label{eq:honey}
+ s(a)=\frac1\pi\sum_{i=0}^2\Lambda(\pi a_i),\qquad
+ \Lambda(t)=-\int_0^t\log(2\sin u)\dd u.
+\end{equation}
+Here are details of the pressure argument, including the boundary
+conditions. Write $c_i=e^{h_i}$, $i=0,1,2$. The pressure of the
+matching layer is
+\begin{equation}\label{eq:circle}
+ \int_0^1\log\max\{c_2,|c_0+c_1e^{2\pi it}|\}\dd t.
+\end{equation}
+For the lower bound the unsigned torus sum dominates the absolute
+determinant of $c_0I+c_1zS_1+c_2wS_2$ for unit phases, where $S_i$
+are coordinate shifts. Diagonalize and average its log over the two
+phases. The circle mean of $\log|u+cw|$ is $\log\max\{|u|,c\}$.
+
+For the upper bound expose successive rows across the $e_2$
+direction in a free square of side $n$. For prescribed incoming and
+outgoing vertical sets $I,J$, delete columns $I$ and rows $J$ of the
+bidiagonal horizontal matrix. Fix also the two free horizontal bits,
+deleting the corresponding endpoint column or row if used. Invalid
+deletions give zero. The remaining graph is a union of paths, so
+its weight is the absolute minor. Embed the horizontal matrix in
+$T=c_0I+c_1 S$ on a cycle of length $n+2$ by keeping consecutive
+rows and columns. For fixed end bits and minor order $k$ the
+surviving row and column index sets determine $J,I$ respectively.
+Minor signs from the path matching are positive in increasing order.
+Thus this part of the row transfer is a submatrix, up to permutations,
+of $\bigwedge^k T$, times $c_2^{n-k}$ and a bounded endpoint factor
+(depending only on the activities). Charge vertical weights at their
+outgoing ends. Its norm is bounded by a constant times
+$\prod_{\lambda\in{\rm spec}(T)}\max(c_2,|\lambda|)$ since $T$ is
+normal. Summing over $k$ and the four endpoint choices costs
+$O(\log n)$ in log norm per row. The two free vertical ends cost
+$O(n)$ in total. The resulting Riemann sum proves \eqref{eq:circle}.
+
+The derivative with respect to $h_2$ is the measure of the arc on
+which $c_2>|c_0+c_1e^{2\pi it}|$. Ties have zero measure even for
+a degenerate triangle. By symmetry all derivatives exist, so every
+finite field on the face selects a unique mean. In a strict triangle
+these derivatives are the opposite angles divided by $\pi$.
+Thus $c_i=\sin(\pi a_i)$ realizes each interior triple. The supporting
+inequalities at both ends of a short segment give the differential
+$-\sum\log c_i\dd a_i$ there. Integrating gives \eqref{eq:honey},
+with constant fixed at a deterministic vertex by continuity and
+$\Lambda(\pi)=0$. In particular all edges have entropy zero.
+
+Suppose a finite field had two distinct maximizing means. If they
+shared a facet, uniqueness on that facet would give a contradiction.
+Otherwise take two distinct extreme points of the compact convex
+set of maximizing means. Each is realized by an ergodic maximizing
+law. Indeed entropy rate is affine under ergodic decomposition,
+and extremality fixes the mean almost surely. Their midpoint is
+interior since they share no facet. This contradicts the paired-flow
+lemma proved in Appendix~\ref{app:pair}. Hence a finite field selects
+one mean. This argument makes no uniqueness assertion for the law.
+
+At zero field symmetry now gives $\bar a$. An affine chord with
+interior midpoint would admit a common finite supporting field there.
+For a chord in a facet with midpoint in its relative interior, the
+same reasoning works with a relative support on that facet. The
+remaining chords lie on edges. This proves the proposition.
+\end{proof}
+
+\subsection{Three coordinates and two projections}
+Write
+\begin{equation}\label{eq:coords}
+ b=a_3-\tfrac12,\qquad w=\tfrac12-a_0,\qquad j=a_1-a_2,
+ \qquad r=w-b/3=(a_1+a_2-2a_0)/3 .
+\end{equation}
+Use the notation
+\[
+ c(b,j,w)=C\big(\tfrac12-w,\tfrac{1+w-b+j}2,
+                     \tfrac{1+w-b-j}2,\tfrac12+b\big).
+\]
+The precise constraints are $|b|,|w|\le1/2$ and
+$|w-b|+|j|\le1$. In the following definitions all minima are over
+the finite domain:
+\begin{align}
+ D(b,w)&=c(b,0,w),&
+ F(b,j)&=\min_w c(b,j,w),\label{eq:fastcost}\\
+ M(b,q)&=\min_v\tfrac12\{D(b,v+q)+D(b,v-q)\},&
+ R(b,j)&=w_*(b,j)-b/3,\label{eq:slowcost}
+\end{align}
+where $w_*$ attains the minimum for $F$. The function $R$ records
+the transverse component discarded in computing $F$.
+
+The domains of $D,M$ are the square of radius $1/2$ and the domain
+of $F$ has radii $1/2,1$. All three costs are continuous and convex
+there, by projection over intervals with continuous endpoints.
+Changing $w$ with $(b,j)$ fixed changes three coordinates, so the
+minimizer is unique by Proposition~\ref{prop:bulk}. This also proves
+continuity of $R$. No nonconstant edge lies in $a_1=a_2$, hence
+$D$ and then $M$ are strictly convex. The only possible affine
+segments of $F$ lie on $j=1$ or $j=-1$. Indeed for $|j|<1$ one
+can use a lift in the interior or in the relative interior of the
+vertical facet. It has positive entropy by strictness and
+\eqref{eq:honey}. Equality for two minimizing lifts would require
+a common zero-entropy edge. Opposite extreme sides have a positive
+entropy midpoint. Both $M,F$ are even in each coordinate, with
+unique minimum zero at the origin.
+
+Symmetry gives $R(0,j)=R(b,0)=0$ and $R(b,j)=R(b,-j)$.
+We will use
+\begin{equation}\label{eq:facet}
+ R(1/2,j)\ge0,\qquad r\ge 2b/3+j-1
+ \quad\text{for every feasible lift in the second inequality}.
+\end{equation}
+The second follows from $r=2b/3+j-1+2a_2$. On $b=1/2$ the
+optimum has $r=1/3-a_0$. For $|j|=1$ it is $1/3$. For $|j|<1$
+an interior lift has positive entropy and the endpoints have zero
+entropy. Differentiating \eqref{eq:honey} at the optimum gives
+\[
+ \sin^2(\pi a_0)=\sin(\pi a_1)\sin(\pi a_2)
+ =\cos^2(\pi a_0/2)-\sin^2(\pi j/2).
+\]
+Thus $a_0\le1/3$, strictly for $j\ne0$. Only the weak sign in
+\eqref{eq:facet} will be needed. Figure~\ref{fig:facet} shows the
+minimizing lift on this facet.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/facet.pdf}
+\caption{On the facet $a_3=1$ of $\cD$, the vertex $i3$ has
+$a_i=a_3=1$. The curve in (b) gives the minimizing lift at fixed
+$j=a_1-a_2$. Writing $u=\sin^2(\pi a_0^*/2)$, the stationarity
+condition becomes $4u^2-5u+\cos^2(\pi j/2)=0$. The smaller root
+yields (c) via $R(1/2,j)=1/3-a_0^*(j)$.}
+\label{fig:facet}
+\end{figure}

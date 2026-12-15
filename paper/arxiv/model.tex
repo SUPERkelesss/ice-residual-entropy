@@ -1,0 +1,179 @@
+\section{The two ice networks}\label{sec:model}
+
+Ice Ih and ice Ic have the same tetrahedral coordination. In the
+equal-weight model their difference is entirely in the way one layer is
+connected to the next. An orientation points along a bond towards the
+oxygen nearer its proton. The Bernal--Fowler rules \cite{BF} require one
+proton on each bond and two incoming
+arrows at every oxygen. We count all such orientations, with labelled
+bonds, and use natural logarithms and units in which $k_{\rm B}=1$.
+
+\subsection{Statement}
+Write $Q=\ZZ/a\ZZ\times\ZZ/b\ZZ$. At layer $k$ place vertices
+$U_k(p),V_k(p)$ for $p\in Q$. Given a sign $\sigma_k=\pm1$, the
+four neighbours of $V_k(p)$, in the order used for the four densities
+in this paper, are
+\begin{equation}\label{eq:edges}
+ U_k(p),\quad U_k(p+\sigma_ke_1),\quad U_k(p+\sigma_ke_2),
+ \quad U_{k+1}(p).
+\end{equation}
+The layer index wraps with the same $p$. Parallel bonds retain their
+labels. Mark an edge when it points from $V$ to $U$. Exactly two edges
+are marked at \emph{each} vertex. No quotient by translations or by
+arrow reversal is taken. Figure~\ref{fig:networks} shows how the same
+local rule applies to both stacks.
+
+For a nonempty sign word $v$, let $Z_v(a,b,h)$ count the orientations
+on $h$ copies of $v$ with periodic closure. Use $v=(+)$ for $\Ic$ and
+$v=(+,-)$ for $\Ih$. Put
+\[
+ s_v=\lim_{a,b,h\to\infty}\frac{\log Z_v(a,b,h)}{2abh|v|}.
+\]
+All three lengths tend to infinity independently.
+Section~\ref{sec:window} proves existence.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=.93\linewidth]{figures/networks.pdf}
+\caption{Open circles denote $U$ and filled circles $V$. Read the highlighted
+paths from bottom to top. The two bonds with offsets $\sigma_ke_1,\sigma_ke_2$
+overlap in the side views.}
+\label{fig:networks}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+For the networks \eqref{eq:edges},
+\[
+ s_{\Ic}<s_{\Ih},\qquad \exp s_{\Ic}<\exp s_{\Ih}.
+\]
+Equivalently, the equal-size comparison satisfies
+\begin{equation}\label{eq:limit}
+ \lim_{a,b,h\to\infty}\frac{1}{4abh}
+ \log\frac{Z_{\Ih}(a,b,h)}{Z_{\Ic}(a,b,2h)}
+ = s_{\Ih}-s_{\Ic}>0.
+\end{equation}
+There are $\epsilon>0$ and $m\ge1$ such that for every $a,b,h\ge m$,
+\[
+ Z_{\Ih}(a,b,h)>e^{4\epsilon abh}Z_{\Ic}(a,b,2h).
+\]
+\end{theorem}
+
+The \href{https://github.com/SUPERkelesss/ice-residual-entropy/blob/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean/IceEntropy/StrictEntropy.lean}{Lean~4 proof} is in the
+\href{https://github.com/SUPERkelesss/ice-residual-entropy/tree/pub/lean}{\texttt{SUPERkelesss/ice-residual-entropy}}
+repository~\cite{formal}. It starts from the finite
+orientation counts. Appendix~\ref{app:lean} gives the exact statement,
+source links and replay commands for the cited revision.
+
+The factor two in the cubic repeat count is essential. Both boxes have
+$2h$ layers, $2abh$ pairs of vertices and $4abh$ molecules. The
+comparison concerns configurational entropy on fixed oxygen networks.
+It leaves the size of the gap and the classification of all maximizing
+polytypes open.
+
+\subsection{Geometry and the closing bonds}
+Here is an explicit check of the identification with the two ideal
+crystals, using triangular coordinates as in \cite[Sec.~6.2]{CR}.
+Write $c=(x+y,y)$ for $p=(x,y)$ and use squared length
+$u^2-uv+v^2+2z^2/3$. Set $\tau=(2/3,1/3)$, $t_0=0$ and
+$t_{k+1}=t_k+\sigma_k\tau$. Place the two vertices at
+\[
+ U_k(p)=(c+t_k,k+3/4),\qquad V_k(p)=(c+t_{k+1},k+1).
+\]
+For a positive layer the nearest in-layer vectors in projection are
+$d-\tau$ for $d=(0,0),(1,0),(1,1)$. Their squared planar lengths are
+$1/3$. Indeed $u^2-uv+v^2\ge3\max(u^2,v^2)/4$ leaves only
+$d\in\{0,1\}^2$ to check, and $(0,1)$ fails. Reflect for the negative
+layer. The vertical contribution $1/24$ gives squared bond length
+$3/8$, also attained by the vertical bond to $U_{k+1}(p)$. All other
+sites are farther away. The registries cycle through $ABC$ in the
+constant case and $AB$ in the alternating case.
+Figure~\ref{fig:layers} shows the two single-layer environments.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(370,125)
+\small
+\put(92,115){\makebox(0,0){$\sigma_k=+1$}}
+\put(278,115){\makebox(0,0){$\sigma_k=-1$}}
+\linethickness{0.65pt}
+\color{ink}
+\qbezier(92,48)(92,69)(92,90)
+\qbezier(92,48)(73.8,37.5)(55.6,27)
+\qbezier(92,48)(110.2,37.5)(128.4,27)
+\qbezier(278,60)(278,39)(278,18)
+\qbezier(278,60)(259.8,70.5)(241.6,81)
+\qbezier(278,60)(296.2,70.5)(314.4,81)
+\put(92,90){\circle*{5}}\put(55.6,27){\circle*{5}}\put(128.4,27){\circle*{5}}
+\put(278,18){\circle*{5}}\put(241.6,81){\circle*{5}}\put(314.4,81){\circle*{5}}
+\color{sea}
+\put(92,48){\circle*{6}}\put(92,48){\circle{12}}
+\put(278,60){\circle*{6}}\put(278,60){\circle{12}}
+\color{black}
+\put(101,90){\makebox(0,0)[l]{$a_2$}}
+\put(46,23){\makebox(0,0)[r]{$a_0$}}
+\put(138,23){\makebox(0,0)[l]{$a_1$}}
+\put(104,54){\makebox(0,0)[l]{$a_3$}}
+\put(287,18){\makebox(0,0)[l]{$a_2$}}
+\put(232,85){\makebox(0,0)[r]{$a_1$}}
+\put(324,85){\makebox(0,0)[l]{$a_0$}}
+\put(290,54){\makebox(0,0)[l]{$a_3$}}
+\end{picture}
+\caption{Projection along the stacking axis, centered at $V_k(p)$.
+The three outer dots are its neighbours in layer $k$. The ring
+marks $U_{k+1}(p)$ directly above the center. Labels indicate
+the mean marks in the order of \eqref{eq:edges}. The second
+projection reverses both planar coordinates.}
+\label{fig:layers}
+\end{figure}
+
+For example, take $a=b=n\ge3$ and $h=3n$ in \eqref{eq:limit}. The map
+$p\mapsto c$ is unimodular. After $6n$ layers the shift is $(4n,2n)$
+for Ic and zero for Ih. Both vanish modulo $n\ZZ^2$, so even a purely
+vertical closure gives exactly the bonds above, on $12n^3$ molecules.
+This family suffices to identify the constants. For a general
+rectangle one must transform the period lattice along with the
+coordinates. The formal statement starts with the routed graphs
+\eqref{eq:edges}. The geometric identification is a separate argument.
+
+\subsection{Context and strategy}
+Pauling's estimate \cite{Pauling} gives the same configuration
+constant $3/2$ on both networks. Indeed, on $n$ sites there are
+$2n$ bonds, and treating the local constraints as independent gives
+$2^{2n}(6/16)^n=(3/2)^n$. Correlations along closed paths are
+precisely what this estimate neglects. Nagle's series calculation
+\cite{Nagle} gave a common estimate for the two crystals to the
+accuracy of the expansion. The transfer-matrix bound
+$s_{\Ih}\ge s_{\Ic}$, attributed to Onsager by Li et al.~\cite{Li},
+orders the rates without deciding equality. Chen and Ran~\cite{CR} prove maximality of hexagonal
+stacking among periodic uniform registries and discuss the remaining
+equality question. Xu, Lin and Zhang~\cite{Xu} obtain numerical results
+consistent with equality and study a sufficient normality criterion.
+Matsumoto~\cite{Matsumoto} reports evidence for the strict sign and
+certified bounds. The accompanying source gives finite-section variational
+inequalities and uses Monte Carlo data to study the surviving signal
+as the section grows. The question here is whether a strictly positive difference
+survives division by the full volume. Neither a finite-section
+discrepancy nor a numerical resolution threshold decides this question.
+
+We argue by contradiction. If the bulk rates coincide, a discrepancy
+between the two marginals of an opened patch could be repeated at
+positive density. A skew-symmetric insertion would then give a linear
+gain at quadratic cost. Thus on each fixed rectangle the total variation
+distance between the two patch laws tends to zero, whether or not
+either law converges. A second use of positivity gives a variational description of
+the log moments of one patch. It implies nearly equal optimal boundary
+scores for many different stacks on the \emph{same} mesh.
+
+The obstruction is a flux invisible in either of two planar reductions
+alone. On the long horizontal scale, a step selects a region where the
+vertical flux is strictly between zero and saturation. Inside that region
+we prescribe data on a shorter horizontal scale. Reversing the first few
+layers prices the unused flux component with the opposite sign. Equality
+of scores would force its integral over thin slabs to be nonpositive.
+A corner in the short-scale data forces the opposite sign. We give the
+two planar tests first, then prove that the three-dimensional counting
+problem supplies the common mean and the common sequence of meshes
+they require. Appendices~\ref{app:pair} and \ref{app:angles} give the
+rigidity arguments used in the tests. Appendix~\ref{app:lean} locates
+the formal proofs and describes how to check the theorem.

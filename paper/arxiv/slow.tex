@@ -1,0 +1,243 @@
+\section{Selecting a common mean}\label{sec:slow}
+
+We now construct a sequence to which Lemma~\ref{lem:local} applies.
+Two features of the construction matter. The scale of the region
+has to be fixed before solving the global problem. The short-scale
+bottom data can be chosen after taking a subsequential limit of
+the means.
+
+\subsection{Sealing and reversing a short stack}
+For the all-positive scalar flow we will compare with \emph{every}
+free-top trial. First we justify imposing the top value $B$.
+
+\begin{lemma}\label{lem:cap}
+Fix a sufficiently small $g>0$, a bound $D_0$ and $\epsilon>0$.
+For all sufficiently large $H$ and then $N$, any positive scalar
+flow of unpenalized excess at most $D_0$ can be sealed to $B$
+without changing its bottom, increasing excess by at most $\epsilon$.
+This is uniform in $|B|<1/2$.
+\end{lemma}
+\begin{proof}
+A row of small excess has $\EE_x|b_{k+1}-B|$ uniformly small.
+Indeed its excess dominates the Jensen gap of $D(b,q)-gq$,
+by dropping $j$ and using the layer floor. On probability measures
+on the closed square a vanishing Jensen gap forces concentration
+at a point by strict convexity. Compactness gives the assertion
+uniformly, including means approaching the boundary.
+Fix a large integer $R_0$ and find in the first half of the cylinder
+a slice $u$ with $\EE|u-B|\le1/(16R_0)$ by summing the nonnegative
+excesses. Interpolate it to $B$ in $m=\lfloor N/R_0\rfloor$
+steps. A periodic primitive of $(u-B)/m$ has sup norm at most
+$N\EE|u-B|/m\le1/8$ for large $N$. Use it as $j$ and use the
+background $q=B/3+\rho(B,g)$, of magnitude at most $1/4$.
+Then $|q-b|+|j|\le1$ throughout. The bridge costs at most
+$2(P(0)+|g|)/R_0$. Choose $R_0$ first and extend by the zero-excess
+background.
+\end{proof}
+
+Use $\sigma=+$ and let $\tau$ have $m$ initial negative layers,
+then positive layers, with $0<m\le N$ a multiple of $s$.
+Apply the local comparison at accuracy $g^2$. Suppose
+$|B|\le1/2-\delta_*$, $0<\delta_*\le1/4$, and
+$0<r\le\delta_*$ with $D_0r/\delta_*\le g^2$.
+A scalar trial of unpenalized excess greater than $D_0$ is dominated by the
+constant background since $Q\le D_0$. Seal any other trial by
+Lemma~\ref{lem:cap} at cost $g^2$, then mix with weight
+$r/\delta_*$ of the background. This gives margin $r$, increases
+the penalty by at most $g^2$ and does not increase excess.
+The resulting free-top flow $V$ from \eqref{eq:local} therefore satisfies
+\[
+ E_\tau(V)\le E_+(P)+3g^2
+ \qquad\text{for every positive free-top scalar flow $P$}.
+\]
+
+Reverse $q$ on the negative layers of $V$, leaving $j,b$ unchanged.
+Call the result $Z$. It is feasible on the positive stack since
+$\Delta_y q=0$ and the cost is even in its middle coordinate.
+The identity including the backgrounds is
+\begin{align}
+ E_+(Z)-E_\tau(V)
+ &=-2g\,J_m(Z)+\frac mN\{m(B,-g)-m(B,g)\},\label{eq:flip}\\
+ J_m(Z)&=\frac1N\sum_{k<m}\big(\EE_x q^Z_k-B/3\big).\nonumber
+\end{align}
+Here $m$ as a subscript or integer denotes depth, and $m(B,g)$
+is the minimum in \eqref{eq:floor}. By testing $w=B/3$ at $-g$
+and using $D(B,w)\ge D(B,B/3)$,
+$m(B,-g)-m(B,g)\le g|\rho(B,g)|$. Put $P=Z$ to bound the
+response, then use $|J_m|\le1$ for the general energy comparison.
+For the \emph{same} $Z$ we have
+\begin{equation}\label{eq:witness}
+ \begin{aligned}
+ E_+(Z)&\le E_+(P)+3g+3g^2\quad\text{for every such $P$},\\
+ J_m(Z)&\le (|\rho(B,g)|+3g)/2 .
+ \end{aligned}
+\end{equation}
+
+\subsection{A discrete height limit}\label{sec:grid}
+We record the limit argument used at both scales. On a cylinder
+of mesh $1/n$, the scalar balance $b_k=b_{k+1}+\Delta_x j_k$
+is exactly the condition for a height $U_{i,k}$ with
+\begin{equation}\label{eq:grid}
+ b_k(i)=n(U_{i+1,k}-U_{i,k}),\qquad
+ j_k(i)=-n(U_{i+1,k+1}-U_{i+1,k}).
+\end{equation}
+Choose one value and integrate along edges. The increment per
+period is $\EE b_k$. Each cell uses the upper horizontal edge and
+the right vertical edge. Any Lipschitz height with the given
+coordinate bounds samples to such a flow. Bilinear interpolation
+of grid values preserves both bounds. In the slow application we
+use the negative of this height, permissible by evenness.
+
+On a fixed integral height interval the normalized cell sum of a
+continuous density on the slope rectangle tends for sampled fixed
+heights to its integral. At almost every point differentiability
+controls both edge quotients of the shrinking cell containing it,
+and the density is bounded. For locally uniformly convergent grids
+and a convex density the corresponding lower bound follows by
+coarse averaging. Choose a subsequence realizing the lower limit.
+For growing coarse resolutions $K$ dividing $n$, chosen sufficiently
+slowly, arrange uniform error $\le K^{-2}$ on the fixed cylinder.
+Average slopes over each $(n/K)$ by $(n/K)$ square. Interior
+edges telescope, and boundary errors in the average are $O(1/K)$.
+At a differentiability point of the limit the average thus tends
+to its gradient in the convention \eqref{eq:grid}. Apply Jensen
+on each square, then dominated convergence. It suffices that
+each member of a prescribed unbounded sequence of coarse resolutions
+eventually divides $n$. We will exploit the freedom to align the
+coarse grid with an observation depth.
+
+\subsection{Why alternating bands give the density \texorpdfstring{$M$}{M}}
+For the long scale put $n_s=LN$ and $T=h n_s$, with $h$ an integer.
+Average over $x$ and drop $j$ by symmetry. For a field depending
+only on $y$ this is exact at an optimum, since the collapsed flow
+can also be extended constantly in $x$. In the alternating band
+stack the resulting costs are $D(b,\sigma_k q)$.
+Split the tangential value into $(u+v)/2$. Charging
+\[
+ \tfrac12\{D(b,\sigma_k u)+D(b,\sigma_k v)\}
+\]
+gives the original cost after minimization by Jensen.
+Giving the second term the opposite sign yields $M(b,(u+v)/2)$
+after minimization, by \eqref{eq:slowcost}.
+
+These two costs can be exchanged in either direction up to any
+error at fixed $h,s$ and sufficiently large $n_s$, allowing a
+free top at the destination. Smooth in $y$ over $m_0$ sites and
+contract slightly towards zero. Change the second component by
+\begin{equation}\label{eq:delay}
+ v'_k=\begin{cases}0&k<s,\\v_{k-s}&k\ge s,\end{cases}\qquad
+ b'_k=b_k+\tfrac12\sum_{j=\max(0,k-s)}^{k-1}\Delta_y v_j .
+\end{equation}
+The difference of successive buffers gives exact balance and
+$b'_0=b_0$. Since $\sigma_{k+s}=-\sigma_k$, the delayed term is
+charged with its old sign. The buffer and the change of normal
+value over $s$ steps are $O(s/m_0)$ by smoothing. Take the
+contraction small, then $m_0$ large enough to fit the buffer and
+make the total continuity error small at height $h$. The first
+$s$ layers cost $O(s/n_s)$ and discarded last terms are
+nonnegative. All bottom primitives $n_s^{-1}\sum_{j<i}b_0(j)$
+change by at most half the contraction plus $2m_0/n_s$.
+This proves both comparisons. For a trial returning to the
+alternating stack, use the free-to-sealed comparison of
+Section~\ref{sec:mesh} on the long scale with period one,
+resolution $n_s$ and field $f/L$. Only its score is needed.
+This field has uniformly bounded variation, so the smoothing
+argument there applies.
+
+\subsection{Choosing the sequence}
+Assume the entropy hypothesis of Proposition~\ref{prop:rules}.
+At stage $n\ge1$ put $\delta_n=1/(n+4)$. The following order avoids
+any use of a yet unknown interior slope.
+\begin{enumerate}
+\item Choose $0<g\le\delta_n$ with $|\rho(B,\pm g)|<1/20$
+uniformly. Set $D_0=n$ and take $H\ge n$ for
+Lemma~\ref{lem:cap} at accuracy $g^2$.
+Take the local parameters at accuracy $g^2$ with $r\le\delta_n$
+and $nr/\delta_n\le g^2$.
+\item Take $0<\kappa\le\delta_n$ so small that
+$20\kappa/\iota\le\delta_n$ and choose an integer $p$ with
+$1/p\le\kappa^2$. The region fraction will be $a=1/p$.
+Choose $0<\zeta\le\delta_n$ and $\eta>0$ so that
+$\eta\le\zeta\kappa^2$ and $\zeta+2\eta\le g^2/(4p)$.
+\item Take $A$ large enough for the local estimates and
+$A^{-2}\le\kappa^2$. Require $L=A^{11}$ to be even and divisible
+by $p$ and by $1,\ldots,n$. Now all budgets for the surface
+comparison are fixed. Choose $h\ge H$ sufficiently large for the
+long-scale sealing and for Proposition~\ref{prop:rules} with
+$H_0=hL$. Then choose $d$ large, $s=2d+1$, and finally $N$ large
+and odd with $is\mid N$ for every odd $i\le n$. Impose the
+finite-resolution bounds for sealing, \eqref{eq:delay} and sampling
+a fixed step minimizer up to height $h$, each at tolerance
+$\delta_n$ or smaller. These conditions hold for all sufficiently
+large permitted $N$.
+\end{enumerate}
+
+On this grid choose reference maximizers with field \eqref{eq:field}
+averaged as above, on the positive and alternating stacks. Write $b_i^*$
+for the positive strip trace. Their strip traces differ by at most
+$\sqrt{\eta/\zeta}\le\delta_n$ in averaged $L^1$ by
+\eqref{eq:tracetie}. Divide the global score by $L$, making the slow
+period one. By \eqref{eq:delay} the alternating maximizer gives a
+periodic height $Y_n$ for $M$, with the sign chosen so that
+\begin{equation}\label{eq:primitives}
+ \max_{0\le i\le L}
+ \left|\frac1L\sum_{j<i}b_j^*-Y_n(0,0)+Y_n(i/L,0)\right|
+ \le 3\delta_n .
+\end{equation}
+Its cell energy minus $c_*(Y_n(0,0)-Y_n(1/2,0))$ is at most
+the continuum minimum in \eqref{eq:angular11} plus $o(1)$.
+Indeed the ramp in $f/L$ costs at most $g$, smoothing the step
+costs $O(c_* A^9/L)$, and the delay changes the step reward by
+at most $c_*\delta_n$. Conversely sample a fixed continuum minimizer
+up to the chosen height $h$, switch back and seal as above. Its
+truncated energy is at most its full energy. Optimality of the
+alternating reference gives the other comparison at a penalty
+loss at most $\zeta/L$. All errors tend to zero.
+
+Normalize $Y_n(0,0)=0$. Extract a locally uniform subsequence.
+The lower bound of Section~\ref{sec:grid} applies on each fixed
+height, since $L$ eventually contains every required divisor.
+Exhaust the half-cylinder using nonnegativity. The limit $Y$ thus
+minimizes the step problem. In particular, with
+$\psi(u)=(1/4-|u-1/4|)_+$, Proposition~\ref{prop:step} gives
+\[
+ \int_0^{1/4}\psi(-Y_x(x,0))\dd x>0 .
+\]
+
+\subsection{From primitives to an entire strip interval}
+Translate the reference by $j$ strips and add $gj$ to the field.
+The translated field equals the original except on a fraction
+at most $2(j+A^9)/L$. By \eqref{eq:stability},
+\begin{equation}\label{eq:translate}
+ \EE_i|b^*_{i+j}-b_i^*|
+ \le 2d_0+\frac{2\eta}{\zeta d_0}+\frac{8(j+A^9)}{Ld_0},
+ \qquad 0\le j\le L .
+\end{equation}
+Fix $k\ge2$. The forward average of $L/k$ strip values beginning
+at $\lfloor Lx\rfloor$ tends by \eqref{eq:primitives} to
+$k(Y(x,0)-Y(x+1/k,0))$. By \eqref{eq:translate} with
+$d_0=k^{-1/2}$, the limiting averaged absolute error from this
+smoothing is $O(k^{-1/2})$. Apply dominated convergence first
+at fixed $k$ and then as $k\to\infty$. Since $\psi$ is Lipschitz,
+there exists $a_0>0$ such that eventually
+$\EE_i\psi(b_i^*)\ge a_0$ on the subsequence.
+
+Use $L/p$ strips and take $B$ equal to the first strip value.
+Averaging over starting points, \eqref{eq:translate} with
+$d_0=\kappa$ bounds the mean absolute deviation inside by
+$20\kappa$. Exclude starts failing the tolerance $\iota$ and
+those meeting either step or its necessary collar. The excluded
+fraction is at most
+\[
+ \frac{2(A^4+L/p+A^9)}{L}+\frac{20\kappa}{\iota}\le7\delta_n .
+\]
+For large $n$ a surviving start has $\psi(B)\ge a_0/2$.
+This supplies \eqref{eq:good} with
+$a_0/2\le B\le1/2-a_0/2$. The field is affine on the required
+neighbourhood. Pass to a further subsequence, writing the means
+as $B_n\to B\in(0,1/2)$. In \eqref{eq:witness} take
+$\delta_*=\delta_n$. For every fixed odd $i$ we now have
+\eqref{eq:witness} eventually with $m=N/i$, for \emph{all}
+admissible penalties of bound $n$. The witnesses may vary with
+$i$ and the penalty. The means and the grids have already been
+chosen.

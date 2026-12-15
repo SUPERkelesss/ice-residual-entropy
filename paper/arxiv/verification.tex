@@ -1,0 +1,111 @@
+\section{The formal statement and its verification}\label{app:lean}
+
+The Lean~4 development in the
+\href{https://github.com/SUPERkelesss/ice-residual-entropy/tree/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean}{\texttt{lean/} directory of the project repository}~\cite{formal}
+proves the strict comparison from the definitions of the finite graphs. In the
+namespace \texttt{IceEntropy}, the following type check expands the
+two entropy names at the theorem boundary.
+\begin{quote}\small
+\begin{verbatim}
+import IceEntropy.CountGap
+open IceEntropy IceEntropy.ThermodynamicLimit
+
+example : entropy PhysicalBoxes.ic <
+          entropy PhysicalBoxes.ih := sIc_lt_sIh
+
+#check ThermodynamicLimit.valid
+#check MolecularConstant.tendsto_count
+#check CountGap.limit
+#check CountGap.exponential
+#print axioms ThermodynamicLimit.sIc_lt_sIh
+#print axioms CountGap.exponential
+\end{verbatim}
+\end{quote}
+In particular \texttt{sIc\_lt\_sIh} takes no hypothesis on a
+surface law, a limiting state or a numerical certificate.
+\texttt{MolecularConstant.tendsto\_count} identifies the exponential
+of the entropy with the limit of the number of orientations raised
+to the reciprocal number of vertices. The axiom reports for the
+strict inequality and the exponential comparison list
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\subsection{Correspondence with the argument}
+The links below refer to a fixed revision. In the routing code
+port zero is vertical and ports one through three are the horizontal
+offsets in \eqref{eq:edges}. Thus the ordered means in port order
+are $(a_3,a_0,a_1,a_2)$. A true edge bit points to $U$.
+\begin{description}
+\raggedright
+\item[Graphs and limits.]
+\file{Basic}, \file{NetworkCount}, \file{Layers} and
+\file{PhysicalBoxes} specify the ice rule and its wiring.
+\file{BoxRates} and \file{ThermodynamicLimit} give the normalization
+and joint limit. \file{CountGap} contains the equal-size identity,
+the limit and the uniform exponential comparison.
+\item[Opening the seam.]
+\file{WordGain}, \file{FiniteRigidity} and \file{BulkRigidity}
+give the repeated insertion argument and the window estimate.
+\file{OpenLimit} identifies the two actual faces.
+The formal version of Lemma~\ref{lem:neg} preserves positivity
+of two-replica tests under successive contractions in
+\file{ReplicaCone}, \file{ReplicaMatching} and \file{ReplicaSubmod}.
+\item[Pressure and rigidity.]
+\file{GibbsLocalPrice}, \file{GibbsRecovery} and
+\file{GibbsEnvelope} use finite block laws directly.
+In place of \eqref{eq:var} and the stationary trail argument,
+\file{GibbsSeparation} approaches two exposed maximizing means by
+small tilts of free cubes. \file{GibbsConcentration} controls
+block averages. The shell replacement and the bound on escaping
+trails enter \file{PairThreshold} and \file{PairRigidity}. They
+force equality of the vertical means when the midpoint is interior.
+Permutation symmetry treats every coordinate. The saturated-face
+calculation is in \file{HoneyPressure}, \file{HoneyWinner} and
+\file{HoneyEntropy}. The conclusions are assembled in
+\file{GibbsStrict} and \file{GibbsBulk}.
+\item[Boundary tests.]
+The costs and the unique lift are constructed in \file{DerivedDensities}.
+\file{StepResponse} and \file{CylinderSign} give the intermediate
+slope and positive slab tests. Only existence of a suitable step
+strength is used.
+\item[One finite mesh.]
+\file{OpenLargeDeviation}, \file{PrismPeriodic},
+\file{MeshInverse}, \file{MeshSurface} and \file{MeshRules}
+give the block estimates, periodic comparison, coordinate
+change, sealing and field bounds. \file{MeshStability} supplies
+the translation estimate.
+\item[Two scales.]
+\file{LocalExchange}, \file{LocalExtract} and \file{LocalComparison}
+give the comparison in a strip. \file{FastFlip} and
+\file{FastWitness} give \eqref{eq:flip} and \eqref{eq:witness}.
+\file{LagSwitch}, \file{SlowStage} and \file{SlowSequence}
+construct and select the sequence. \file{FastSeparation},
+\file{FastLower} and \file{FastObstruction} recover the response.
+\file{StrictEntropy} combines these results.
+\end{description}
+
+The formal proof certifies the graph theorem. The prose uses
+standard compactness and entropy arguments to shorten several
+finite estimates, most substantially in Appendix~\ref{app:pair}.
+The Euclidean crystal realization in Section~\ref{sec:model}
+and these expository arguments can be read and checked separately.
+
+\subsection{Reproduction}
+With Git, Python~3 and Elan available, run the following commands
+in a fresh directory. The pinned project selects Lean~4.36.0-rc2
+and the Mathlib revision recorded in its Lake configuration.
+\begin{quote}\footnotesize
+\begin{verbatim}
+git clone -b pub https://github.com/SUPERkelesss/ice-residual-entropy.git
+cd ice-residual-entropy
+git checkout --detach 07fa15cf512660824729f68a2a1a94a0a36e2d03
+(cd lean && lake exe cache get)
+python3 -B scripts/verify_lean.py --replay
+\end{verbatim}
+\end{quote}
+The script builds the library and audits declarations and axiom
+dependencies. The replay option additionally exports the strict
+theorem with its dependencies and passes the same export to
+\texttt{leanchecker}, \texttt{lean4lean} and \texttt{nanoda\_bin}.
+For a build and audit alone omit \texttt{--replay}. The short
+input above can also be run with \texttt{lake env lean --stdin}
+from the \texttt{lean} subdirectory after building.

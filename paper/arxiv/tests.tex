@@ -1,0 +1,256 @@
+\section{Two boundary tests in the plane}\label{sec:tests}
+Write $(p,q)=(H_x,-H_z)$ for a height on a half-cylinder. A
+bound on each coordinate slope is understood in the Lipschitz
+sense, including the trace. The two tests below have different
+purposes. The first produces a mean $B$ without prescribing a
+boundary slope. The second works for \emph{every} such $B$.
+
+For a period $P$ prescribe $H(x+P,z)=H(x,z)+BP$, where $|B|<1/2$. Minimize
+the integral on one period and $z>0$ of $L(p,q)-L(B,0)$ for $L=M$ or $F$.
+Integrate first over the period so this is nonnegative on each slice.
+Equivalently subtract a supporting affine function at $(B,0)$ with zero $q$
+coefficient. Every bottom profile satisfying the slope constraint admits a
+finite-cost competitor by linear interpolation to $Bx$ plus a constant over
+a sufficiently long interval of heights.
+
+Minimizers exist by local uniform compactness after fixing one value and
+weak lower semicontinuity. They are unique for fixed bottom height. Equality
+at midpoints forces equal $q$ even in the exceptional case for $F$. For a
+free bottom with an added reward obtained by integrating the bottom
+derivative against a bounded function, uniqueness of the gradient still
+holds. Equal $q$ means the height difference is independent of $z$. Finite
+cost forces convergence to $(B,0)$ in measure along common slices tending to
+infinity, since a support at this interior point has no other contact. Thus
+the two $p$ agree as well.
+
+Taking maximum and minimum redistributes gradients without changing the sum
+of energies. Thus ordered bottom heights give ordered solutions by
+minimality and uniqueness. The same holds with ordered fixed data on a strip
+or rectangle. An affine plane minimizes on a rectangle by Jensen since the
+mean gradient is fixed by its boundary values. All these operations preserve
+the coordinate Lipschitz constraints.
+
+We use the following consequence of Appendix~\ref{app:angles}.
+A homogeneous local minimizer $H=z h(x/z)$ has constant gradient
+on an angular interval if a compact competitor moves the slopes
+strictly inside their rectangle there and the profile avoids the
+extreme cone, subject to the precise endpoint conditions of
+Lemmas~\ref{lem:angle} and \ref{lem:rigid}. For $F$ this conclusion
+requires care at angle zero, where a saturated vertical slope
+permits an affine segment of the cost.
+
+\subsection{Choosing an intermediate flux}
+We use a simple comparison on horizontal slices. Suppose $U$ has finite
+energy on a vertical strip and a line $\ell(x)=p_0x+c$ with $|p_0|\le 1/2$
+dominates $U$ on both vertical sides. Put $V=\max(U,\ell)$. At almost every
+height the mean of $V_x$ between the sides is $p_0$. Evenness in the second
+slope and Jensen give
+\begin{equation}\label{eq:angular10}
+ \int_{x_1}^{x_2} M(V_x,-V_z)\,dx\ge (x_2-x_1) M(p_0,0).
+\end{equation}
+Thus replacing $U$ by $\min(U,\ell)$ cannot increase the energy on that
+slice. This argument does not require the affine function to have finite
+total energy.
+
+\begin{proposition}[Step test]\label{prop:step}
+On the period-one half-cylinder with $B=0$ and density $M$, minimize
+\begin{equation}\label{eq:angular11}
+\int_{z>0} M(H_x,-H_z)\,dx\,dz
+      -m\big(H(0,0)-H(1/2,0)\big)
+\end{equation}
+for $m>0$. For every sufficiently small $m$, $-H_x(x,0)\in(0,1/2)$ on a set
+of positive length in $(0,1/4)$.
+\end{proposition}
+\begin{proof}
+The height is even about $x=0$ and, after fixing the additive constant,
+changes sign under $x\mapsto x+1/2$ by uniqueness. It is therefore zero on
+the vertical lines $x=\pm1/4$. On the central half-period the height is
+nonnegative by taking its positive part and extending by symmetry. Its value
+$a$ at the charged point is positive. A small pyramid with coordinate slopes
+bounded by $1/2$ and height $t$ there, extended with the opposite sign,
+costs $O(t^2)$ and earns $2mt$. Also $a\to0$ as $m\downarrow0$ by
+compactness and uniqueness at zero force. We take $a<1/8$.
+
+On this central strip the even extension across $z=0$ minimizes the
+full-strip energy with a positive point reward at $(0,0)$ and fixed zero
+sides. Indeed either half of any competitor could be used in
+\eqref{eq:angular11} after the spatial sign extension. The height decreases
+weakly in $z>0$. Reflect about a line $z=t>0$ and put the larger of the two
+values below that line, the smaller above. Energy is unchanged and the point
+reward cannot decrease. Uniqueness gives the ordering. The argument compares
+functions of finite energy and uses no boundary condition at infinity.
+
+The bottom profile is convex on $(0,1/4)$. Between any two points there,
+extend the chord independently of height. It bounds the two vertical sides
+from above by monotonicity. Capping the height at this chord between the
+sides leaves the point reward unchanged and cannot increase energy by
+\eqref{eq:angular10}. Uniqueness forces the height to lie below the chord.
+Since the profile is nonnegative and ends at zero it is nonincreasing.
+
+If the conclusion fails, symmetry and convexity force the bottom in the
+central strip to be precisely the tent $(a-|x|/2)_+$. Vertical monotonicity
+then gives zero at all heights over the flat zero region. We now exclude
+this solution using Lemma~\ref{lem:rigid}.
+
+Measure $x$ inward from the left end of the tent, so the bottom is $x/2$
+initially on the right and zero on the left. Extend the nonnegative part of
+the solution by zero outside its vertical strip. It minimizes with its
+prescribed bottom on the strip and vanishes outside the tent's footprint.
+Dilate both horizontal distance and height about this end by $R\ge1$,
+multiplying function values by $R$. The dilates increase pointwise with $R$
+because the tents are ordered, and on the footprint of the smaller tent
+compare on the vertical strip using its zero sides. The locally uniform
+limit $H$ is homogeneous and minimizes under compact interior changes by the
+stability argument in Appendix~\ref{app:angles}. In fact for any fixed
+compact region the dilated original strip contains it eventually since there
+was a positive margin beyond the end. We have
+\begin{equation}\label{eq:angular12}
+ 0\le H(x,z)\le x_+/2,\qquad H(x,0)=x_+/2.
+\end{equation}
+Apply the explicit comparison in Appendix~\ref{app:angles} to $-H$ with
+$t=-1/2$ and $a=b=1/2$. Its profile lies between $\min(-s/2,0)$ and
+$\min(-s/2,0)+1/2$ and is nonpositive. The hypotheses of
+Lemma~\ref{lem:angle} for $H$ with $B=1/2$ follow since $0\le h(s)\le
+\max(s,0)/2$. Thus $h$ is affine on $[-2,2]$. It vanishes on $[-2,0]$ but
+$h(2)\ge1/2$, a contradiction.
+\end{proof}
+
+\subsection{Making the transverse integral positive}
+\begin{proposition}[Corner test]\label{prop:corner}
+Fix any mean $0<B<1/2$ and use density $F$ on a cylinder of period one.
+There exists a piecewise affine bottom of mean slope $B$ such that its
+minimizing height satisfies
+\begin{equation}\label{eq:angular13}
+ \liminf_{t\downarrow0}
+ \frac1t\int_0^t\int_0^1 R(H_x,-H_z)\,dx\,dz>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take the continuous bottom $H_0$ with $H_0(0)=0$, slope $1/2$ on
+$(-2B,0)$ and slope zero on $(0,1-2B)$, repeated with increment $B$. Write
+$H$ for its minimizing extension. By comparing with horizontal translates we
+have $0\le H_x\le1/2$. Reflection with negation about each midpoint of a
+linear segment preserves the gradient energy and the data, after vertical
+adjustment by a constant in the function value. Hence $H$ is constant in $z$
+on the vertical lines through the two midpoints. Between those lines
+$H(x,z)\le H_0(x)$ by the slope bounds.
+
+The integer dilations $H_n(x,z)=n H(x/n,z/n)$ decrease in the divisibility
+order. In fact $H_0(x)=Bx-d(x)$ with
+\[
+ d(x)=\min_{k\in\mathbb Z}
+ \big(B(x-k)_++(1/2-B)(k-x)_+\big).
+\]
+Thus $d$ is subadditive. For $n$ dividing $m$ this gives $n d(x/n)\le m
+d(x/m)$. Apply comparison on a common period, observing that repetition of a
+minimizing extension still minimizes for any multiple of its period, by
+averaging translates and convexity.
+
+Along $n=k!$ the locally uniform limit $U$ is homogeneous. Indeed rescaling
+by a positive rational gives a cofinal sequence in the same divisibility
+order, after omitting finitely many terms, and continuity gives all positive
+factors. By the stability argument in Appendix~\ref{app:angles} $U$
+minimizes locally. It obeys
+\[
+ U(x,0)=\min(x/2,0),\quad U(x,z)\le U(x,0),\quad
+ 0\le U_x\le1/2.
+\]
+
+\paragraph{Full vertical drop on both sides.}
+
+Write $h(s)=U(s,1)$ and for $u\ge0$ put
+\begin{equation}\label{eq:angular14}
+ d_-(u)=-u/2-h(-u),\qquad d_+(u)=-h(u).
+\end{equation}
+Both drops lie in $[0,1]$ by the vertical slope bound and are nonincreasing
+by $0\le U_x\le1/2$. We will show that
+\begin{equation}\label{eq:angular15}
+ U(x,z)=\min(x/2,0)-z\qquad (z\ge0).
+\end{equation}
+
+On any compact interval where the drop is strictly less than one,
+$\min(s/2,0)-1<h(s)\le\min(s/2,0)$. Use the explicit comparison in
+Appendix~\ref{app:angles} with $t=a=1/2$, $b=1$. Also $|h(s)|<|s|/2+1$, so
+on either open side of zero we can use Lemma~\ref{lem:angle} with $B=1$. By
+Lemma~\ref{lem:rigid} the profile is affine there on each such interval.
+
+Each drop must be constant on its entire ray. Otherwise it takes some
+intermediate value at a positive argument and a strictly smaller value
+farther out. Starting from that intermediate value the drop stays strictly
+below one, so Lemma~\ref{lem:rigid} makes it affine on this whole tail.
+Boundedness would make it constant there, a contradiction.
+
+At their common starting point the two drops equal $d_0=-h(0)$. If $d_0<1$
+the same change works across zero. Use the local parameters $r=(1-d_0)/2$
+and $B=(1+d_0)/2$ of the angular lemma. On $[-r,r]$, $|q-d_0|\le|s|$ by the
+slope bounds and $|h(s)|\le d_0+|s|/2$. Thus $|q|\le B$ and
+$|h(s)|<B+|s|/2$. Lemma~\ref{lem:angle} and Lemma~\ref{lem:rigid} make $h$
+affine across zero. This contradicts the kink of $h(s)=\min(s/2,0)-d_0$.
+Therefore $d_0=1$, proving \eqref{eq:angular15}.
+
+\paragraph{Inserting a segment of slope one quarter.}
+
+Fix a sufficiently large factorial $n$ and put $\tau=1/n$. Require
+$4\tau<\min(B,1/2-B)$ and use \eqref{eq:angular15} to ensure
+\[
+ \tau^{-1}H(\tau x,\tau)\le \min(x/2,0)-47/48\qquad (|x|\le4).
+\]
+On $[-4\tau,4\tau]$ replace $H_0$ by its minimum with $x/4-\tau/16$. Repeat
+this change by the prescribed period and increment. It inserts precisely the
+interval $I=(-\tau/4,\tau/4)$ of slope $1/4$, leaving slopes $0,1/2$
+elsewhere. Write $\widetilde H$ for the new minimizing extension. It
+satisfies $\widetilde H\le H$ by comparison.
+
+Figure~\ref{fig:corner} shows the insertion and the resulting bound.
+On the rectangle $|x|\le4\tau$, $0\le z\le\tau$, compare $\widetilde H$ with the affine plane
+\[
+ P(x,z)=x/4-\tau/16-(11/12)z .
+\]
+We have $\widetilde H\le P$ at the bottom by construction and at the top by
+the choice of $n$, since $1/16+11/12=47/48$. At the two sides use $H(x,z)\le
+H_0(x)$ from the midpoint comparison and $x/4-\min(x/2,0)=\tau$. Affine
+comparison proves $\widetilde H\le P$ throughout. Since they agree on $I$ at
+the bottom,
+\begin{equation}\label{eq:angular16}
+ \frac1t\int_0^t -\widetilde H_z(x,z)\,dz\ge\frac{11}{12}
+ \qquad(x\in I,\ 0<t\le\tau)
+\end{equation}
+for almost every $x$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/corner.pdf}
+\caption{The numbers in (a) are slopes. The inserted segment lowers
+the original corner by $\tau/16$ at zero and preserves the increment
+over a period. For each $x\in I$ the new trace touches the barrier
+$P$ at $z=0$. Panel (b) shows the upper bound on $\widetilde H$.
+The drop of $P$ gives the lower bound in \eqref{eq:angular16}.}
+\label{fig:corner}
+\end{figure}
+
+Horizontal comparison with translates gives $0\le\widetilde H_x\le1/2$
+throughout. In a strip of depth $t$ over any constant-slope interval, the
+average of $\widetilde H_x$ tends to the prescribed slope by uniform
+convergence of the heights. On the intervals of slope zero or $1/2$ this
+gives convergence in mean absolute error, since these are the two endpoints.
+Their limiting lower contributions in \eqref{eq:angular13} are nonnegative
+by continuity of $R$ and \eqref{eq:facet}.
+
+On $I$ use a bound valid for \emph{every} feasible lift. From
+$r=a_1+a_2-1+2b/3$ and $j=a_1-a_2$ we get
+\[
+ r=2b/3+j-1+2a_2\ \ge\ 2b/3+j-1 .
+\]
+Thus \eqref{eq:angular16} and convergence of the mean slope show that the
+lower limiting average of $R$ over this strip is at least
+\[
+ \tfrac23\cdot\tfrac14+\tfrac{11}{12}-1=\tfrac1{12}.
+\]
+The interval has length $\tau/2$. Hence the left side of
+\eqref{eq:angular13} is at least $\tau/24>0$.
+\end{proof}
+
+For later use denote the unnormalized integral in
+\eqref{eq:angular13} by $I_t(H)$. The corner scale $\tau$ is
+fixed before $t$ tends to zero. We only need $I_{1/i}(H)>0$
+for some sufficiently large odd integer $i$.

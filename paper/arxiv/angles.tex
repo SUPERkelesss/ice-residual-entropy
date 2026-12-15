@@ -1,0 +1,237 @@
+\section{The angular rigidity argument}\label{app:angles}
+The following local argument justifies the two corner limits used
+in Section~\ref{sec:tests}. It allows closed slope constraints.
+In particular it does not differentiate the bulk entropy twice.
+
+\subsection{A support depending on the angle}
+Write the slope rectangle as $[-a,a]\times[-b,b]$, with $a,b>0$. Use $L$ for
+a continuous convex density there. In the upper half-plane suppose $H$
+minimizes against compactly supported Lipschitz changes and is homogeneous
+of degree one. Write
+\[
+ s=x/z,\qquad l=\log z,\qquad H=z h(s),\qquad p=h'(s),\quad q=sp-h.
+\]
+The area element is $e^{2l}\,ds\,dl$. The slope increments of an additive
+height change $V(s,l)$ are $e^{-l}(V_s,sV_s-V_l)$.
+
+\begin{lemma}\label{lem:angle}
+Fix $I=[u,v]$ with $u<v$. Assume that one admissible compact change of $H$
+gives a uniform positive margin in the rectangle on $I\times[0,1]$ in these
+coordinates. Let $0<B\le b$. On $I$ suppose $|q|\le B$ almost everywhere and
+$|h(s)|<a|s|+B$ everywhere. There are a Lipschitz function $K$ and a bounded
+measurable $G$ on $I$ such that
+\begin{equation}\label{eq:angular2}
+ K'=G,\qquad (K-sG,G)\in\partial L(p,q)
+ \quad\text{almost everywhere}.
+\end{equation}
+The support inequality here is required only on the rectangle of radii $a,B$.
+\end{lemma}
+\begin{proof}
+Choose measurable representatives of $p,q$ respecting the bounds and
+$sp-q=h$ throughout $I$. The interior choice in \eqref{eq:angular5} below
+suffices at exceptional points. For any measurable trial $(p+d,q+sd+w)$ in
+the smaller rectangle, put
+\[
+ D(s)=\int_u^s d,\qquad m=\max\{|D(v)|,\|w-D\|_\infty\}.
+\]
+We first prove, with a constant independent of the trial,
+\begin{equation}\label{eq:angular3}
+ \Delta=\int_I[L(p+d,q+sd+w)-L(p,q)]\,ds\ \ge -C m .
+\end{equation}
+Set $\psi(s)=D(s)-(s-u)D(v)/(v-u)$ on $I$ and extend it by zero. Let $\chi$
+rise linearly from zero to one on $[0,1]$, stay one through $n+1$, fall
+linearly to zero at $n+2$, and vanish elsewhere. Use $V=e^{-l}\chi\psi$. Its
+increments on the strip are
+\[
+ e^{-2l}\big(\chi\psi',\chi(s\psi'+\psi)-\chi'\psi\big).
+\]
+The target is $\beta(d,sd+w)$ with $\beta=e^{-2l}\chi\in[0,1]$ and zero off
+$I$. On the slab $k\le l\le k+1$, $0\le k\le n+1$, the residual has norm at
+most $C_1e^{-2k}(m+e_k)$ where $e_k$ is one for the first and last slabs and
+zero otherwise. Indeed $|\psi'-d|\le m/(v-u)$, $|\psi-w|\le2m$ and $\psi$ is
+uniformly bounded by the slope bound.
+
+Translate the strict change by $k$ in $l$, multiplying its height increment
+by $e^k$. Its slope change $Z_k$ gives the same margin $\delta>0$ on that
+slab over $I$, and its whole support has area at most $C_2e^{2k}$. Add these
+height increments to $V$ with weights $\lambda_k=C_1 e^{-2k}(m+e_k)/\delta$
+and divide the resulting change by $1+\sum\lambda_k$. To check feasibility
+pointwise, allocate weight $\beta$ to the trial, $1-\beta$ to the old slopes
+and $\lambda_k$ to each corrected field, before division. Put the residual
+into the field of the active slab after dividing it by $\lambda_k$. This
+stays feasible, including at an originally saturated point. Zero residual
+needs no allocation. Supports may overlap.
+
+Use minimality and convexity, then multiply out the common denominator. The
+integral of the trial difference is weighted by $\beta e^{2l}=\chi$, with
+$\int\chi=n+1$. Each corrected field differs from the old one only on the
+union of its rescaled support and the active part of its slab. Thus its
+weighted cost difference is bounded by $C\lambda_k e^{2k}\le C_3(m+e_k)$,
+even when the supports overlap. This gives
+\[
+ 0\le (n+1)\Delta+C_3\sum_{k=0}^{n+1}(m+e_k)
+    =(n+1)\Delta+C_3((n+2)m+2).
+\]
+Letting $n$ tend to infinity proves \eqref{eq:angular3}.
+
+Send the convex epigraph of the trial cost difference to the pair consisting
+of its linear defect $(D(v),w-D)$ and its cost coordinate. Separate this
+convex set from the open cone of costs below $-C$ times the defect norm in
+$\mathbb R\times\ell^\infty(I)$. They are disjoint by \eqref{eq:angular3}.
+The separating functional has positive cost coefficient by testing large
+negative costs, and then arbitrary defects. Normalizing it and evaluating at
+zero gives bounded linear functionals $P,G$ on the two trial coordinates
+satisfying
+\begin{equation}\label{eq:angular4}
+ P(d)+G(w)\le\Delta,\qquad
+ P(d)=-G(D)\quad\text{if }\int_I d=0 .
+\end{equation}
+Here $P(d)+G(w)$ depends linearly only on the defect. For some scalar $c$ it
+equals $cD(v)+G(w-D)$, since the functional on the second coordinate is
+identified by setting $d=0$. Hence
+\[
+ |P(d)|\le |c|\,|D(v)|+\|G\|\,\|D\|_\infty
+ \le (|c|+\|G\|)\|d\|_1 .
+\]
+At this stage $\|G\|$ is the operator norm on bounded measurable tests with
+their actual sup norm. We still need an $L^1$ estimate for its argument.
+
+An explicit interior choice on the line $sX-Y=h$ is
+\begin{equation}\label{eq:angular5}
+ X=\frac{\operatorname{sgn}(s)a h}{a|s|+B},\qquad Y=-\frac{B h}{a|s|+B}.
+\end{equation}
+Take the sign at zero to be one. The continuous ratio $|h(s)|/(a|s|+B)$ has
+maximum strictly below one on $I$, so both coordinates have a common margin
+$\gamma>0$ in the smaller rectangle. For $|w|\le\gamma$ take
+$d=(|w|/\gamma)(X-p)$. The trial mixes the old slope with
+$(X,Y+\operatorname{sgn}(w)\gamma)$ in proportion $|w|/\gamma$. Replacing
+$w$ by $-w$ leaves $d$ unchanged. Convexity bounds both cost increments
+above by $(\operatorname{osc}L)\|w\|_1/\gamma$. Since $\|d\|_1\le
+2a\|w\|_1/\gamma$, \eqref{eq:angular4} now bounds both $G(w)$ and $-G(w)$
+above by $C_5\|w\|_1$. Scaling gives the bound for every bounded measurable
+$w$.
+
+Consequently $G$ is integration against a bounded density, still denoted
+$G$. One can differentiate its Lipschitz cumulative interval function and
+extend from intervals to measurable sets and simple functions. The identity
+$P(d)=cD(v)-G(D)$ and Fubini give $P(d)=\int_I Kd$ with $K(s)=c-\int_s^vG$
+with the same $c$. The first inequality in \eqref{eq:angular4} on all
+measurable subsets, for a countable dense set of trial slopes and then by
+continuity, proves \eqref{eq:angular2}.
+\end{proof}
+
+\subsection{Strict competitors and compact limits}
+Both applications reduce, after negating the height if necessary, to a
+profile $h\le0$ and a trace $e(s)=\min(ts,0)$, $|t|\le a$. Suppose $h\le
+e+b$ everywhere and $h>e-b$ on $I$. Choose $0<k<1$ sufficiently close to one
+and then $c>0$ small so that $c+kz(e(s)-b)<zh(s)$ for $s\in I$, $1\le
+z\le\exp(1)$. Take the minimum of the old height with
+\[
+ \max\{c+k(\min(tx,0)-bz),\ -M+\delta(|x|+z)\}.
+\]
+Choose $0<\delta<\min(a,b)$ and then $M$ large enough to keep the second
+term below the old height on the same set. All four planes have strictly
+interior slopes. The change vanishes at large distance by the second term
+and for $2bz<c$ by the first. Undo the negation if used. This single
+comparison gives the hypothesis of Lemma~\ref{lem:angle}.
+
+\paragraph{Stability under limits.} A locally uniform limit of minimizers on
+expanding domains minimizes under compact changes. Write $U_n\to U$ and let
+$U+W$ be the competitor with $W$ compactly supported in the open half-plane.
+On a compact ball or rectangle containing its support in its interior, clamp
+$U_n$ between $U+W\pm\delta_n$ where $\delta_n\to0$ dominates the uniform
+error there. The clamped function equals $U_n$ near the boundary. For each
+point the indicator of a strict change eventually equals
+$\mathbf1_{\{W\ne0\}}$. Gradients agree almost everywhere on any coincidence
+set. Compare the two energies on the changed set and replace its indicator
+by this fixed one at a cost tending to zero, by boundedness. The old
+gradients converge weakly against integrable tests on compact sets, by
+integration by parts, the common slope bound and approximation. The integral
+of the convex cost is lower semicontinuous, by covering the compact
+rectangle with finitely many affine minorants accurate to any prescribed
+tolerance on their respective patches and partitioning according to the
+limiting slope. This proves the comparison. The same proof in $(s,l)$
+coordinates uses the weight $e^{2l}$ on compact sets.
+
+\subsection{Constancy of the gradient}
+\begin{lemma}\label{lem:rigid}
+Under the hypotheses of Lemma~\ref{lem:angle} the gradient is constant on
+$I$ for $M$. This holds also for $F$ when $0\notin I$ or $B<1$.
+\end{lemma}
+\begin{proof}
+Take a full-measure set of regular points in $I$ with bounded supports
+$(A,G)$ from \eqref{eq:angular2}, where $A=K-sG$. Here $L$ denotes the
+density evaluated at $(p,q)$ when no arguments are given. At any angle $s$,
+take a limit of these data along regular points approaching $s$. Write
+$(P,Q)$ for the limiting slope and $(A_*,G_*)$ for its limiting support. By
+continuity of the density on its closed rectangle and the supporting
+inequalities,
+\begin{equation}\label{eq:angular6}
+ Q=sP-h(s),\quad A_*+sG_*=K(s),\quad
+ (A_*,G_*)\in\partial L(P,Q).
+\end{equation}
+Thus $P$ minimizes the convex function on $\{u:|u|\le a,\ |su-h(s)|\le B\}$ given by
+\begin{equation}\label{eq:angular7}
+ u\longmapsto L(u,su-h(s))-K(s)u .
+\end{equation}
+The minimizer among such cluster values is unique. For $M$ use strict
+convexity. For $F$ two different minima require the whole joining segment to
+lie on $q=1$ or $q=-1$, impossible at $s\ne0$ or at an interior $Q$.
+Consequently $p$ has a continuous representative and $q=sp-h$ is continuous
+too. In detail the bounded regular data have compact closure over the
+interval and their projected slope at every angle is single-valued. On any
+exceptional null set choose bounded limiting supports as in
+\eqref{eq:angular6}, which changes no integral.
+
+Fix an angle $s$ with any support chosen as in \eqref{eq:angular6}. For any
+other $t$ in the interval the subgradient inequality has the exact remainder
+\begin{equation}\label{eq:angular8}
+\begin{aligned}
+ 0&\le L(t)-L(s)-A_*(p(t)-p(s))-G_*(q(t)-q(s))\\
+  &=\int_s^t (p(t)-p(u))(G(u)-G_*)\,du .
+\end{aligned}
+\end{equation}
+To see this, use $q(t)-q(s)=s(p(t)-p(s))+\int_s^t(p(t)-p(u))\,du$ and
+$K'=G$. Then the difference between the first and second lines of
+\eqref{eq:angular8} is
+\[
+ D(s,t)=[L-pK]_s^t+\int_s^t p(u)G(u)\,du .
+\]
+Use a support at $s$ and then at $t$ in the reverse direction. Since
+$D(t,s)=-D(s,t)$, nonnegativity of the two remainders on the first line
+bounds $|D(s,t)|$ by $2\|G\|_\infty |t-s|$ times the oscillation of $p$
+between the endpoints. Here the bound on $G$ includes the chosen
+representatives. Subdivide the interval repeatedly in halves. Additivity of
+$D$ and uniform continuity of $p$ give $D(s,t)=0$. This proves
+\eqref{eq:angular8}.
+
+If $p$ takes two different values in increasing order, choose a subinterval $[a,b]$ with
+\[
+ p(a)=\min_{[a,b]}p < \max_{[a,b]}p=p(b).
+\]
+For example take a minimum between the two points, then a maximum from that
+minimum to the second point. Choose $s\in[a,b]$ and data as in
+\eqref{eq:angular6} so $G_*$ is the essential supremum on $[a,b]$. This is
+possible by taking a convergent subsequence of regular data inside this
+interval with $G$ tending to that supremum.
+
+For $t=b$ the integrand in \eqref{eq:angular8} is nonpositive. For $t=a$ it
+is nonnegative but the integration is backwards. Both remainders must be
+zero. The \emph{same} supporting plane touches both endpoint slopes, hence
+$L$ is affine on the chord. This is impossible for $M$. For $F$ the only
+possible chords have both $q$ values equal to the same extreme. But
+\begin{equation}\label{eq:angular9}
+ q(b)-q(a)
+ = b(p(b)-p(a))-\int_a^b(p(u)-p(a))\,du
+ = a(p(b)-p(a))+\int_a^b(p(b)-p(u))\,du .
+\end{equation}
+The first expression is strictly negative for $b<0$, the second strictly
+positive for $a>0$. The other allowed case for $F$ already excludes extreme
+$q$.
+
+For two values in decreasing order take the maximum first and the minimum
+last, with $G_*$ now the essential infimum. Both products in
+\eqref{eq:angular8} have the same signs as before, while \eqref{eq:angular9}
+changes sign. This rules out every variation of $p$. Then $q=sp-h$ is
+constant as well.
+\end{proof}
